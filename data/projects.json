@@ -1,0 +1,84 @@
+[
+  {
+    "id": "brandt",
+    "published": true,
+    "title": "Brandt: Demo",
+    "genre": "2D platformer",
+    "context": "Bachelor project · Oct 2025 – Jan 2026 · team of 4 · released as Symbiotic Castle",
+    "role": "Lead Developer & Project Manager",
+    "built": [
+      "Designed the player mechanics and the boss fight",
+      "Led development and ran the project",
+      "Hit the deadline by cutting level scope and cutscenes"
+    ],
+    "media": { "type": "gif", "src": "", "alt": "Brandt gameplay" },
+    "links": [
+      { "label": "Play on itch.io", "url": "https://symbioticcastle.itch.io/brandtdemo" }
+    ]
+  },
+  {
+    "id": "elvenarrows",
+    "published": true,
+    "title": "ElvenArrows & House Defender",
+    "genre": "VR (Meta Quest 3)",
+    "context": "Internship at 2Sync GmbH, Berlin · Mar – Aug 2025 · Technical Developer / Feature Designer",
+    "role": "Technical Developer & Feature Designer",
+    "built": [
+      "ElvenArrows (VR archery): designed and built a boss fight on a state machine with Cinemachine",
+      "ElvenArrows: several inheritance-based enemy types, new combat mechanics, a shop system on the GameManager's state flow",
+      "House Defender (VR arena shooter): reskinned weapons and enemies in the existing system – prefabs, colliders, fire points, particle effects, animator, fire rate"
+    ],
+    "media": { "type": "gif", "src": "", "alt": "ElvenArrows boss fight (public material only)" },
+    "links": []
+  },
+  {
+    "id": "wolpertinger",
+    "published": true,
+    "title": "Wolpertinger",
+    "genre": "Point & click puzzle",
+    "context": "University project · Oct 2024 – Feb 2025 · team of 4 · graded 1.0",
+    "role": "Programmer & Project Manager",
+    "built": [
+      "Wrote all of the code, using an MVC architecture for the UI-based puzzles",
+      "Managed the project",
+      "30–60 minutes of demanding puzzles (puzzle design by a teammate)"
+    ],
+    "media": { "type": "gif", "src": "", "alt": "Wolpertinger puzzle UI" },
+    "links": [
+      { "label": "Play on itch.io", "url": "https://frescogames.itch.io/wolpertinger" }
+    ]
+  },
+  {
+    "id": "monstrous-meal",
+    "published": true,
+    "title": "Monstrous Meal",
+    "genre": "Point & click · timer-based stress game",
+    "context": "Cross-campus game jam · May 2023 · team of 9 · 1st place",
+    "role": "Lead Game Designer & Playtester",
+    "built": [
+      "Led the gameplay concept and designed the core loop",
+      "Designed the clock that announces Grandma's return",
+      "Designed furniture with individual properties (e.g. the fireplace burns a dish in 10 seconds)"
+    ],
+    "media": { "type": "gif", "src": "", "alt": "Monstrous Meal gameplay" },
+    "links": [
+      { "label": "Play on itch.io", "url": "https://frescogames.itch.io/monstrousmeal" },
+      { "label": "Read the case study", "url": "#case-study" }
+    ]
+  },
+  {
+    "id": "studio-odyssey",
+    "published": false,
+    "_note": "Set published to true once the Citrus Entertainment team has agreed what can be shown.",
+    "title": "Studio Odyssey",
+    "genre": "Cozy studio-management & life sim with social features",
+    "context": "Citrus Entertainment (studio in founding, core team of 5) · pre-production · not yet playable",
+    "role": "Lead Technical Developer, Game Designer & Project Manager",
+    "built": [
+      "Designing the management system, the core loop and further gameplay loops",
+      "Architecture: component-based, Observer, Inversion of Control"
+    ],
+    "media": { "type": "image", "src": "", "alt": "Studio Odyssey concept" },
+    "links": []
+  }
+]
