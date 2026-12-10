@@ -11,9 +11,16 @@
       "Led development and ran the project",
       "Hit the deadline by cutting level scope and cutscenes"
     ],
-    "media": { "type": "gif", "src": "", "alt": "Brandt gameplay" },
+    "media": {
+      "type": "gif",
+      "src": "",
+      "alt": "Brandt gameplay"
+    },
     "links": [
-      { "label": "Play on itch.io", "url": "https://symbioticcastle.itch.io/brandtdemo" }
+      {
+        "label": "Play on itch.io",
+        "url": "https://symbioticcastle.itch.io/brandtdemo"
+      }
     ]
   },
   {
@@ -21,14 +28,18 @@
     "published": true,
     "title": "ElvenArrows & House Defender",
     "genre": "VR (Meta Quest 3)",
-    "context": "Internship at 2Sync GmbH, Berlin · Mar – Aug 2025 · Technical Developer / Feature Designer",
-    "role": "Technical Developer & Feature Designer",
+    "context": "Internship at 2Sync GmbH, Potsdam · Mar – Jul 2025",
+    "role": "Intern · Technical Developer & Feature Designer",
     "built": [
       "ElvenArrows (VR archery): designed and built a boss fight on a state machine with Cinemachine",
       "ElvenArrows: several inheritance-based enemy types, new combat mechanics, a shop system on the GameManager's state flow",
       "House Defender (VR arena shooter): reskinned weapons and enemies in the existing system – prefabs, colliders, fire points, particle effects, animator, fire rate"
     ],
-    "media": { "type": "gif", "src": "", "alt": "ElvenArrows boss fight (public material only)" },
+    "media": {
+      "type": "gif",
+      "src": "",
+      "alt": "ElvenArrows boss fight (public material only)"
+    },
     "links": []
   },
   {
@@ -43,9 +54,16 @@
       "Managed the project",
       "30–60 minutes of demanding puzzles (puzzle design by a teammate)"
     ],
-    "media": { "type": "gif", "src": "", "alt": "Wolpertinger puzzle UI" },
+    "media": {
+      "type": "gif",
+      "src": "",
+      "alt": "Wolpertinger puzzle UI"
+    },
     "links": [
-      { "label": "Play on itch.io", "url": "https://frescogames.itch.io/wolpertinger" }
+      {
+        "label": "Play on itch.io",
+        "url": "https://frescogames.itch.io/wolpertinger"
+      }
     ]
   },
   {
@@ -60,10 +78,20 @@
       "Designed the clock that announces Grandma's return",
       "Designed furniture with individual properties (e.g. the fireplace burns a dish in 10 seconds)"
     ],
-    "media": { "type": "gif", "src": "", "alt": "Monstrous Meal gameplay" },
+    "media": {
+      "type": "gif",
+      "src": "",
+      "alt": "Monstrous Meal gameplay"
+    },
     "links": [
-      { "label": "Play on itch.io", "url": "https://frescogames.itch.io/monstrousmeal" },
-      { "label": "Read the case study", "url": "#case-study" }
+      {
+        "label": "Play on itch.io",
+        "url": "https://frescogames.itch.io/monstrousmeal"
+      },
+      {
+        "label": "Read the case study",
+        "url": "#case-study"
+      }
     ]
   },
   {
@@ -78,7 +106,11 @@
       "Designing the management system, the core loop and further gameplay loops",
       "Architecture: component-based, Observer, Inversion of Control"
     ],
-    "media": { "type": "image", "src": "", "alt": "Studio Odyssey concept" },
+    "media": {
+      "type": "image",
+      "src": "",
+      "alt": "Studio Odyssey concept"
+    },
     "links": []
   }
 ]

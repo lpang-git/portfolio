@@ -1,4 +1,4 @@
-# Peter Sand – Portfolio
+# Leon Pang – Portfolio
 
 Static portfolio site. Plain HTML/CSS/JS, no build step, no dependencies.
 
@@ -25,14 +25,21 @@ Edit `data/projects.json`. Each entry:
 
 Cards appear in the order of the file.
 
+## Passions section
+
+Edit `data/passions.json`. Each group has a `category`, an `icon` (emoji) and `items`.
+Each item: `title`, `note`, optional `image` (e.g. a cover in `assets/img/passions/`, 3:4 portrait works best).
+Delete `"placeholder": true` once an item is real.
+
 ## Still to add
 
-- [ ] Photo → `assets/img/peter.jpg`, then swap the placeholder in the hero (`index.html`, comment marks the spot)
+- [ ] Photo → `assets/img/leon.jpg`, then swap the placeholder in the hero (`index.html`, comment marks the spot)
 - [ ] Reel → `assets/media/reel.mp4` (or a YouTube/Vimeo embed), swap the placeholder in `#reel`
 - [ ] One GIF/screenshot per project → `assets/media/`, set `media.src` in `projects.json`
 - [ ] Case-study GIFs/sketches → replace the `.placeholder` divs in `#case-study`
-- [ ] CVs → `assets/cv/peter-sand-cv-technical.pdf` and `assets/cv/peter-sand-cv-game-design.pdf`
+- [ ] CVs → `assets/cv/leon-pang-cv-technical.pdf` and `assets/cv/leon-pang-cv-game-design.pdf`
 - [ ] Email in `#contact`
+- [ ] Passions: games, pop culture, inspirations, hobbies → `data/passions.json`
 - [ ] Domain: make `og:image` / `og:url` absolute in `<head>`
 - [ ] 2Sync: use only public or approved material
 - [ ] Studio Odyssey: agree with the team on what can be shown, then set `published: true`

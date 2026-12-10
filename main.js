@@ -1,7 +1,5 @@
-// Renders project cards from data/projects.json.
+// Renders project cards from data/projects.json and passions from data/passions.json.
 // Note: fetch() needs the site to be served over http(s) — open it via a local server, not file://.
-
-const list = document.getElementById("project-list");
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -10,11 +8,17 @@ function el(tag, className, text) {
   return node;
 }
 
+function placeholder(label, sub, extraClass = "") {
+  const ph = el("div", `media placeholder ${extraClass}`.trim());
+  const span = el("span", null, label);
+  if (sub) span.append(document.createElement("br"), el("small", null, sub));
+  ph.append(span);
+  return ph;
+}
+
 function renderMedia(media, title) {
   if (!media || !media.src) {
-    const ph = el("div", "media placeholder ratio-16x9");
-    ph.innerHTML = `<span>${media && media.type === "video" ? "Video" : "GIF / screenshot"}<br><small>${title}</small></span>`;
-    return ph;
+    return placeholder(media && media.type === "video" ? "Video" : "GIF / screenshot", title, "ratio-16x9");
   }
   if (media.type === "video") {
     const v = el("video", "media ratio-16x9");
@@ -63,13 +67,65 @@ function renderCard(p) {
   return card;
 }
 
-fetch("data/projects.json")
-  .then((res) => res.json())
-  .then((projects) => {
-    list.replaceChildren(...projects.filter((p) => p.published !== false).map(renderCard));
-  })
-  .catch((err) => {
-    console.error("Could not load projects:", err);
+function renderPassionGroup(group) {
+  const section = el("div", "passion-group");
+  const heading = el("h3", "passion-group__title");
+  heading.append(el("span", "passion-group__icon", group.icon || ""), group.category);
+  section.append(heading);
+
+  const row = el("div", "passion-row");
+  group.items.forEach((item) => {
+    const tile = el("article", item.placeholder ? "passion is-placeholder" : "passion");
+    if (item.image) {
+      const img = el("img", "passion__img");
+      Object.assign(img, { src: item.image, alt: item.title, loading: "lazy", decoding: "async" });
+      tile.append(img);
+    } else {
+      tile.append(el("div", "passion__img passion__img--empty", group.icon || ""));
+    }
+    tile.append(el("p", "passion__title", item.title));
+    if (item.note) tile.append(el("p", "passion__note", item.note));
+    row.append(tile);
   });
+  section.append(row);
+  return section;
+}
+
+// Fade sections in as they scroll into view.
+const observer = "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const t = e.target;
+          t.classList.add("is-visible");
+          observer.unobserve(t);
+          // Drop the reveal classes afterwards so hover transforms work again.
+          setTimeout(() => t.classList.remove("reveal", "is-visible"), 700);
+        }
+      });
+    }, { rootMargin: "0px 0px -10% 0px" })
+  : null;
+
+function watch(nodes) {
+  nodes.forEach((n) => {
+    n.classList.add("reveal");
+    observer ? observer.observe(n) : n.classList.add("is-visible");
+  });
+}
+
+function load(url, target, render) {
+  return fetch(url)
+    .then((res) => res.json())
+    .then((items) => {
+      const nodes = items.filter((x) => x.published !== false).map(render);
+      target.replaceChildren(...nodes);
+      watch(nodes);
+    })
+    .catch((err) => console.error(`Could not load ${url}:`, err));
+}
+
+load("data/projects.json", document.getElementById("project-list"), renderCard);
+load("data/passions.json", document.getElementById("passion-list"), renderPassionGroup);
+watch(document.querySelectorAll(".section > h2, .pillar, .case__step, .timeline li"));
 
 document.getElementById("year").textContent = new Date().getFullYear();

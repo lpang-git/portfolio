@@ -1,0 +1,36 @@
+[
+  {
+    "category": "Games I play",
+    "icon": "🎮",
+    "items": [
+      { "title": "Game title", "note": "One line on why it stuck with me", "image": "", "placeholder": true },
+      { "title": "Game title", "note": "One line on why it stuck with me", "image": "", "placeholder": true },
+      { "title": "Game title", "note": "One line on why it stuck with me", "image": "", "placeholder": true }
+    ]
+  },
+  {
+    "category": "Pop culture I love",
+    "icon": "🎬",
+    "items": [
+      { "title": "Film / series / anime / book", "note": "What I love about it", "image": "", "placeholder": true },
+      { "title": "Film / series / anime / book", "note": "What I love about it", "image": "", "placeholder": true },
+      { "title": "Film / series / anime / book", "note": "What I love about it", "image": "", "placeholder": true }
+    ]
+  },
+  {
+    "category": "What inspires me",
+    "icon": "✨",
+    "items": [
+      { "title": "A designer, studio or idea", "note": "How it shapes the way I work", "image": "", "placeholder": true },
+      { "title": "A designer, studio or idea", "note": "How it shapes the way I work", "image": "", "placeholder": true }
+    ]
+  },
+  {
+    "category": "Outside work",
+    "icon": "🌱",
+    "items": [
+      { "title": "Hobby", "note": "What I do when I'm not making games", "image": "", "placeholder": true },
+      { "title": "Hobby", "note": "What I do when I'm not making games", "image": "", "placeholder": true }
+    ]
+  }
+]

@@ -3,68 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Peter Sand – Technical Game Developer & Designer</title>
-  <meta name="description" content="Peter Sand is a technical game developer and game designer working in Unity/C#, Godot and VR. Playable projects, a design case study and CVs.">
-  <meta name="theme-color" content="#111214">
+  <title>Leon Pang – Game Design, Development & Production</title>
+  <meta name="description" content="Leon Pang: game designer and developer from Munich with a focus on production and project management. Projects, a design case study, and the games and stories that inspire him.">
+  <meta name="theme-color" content="#0e0d12">
 
-  <!-- TODO: once the site has a domain, make og:image and og:url absolute (https://yourdomain/...) -->
+  <!-- TODO: once the site has a final URL, make og:image absolute -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Peter Sand – Technical Game Developer & Designer">
-  <meta property="og:description" content="Technical game developer & designer. I prototype fast and ship.">
+  <meta property="og:title" content="Leon Pang – Game Design, Development & Production">
+  <meta property="og:description" content="Game design, development and production. Turning ideas into concepts a team can ship.">
   <meta property="og:image" content="assets/img/og-image.png">
-  <meta property="og:url" content="">
+  <meta property="og:url" content="https://lpang-git.github.io/portfolio/">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="topbar__name" href="#top">Peter Sand</a>
+    <a class="topbar__name" href="#top"><span class="logo">LP</span> Leon Pang</a>
     <nav class="topbar__nav" aria-label="Sections">
       <a href="#projects">Projects</a>
-      <a href="#case-study">Case study</a>
-      <a href="#about">About</a>
+      <a href="#passions">Passions</a>
+      <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- 1. Hero -->
+    <!-- Hero: who I am -->
     <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__text">
-        <p class="eyebrow">Technical Game Developer & Game Designer</p>
-        <h1>Peter Sand</h1>
-        <p class="hero__tagline">Technical game developer &amp; designer. I prototype fast and ship.</p>
+        <p class="eyebrow">Game design · Development · Production</p>
+        <h1>Hi, I'm <span class="grad">Leon</span>.</h1>
+        <p class="hero__tagline">I make games and keep the projects behind them on track, turning ideas into concepts a team can actually ship.</p>
+        <p class="hero__now"><span class="dot" aria-hidden="true"></span><span>Currently: Trainee in Production, Business Operations &amp; AI at <strong>Chimera Entertainment</strong>, Munich</span></p>
         <div class="buttons">
-          <a class="btn btn--primary" href="#projects">Play my games</a>
-          <a class="btn" href="#cv">CV</a>
+          <a class="btn btn--primary" href="#projects">See my games</a>
+          <a class="btn" href="#passions">What I love</a>
           <a class="btn" href="#contact">Contact</a>
         </div>
       </div>
-      <!-- Replace with <img src="assets/img/peter.jpg" alt="Peter Sand" width="400" height="400"> -->
+      <!-- Replace with <img class="hero__photo" src="assets/img/leon.jpg" alt="Leon Pang" width="400" height="400"> -->
       <div class="hero__photo placeholder" role="img" aria-label="Photo placeholder">
-        <span>Photo<br><small>assets/img/peter.jpg</small></span>
+        <span>Photo<br><small>assets/img/leon.jpg</small></span>
       </div>
     </section>
 
-    <!-- 2. Reel -->
+    <!-- What I do -->
+    <section id="what" class="section">
+      <p class="eyebrow">What I do</p>
+      <h2>Between design, code and the plan</h2>
+      <div class="pillars">
+        <article class="pillar">
+          <span class="pillar__icon" aria-hidden="true">◆</span>
+          <h3>Game design</h3>
+          <p>Core loops, mechanics and systems. I enjoy developing a vision and turning ideas into solid concepts.</p>
+        </article>
+        <article class="pillar">
+          <span class="pillar__icon" aria-hidden="true">{ }</span>
+          <h3>Development</h3>
+          <p>Unity/C#, Godot and VR. Programming in C# gave me a strong sense for systems and architecture.</p>
+        </article>
+        <article class="pillar">
+          <span class="pillar__icon" aria-hidden="true">▲</span>
+          <h3>Production &amp; project management</h3>
+          <p>I've led teams in game jams and university projects, coordinating workflows, deadlines and collaboration across disciplines.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reel -->
     <section id="reel" class="section">
-      <h2>Reel</h2>
+      <p class="eyebrow">Reel</p>
+      <h2>Gameplay reel</h2>
       <!-- Replace with:
-      <video controls preload="metadata" poster="assets/media/reel-poster.jpg">
+      <video class="media" controls preload="metadata" poster="assets/media/reel-poster.jpg">
         <source src="assets/media/reel.mp4" type="video/mp4">
-      </video>
-      or a YouTube/Vimeo embed. -->
+      </video> -->
       <div class="media placeholder ratio-16x9">
         <span>Gameplay reel · 60–90 s<br><small>assets/media/reel.mp4</small></span>
       </div>
     </section>
 
-    <!-- 3. Projects (rendered from data/projects.json) -->
+    <!-- Projects (rendered from data/projects.json) -->
     <section id="projects" class="section">
-      <h2>Projects</h2>
+      <p class="eyebrow">Projects</p>
+      <h2>Things I've built</h2>
       <div id="project-list" class="cards">
         <noscript>
           <p>Projects: <a href="https://symbioticcastle.itch.io/brandtdemo">Brandt: Demo</a>,
@@ -74,7 +103,7 @@
       </div>
     </section>
 
-    <!-- 4. Case study -->
+    <!-- Case study -->
     <section id="case-study" class="section case">
       <p class="eyebrow">Case study</p>
       <h2>Monstrous Meal: designing stress with a clock</h2>
@@ -88,19 +117,19 @@
 
       <div class="case__step">
         <h3><span class="case__num">02</span> Core loop</h3>
-        <p>Grandma brings a dish → you hide it in a piece of furniture → she comes back and checks. The loop repeats until the timer ends. Every decision is about where the next dish goes and how much time is left before she returns.</p>
+        <p>Grandma brings a dish → you hide it in a piece of furniture → she comes back and checks. The loop repeats until the timer ends.</p>
         <div class="media placeholder ratio-16x9"><span>GIF: one full loop</span></div>
       </div>
 
       <div class="case__step">
         <h3><span class="case__num">03</span> Stress through the clock</h3>
-        <p>A clock in the room announces when Grandma is coming back. It turns an invisible timer into something the player watches, so pressure builds from what they can see coming rather than from surprise.</p>
+        <p>A clock in the room announces when Grandma is coming back. It turns an invisible timer into something the player watches, so pressure builds from what they can see coming.</p>
         <div class="media placeholder ratio-16x9"><span>GIF: clock running down</span></div>
       </div>
 
       <div class="case__step">
         <h3><span class="case__num">04</span> Furniture with properties</h3>
-        <p>Each piece of furniture behaves differently. The fireplace, for example, burns a dish in 10 seconds. Hiding spots stop being interchangeable and become choices the player has to weigh against the clock.</p>
+        <p>Each piece of furniture behaves differently. The fireplace, for example, burns a dish in 10 seconds. Hiding spots stop being interchangeable and become choices the player weighs against the clock.</p>
         <div class="media placeholder ratio-16x9"><span>GIF: fireplace burning a dish</span></div>
       </div>
 
@@ -111,43 +140,85 @@
       </div>
     </section>
 
-    <!-- 5. About -->
+    <!-- Passions (rendered from data/passions.json) -->
+    <section id="passions" class="section">
+      <p class="eyebrow">What I love</p>
+      <h2>Games, stories and the things that inspire me</h2>
+      <p class="lead">The games I play, the pop culture I keep coming back to, and what I do when I'm not working.</p>
+      <div id="passion-list" class="passions"></div>
+    </section>
+
+    <!-- Journey -->
+    <section id="journey" class="section">
+      <p class="eyebrow">Journey</p>
+      <h2>Where I've been</h2>
+      <ol class="timeline">
+        <li>
+          <p class="timeline__date">Dec 2026 – now</p>
+          <h3>Trainee in Production / Business Operations &amp; AI</h3>
+          <p class="timeline__org">Chimera Entertainment · Munich</p>
+        </li>
+        <li>
+          <p class="timeline__date">Mar – Jul 2025</p>
+          <h3>Intern, Technical Developer &amp; Feature Designer</h3>
+          <p class="timeline__org">2Sync GmbH · Potsdam</p>
+          <p>Designed, developed and helped market VR/AR products. Built a boss fight, enemy types, combat mechanics and a shop system for the VR archery game ElvenArrows.</p>
+        </li>
+        <li>
+          <p class="timeline__date">Sep 2022 – Mar 2026</p>
+          <h3>B.A. Game and Interactive Media Design</h3>
+          <p class="timeline__org">Macromedia University of Applied Sciences · grade 2.0</p>
+        </li>
+        <li>
+          <p class="timeline__date">Sep – Dec 2023</p>
+          <h3>Semester abroad, Game and Interactive Media Design</h3>
+          <p class="timeline__org">University of Greenwich · London</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- About -->
     <section id="about" class="section">
-      <h2>About</h2>
+      <p class="eyebrow">About</p>
+      <h2>A bit more about me</h2>
       <div class="prose">
-        <p>I'm a technical game developer and game designer with a B.A. in Game Design and Development (final grade 2.0), including a semester abroad at the University of Greenwich. I build in Unity/C#, Godot (GDScript) and VR with the XR Interaction Toolkit on Meta Quest 3.</p>
-        <p>I work AI-first: I use AI-assisted development (Claude Code, Codex) for prototyping, refactoring, debugging and code review, and keep architecture and review decisions in my own hands.</p>
-        <p>German and English are both native languages for me.</p>
+        <p>I studied game design with a technical focus, and I like working where development and design meet. German and English are both native languages for me, and I've always enjoyed intercultural, collaborative projects.</p>
+        <p>I developed software prototypes in a fast-paced startup environment, which sparked my interest in the startup world. My approach is Design Thinking: creative, feedback-driven and iterative.</p>
+        <p>I use AI tools, especially Claude, for AI-assisted development and to streamline my workflow, which frees up time for strategic and creative work. Architecture and review decisions stay with me.</p>
       </div>
     </section>
 
-    <!-- 6. Toolkit -->
+    <!-- Toolkit -->
     <section id="toolkit" class="section">
-      <h2>Toolkit</h2>
+      <p class="eyebrow">Toolkit</p>
+      <h2>What I work with</h2>
       <dl class="toolkit">
-        <div><dt>Engines</dt><dd>Unity (C#), Godot (GDScript), VR: XR Interaction Toolkit, Meta Quest 3</dd></div>
+        <div><dt>Engines &amp; code</dt><dd>Unity, C#, Godot (GDScript), XR Interaction Toolkit, Meta Quest 3</dd></div>
         <div><dt>Unity</dt><dd>Input System, ScriptableObjects, Physics, Animator &amp; Timeline, Particle System, NavMesh, Tilemap, Cinemachine</dd></div>
         <div><dt>Architecture</dt><dd>Component-based, MVC, State Machines, Observer, Inversion of Control</dd></div>
-        <div><dt>Workflow</dt><dd>AI-assisted development (Claude Code, Codex)</dd></div>
+        <div><dt>Production</dt><dd>Project management, Scrum, agile &amp; waterfall, Design Thinking, Jira, Trello, Notion, Miro</dd></div>
+        <div><dt>Design</dt><dd>Game design, UI/UX design, user-centred design, product design, storyboarding, Figma</dd></div>
+        <div><dt>AI</dt><dd>AI-assisted development with Claude Code and Codex</dd></div>
         <div><dt>Version control</dt><dd>Git, Git LFS, GitHub, GitLab</dd></div>
-        <div><dt>Planning</dt><dd>Scrum, Jira, Trello, Notion, Miro, Design Thinking</dd></div>
-        <div><dt>Art &amp; media</dt><dd>Blender, Aseprite, Affinity, DaVinci Resolve, Adobe Creative Suite</dd></div>
+        <div><dt>Art &amp; media</dt><dd>Blender, Aseprite, Procreate, Affinity, DaVinci Resolve, Adobe Creative Suite, Microsoft Office</dd></div>
       </dl>
     </section>
 
-    <!-- 7. CV -->
+    <!-- CV -->
     <section id="cv" class="section">
-      <h2>CV</h2>
+      <p class="eyebrow">CV</p>
+      <h2>Download my CV</h2>
       <div class="buttons">
-        <a class="btn btn--primary" href="assets/cv/peter-sand-cv-technical.pdf" download>CV – Technical (PDF)</a>
-        <a class="btn" href="assets/cv/peter-sand-cv-game-design.pdf" download>CV – Game Design (PDF)</a>
+        <a class="btn btn--primary" href="assets/cv/leon-pang-cv-technical.pdf" download>CV – Technical (PDF)</a>
+        <a class="btn" href="assets/cv/leon-pang-cv-game-design.pdf" download>CV – Game Design (PDF)</a>
       </div>
     </section>
 
-    <!-- 8. Contact -->
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Open to roles and collaborations. The fastest way to reach me is email.</p>
+    <!-- Contact -->
+    <section id="contact" class="section contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk games</h2>
+      <p>Open to roles, collaborations and a good conversation about games. Email is the fastest way to reach me.</p>
       <div class="buttons">
         <!-- TODO: replace with real email -->
         <a class="btn btn--primary" href="mailto:you@example.com">you@example.com</a>
@@ -157,7 +228,7 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year">2026</span> Peter Sand</p>
+    <p>© <span id="year">2026</span> Leon Pang · Munich</p>
   </footer>
 </body>
 </html>
