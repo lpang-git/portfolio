@@ -43,7 +43,6 @@ The map uses Leaflet (bundled in `assets/vendor/leaflet/`) with CARTO dark tiles
 ## Still to add
 
 - [ ] Photo → `assets/img/leon.jpg`, then swap the placeholder in the hero (`index.html`, comment marks the spot)
-- [ ] Reel → `assets/media/reel.mp4` (or a YouTube/Vimeo embed), swap the placeholder in `#reel`
 - [ ] One GIF/screenshot per project → `assets/media/`, set `media.src` in `projects.json`
 - [ ] CVs → `assets/cv/leon-pang-cv-technical.pdf` and `assets/cv/leon-pang-cv-game-design.pdf`
 - [ ] Email in `#contact`
