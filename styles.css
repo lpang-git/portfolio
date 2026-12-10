@@ -141,13 +141,22 @@ main, .topbar, .footer { max-width: var(--max); margin: 0 auto; padding: 0 1rem;
   transform: translateY(-1px);
 }
 .hero__photo {
-  width: min(260px, 62vw);
+  width: min(240px, 60vw);
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 2 / 3;
   border-radius: 28px;
   object-fit: cover;
   transform: rotate(2deg);
   box-shadow: 0 30px 60px -20px rgba(143, 123, 255, 0.45);
+}
+
+/* Phones: eyebrow, then photo, then name and the rest. */
+@media (max-width: 819px) {
+  .hero { gap: 0; }
+  .hero__text { display: contents; }
+  .hero .eyebrow { order: 0; }
+  .hero__photo { order: 1; margin: 0.75rem 0 2rem; }
+  .hero__text > :not(.eyebrow) { order: 2; }
 }
 
 @media (min-width: 820px) {
