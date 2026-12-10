@@ -35,6 +35,7 @@ h2 { font-size: clamp(1.7rem, 4.5vw, 2.5rem); max-width: 22ch; }
 h3 { font-size: 1.15rem; }
 
 img, video { display: block; max-width: 100%; }
+.cards > *, .games > *, .pillars > *, .passions > *, .world-list > * { min-width: 0; }
 
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
@@ -106,9 +107,8 @@ main, .topbar, .footer { max-width: var(--max); margin: 0 auto; padding: 0 1rem;
 }
 .hero__glow {
   position: absolute;
-  inset: -20% -30% auto auto;
-  width: 70vw;
-  max-width: 700px;
+  inset: -20% 0 auto auto;
+  width: min(700px, 100%);
   aspect-ratio: 1;
   background: radial-gradient(closest-side, rgba(143, 123, 255, 0.28), transparent),
               radial-gradient(closest-side at 30% 70%, rgba(255, 92, 92, 0.22), transparent);
@@ -268,34 +268,33 @@ main, .topbar, .footer { max-width: var(--max); margin: 0 auto; padding: 0 1rem;
 .passions { display: grid; gap: 2.25rem; margin-top: 2rem; }
 .passion-group__title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; }
 .passion-group__icon { font-size: 1.3rem; }
-.passion-row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(170px, 210px);
-  gap: 1rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-  scroll-snap-type: x mandatory;
-}
+/* Stacked on phones, side by side on wider screens: no sideways scrolling. */
+.passion-row { display: grid; gap: 0.9rem; }
+@media (min-width: 640px) { .passion-row { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 .passion {
-  scroll-snap-align: start;
-  padding: 0.75rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 1rem;
+  align-items: start;
+  align-content: start;
+  min-width: 0;
+  padding: 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   transition: transform 0.2s, border-color 0.2s;
 }
-.passion:hover { transform: translateY(-3px) rotate(-0.5deg); border-color: var(--accent); }
-.passion__img { width: 100%; aspect-ratio: 3 / 4; border-radius: 10px; object-fit: cover; margin-bottom: 0.75rem; }
+.passion:hover { transform: translateY(-3px); border-color: var(--accent); }
+.passion__img { grid-row: span 2; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
 .passion__img--empty {
   display: grid;
   place-items: center;
-  font: 700 2.2rem/1 var(--display);
-  color: rgba(255, 255, 255, 0.85);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--surface-2)), color-mix(in srgb, var(--accent-2) 22%, var(--surface-2)));
+  font: 700 1.3rem/1 var(--display);
+  color: #fff;
+  background: var(--grad);
 }
-.passion__title { margin: 0; font-weight: 600; }
-.passion__note { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.88rem; }
+.passion__title { margin: 0.2rem 0 0; font-weight: 600; }
+.passion__note { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .passion.is-placeholder { border-style: dashed; }
 .passion.is-placeholder .passion__title, .passion.is-placeholder .passion__note { opacity: 0.6; }
 
