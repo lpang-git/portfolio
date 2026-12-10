@@ -32,7 +32,7 @@ Cards appear in the order of the file.
 - [ ] One GIF/screenshot per project → `assets/media/`, set `media.src` in `projects.json`
 - [ ] Case-study GIFs/sketches → replace the `.placeholder` divs in `#case-study`
 - [ ] CVs → `assets/cv/peter-sand-cv-technical.pdf` and `assets/cv/peter-sand-cv-game-design.pdf`
-- [ ] Email and LinkedIn URL in `#contact`
+- [ ] Email in `#contact`
 - [ ] Domain: make `og:image` / `og:url` absolute in `<head>`
 - [ ] 2Sync: use only public or approved material
 - [ ] Studio Odyssey: agree with the team on what can be shown, then set `published: true`
