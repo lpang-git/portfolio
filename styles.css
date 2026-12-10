@@ -142,6 +142,7 @@ main, .topbar, .footer { max-width: var(--max); margin: 0 auto; padding: 0 1rem;
 }
 .hero__photo {
   width: min(260px, 62vw);
+  height: auto;
   aspect-ratio: 1;
   border-radius: 28px;
   object-fit: cover;
