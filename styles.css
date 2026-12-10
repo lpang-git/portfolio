@@ -80,33 +80,69 @@ main { counter-reset: section 1; } /* the hero is 01 */
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
-.section > .eyebrow::before {
-  content: counter(section, decimal-leading-zero);
-  font-family: var(--serif);
-  color: var(--gold);
-  letter-spacing: 0.05em;
-}
-
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 62ch; }
 
-/* Diagonal overlay that slides in behind the active section's heading */
-.section::before {
-  content: "";
+/* ───────── Section headers, styled after the games' menus ─────────
+   Label and heading sit at an angle. When a section takes focus, its heading
+   flips to a white slab with dark text (like a selected menu entry), a huge
+   outlined number lights up, and shards sweep across behind it. */
+.section > .eyebrow,
+.section > h2 { transform: rotate(-3deg); transform-origin: left bottom; }
+.section > h2 { position: relative; margin: 0.15em 0 0.9em; line-height: 1.34; max-width: 20ch; }
+.section > h2 span {
+  padding: 0 0.28em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
+}
+.section.is-active > h2 span { background: var(--white); color: var(--bg); box-shadow: 0.16em 0.16em 0 var(--blue); }
+
+.section::after {
+  content: counter(section, decimal-leading-zero);
   position: absolute;
   z-index: -1;
-  top: 3.2rem;
-  left: -60vw;
-  width: calc(60vw + min(78%, 720px));
-  height: clamp(9rem, 18vw, 12rem);
-  background:
-    linear-gradient(90deg, transparent, rgba(47, 107, 255, 0.28) 55%, rgba(47, 107, 255, 0.12)),
-    linear-gradient(90deg, transparent 0 calc(100% - 3px), var(--gold) calc(100% - 3px));
-  clip-path: polygon(0 0, 100% 0, calc(100% - 5rem) 100%, 0 100%);
-  opacity: 0;
-  transform: translateX(-6%);
-  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  top: 1.5rem;
+  right: 0;
+  font: 700 clamp(6rem, 20vw, 12rem)/1 var(--display);
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(214, 178, 94, 0.22);
+  transform: rotate(-8deg);
+  pointer-events: none;
+  transition: -webkit-text-stroke-color 0.4s, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.section.is-active::before { opacity: 1; transform: none; }
+.section.is-active::after { -webkit-text-stroke-color: var(--gold); transform: rotate(-8deg) translateX(-14px); }
+
+/* Cut-in (inserted by main.js): a blue band that stays, plus two shards that sweep once */
+.cutin {
+  position: absolute;
+  z-index: -1;
+  top: 2.2rem;
+  left: -50vw;
+  right: -50vw;
+  height: clamp(10rem, 20vw, 14rem);
+  overflow: hidden;
+  pointer-events: none;
+  transform: rotate(-3deg);
+}
+.cutin i { position: absolute; top: 0; bottom: 0; display: block; transform: skewX(-28deg); opacity: 0; }
+.cutin i:nth-child(1) {
+  left: 0;
+  width: calc(50vw + min(72%, 700px));
+  background: linear-gradient(90deg, transparent 25%, rgba(47, 107, 255, 0.3) 72%, rgba(47, 107, 255, 0.16));
+  border-right: 4px solid var(--gold);
+  transform: translateX(-25%) skewX(-28deg);
+  transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.cutin i:nth-child(2) { left: 50vw; width: 3.5rem; background: var(--white); }
+.cutin i:nth-child(3) { left: calc(50vw + 5rem); width: 7px; background: var(--gold); }
+.is-active > .cutin i:nth-child(1) { opacity: 1; transform: skewX(-28deg); }
+.is-active > .cutin i:nth-child(2) { animation: shard 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) 0.05s; }
+.is-active > .cutin i:nth-child(3) { animation: shard 0.75s cubic-bezier(0.3, 0.7, 0.3, 1) 0.12s; }
+@keyframes shard {
+  0% { opacity: 0; transform: translateX(-55vw) skewX(-28deg); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(65vw) skewX(-28deg); }
+}
 
 /* Sections that are not the current focus step back */
 .js-focus .section { transition: opacity 0.5s ease; }
@@ -187,8 +223,19 @@ main { counter-reset: section 1; } /* the hero is 01 */
   transition: clip-path 0.45s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
 }
 .menu__logo { display: none; }
-.menu__list { counter-reset: item; list-style: none; margin: 0; padding: 0; }
-.menu__list li { counter-increment: item; }
+.menu__list { --step: 0.9rem; counter-reset: item; list-style: none; margin: 0; padding: 0; transform: rotate(-6deg); transform-origin: left center; }
+.menu__list li { counter-increment: item; margin-left: calc(var(--i, 0) * var(--step)); }
+.menu__list li:nth-child(1) { --i: 0; }
+.menu__list li:nth-child(2) { --i: 1; }
+.menu__list li:nth-child(3) { --i: 2; }
+.menu__list li:nth-child(4) { --i: 3; }
+.menu__list li:nth-child(5) { --i: 4; }
+.menu__list li:nth-child(6) { --i: 5; }
+.menu__list li:nth-child(7) { --i: 6; }
+.menu__list li:nth-child(8) { --i: 7; }
+.menu__list li:nth-child(9) { --i: 8; }
+.menu__list li:nth-child(10) { --i: 9; }
+.menu__list li:nth-child(11) { --i: 10; }
 .menu__list a {
   position: relative;
   z-index: 0;
@@ -216,7 +263,7 @@ main { counter-reset: section 1; } /* the hero is 01 */
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .menu__list a:hover { color: var(--white); transform: translateX(6px); }
-.menu__list a.is-current { color: var(--bg); transform: translateX(10px); }
+.menu__list a.is-current { color: var(--bg); transform: translateX(10px) scale(1.14); transform-origin: left center; }
 .menu__list a.is-current::after { transform: none; }
 .menu__list a.is-current::before { color: var(--blue-deep); opacity: 1; }
 body.menu-open { overflow: hidden; }
@@ -246,7 +293,8 @@ body.menu-open { overflow: hidden; }
   }
   .menu__logo { display: inline-block; margin: 0 0 2.5rem 0.8rem; }
   .menu__logo .logo { width: 3rem; height: 3rem; font-size: 1.2rem; }
-  .menu__list a { font-size: 1.15rem; padding: 0.4rem 1rem 0.4rem 0.8rem; margin-right: 2rem; }
+  .menu__list { --step: 0.22rem; transform: rotate(-4deg); }
+  .menu__list a { font-size: 1.15rem; padding: 0.4rem 1rem 0.4rem 0.8rem; margin-right: 2.2rem; }
   .menu__list a::before { font-size: 0.7rem; }
 }
 
@@ -296,8 +344,9 @@ body.menu-open { overflow: hidden; }
 .hero__slash i:nth-child(2) { right: calc(50vw + min(44%, 560px) - 2rem); width: 3px; background: var(--gold); opacity: 0.5; }
 .hero__slash i:nth-child(3) { right: calc(50vw + min(44%, 560px) + 1.5rem); width: 70px; background: rgba(47, 107, 255, 0.1); }
 
-.hero h1 { margin-bottom: 1.25rem; }
-.hero h1 span { display: inline-block; }
+.hero h1 { margin: 0.2em 0 1.4rem; line-height: 0.92; transform: rotate(-4deg); transform-origin: left bottom; }
+.hero h1 span { display: block; }
+.hero h1 span + span { margin-left: 0.55em; }
 .hero__job {
   display: inline-flex;
   align-items: stretch;
@@ -441,19 +490,26 @@ body.menu-open { overflow: hidden; }
 /* Games */
 .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 1.5rem; }
 .tab {
+  position: relative;
+  isolation: isolate;
   padding: 0.8rem 1.8rem;
   border: 0;
-  clip-path: var(--para);
-  background: var(--panel);
+  background: none;
   color: var(--muted);
   font: 700 0.95rem/1 var(--display);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.2s, background 0.2s, transform 0.2s;
+  transition: color 0.2s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.tab:hover { color: var(--white); background: var(--panel-2); }
-.tab[aria-selected="true"] { background: var(--white); color: var(--bg); transform: translateY(-3px); }
+.tab::before, .tab::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--para); transition: background 0.2s, transform 0.25s, opacity 0.25s; }
+.tab::before { background: var(--blue); opacity: 0; }
+.tab::after { background: var(--panel); }
+.tab:hover { color: var(--white); }
+.tab:hover::after { background: var(--panel-2); }
+.tab[aria-selected="true"] { color: var(--bg); transform: translateY(-3px) rotate(-3deg) scale(1.08); }
+.tab[aria-selected="true"]::after { background: var(--white); }
+.tab[aria-selected="true"]::before { opacity: 1; transform: translate(6px, 6px); }
 
 .games { display: grid; gap: 1.25rem; animation: slash-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .games[hidden] { display: none; }
@@ -580,6 +636,6 @@ body.menu-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .section::before, .js-focus .section, .menu, .menu__list a, .menu__list a::after, .btn, .card, .game, .tab, .passion { transition: none; }
-  .eq i, .games { animation: none; }
+  .cutin i, .section::after, .section > h2 span, .js-focus .section, .menu, .menu__list a, .menu__list a::after, .btn, .card, .game, .tab, .passion { transition: none; }
+  .eq i, .games, .is-active > .cutin i { animation: none !important; }
 }

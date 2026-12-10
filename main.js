@@ -227,15 +227,19 @@ const observer = "IntersectionObserver" in window
           t.classList.add("is-visible");
           observer.unobserve(t);
           // Drop the reveal classes afterwards so hover transforms work again.
-          setTimeout(() => t.classList.remove("reveal", "is-visible"), 700);
+          setTimeout(() => {
+            t.classList.remove("reveal", "is-visible");
+            t.style.transitionDelay = "";
+          }, 900);
         }
       });
     }, { rootMargin: "0px 0px -10% 0px" })
   : null;
 
 function watch(nodes) {
-  nodes.forEach((n) => {
+  nodes.forEach((n, i) => {
     n.classList.add("reveal");
+    n.style.transitionDelay = `${(i % 3) * 90}ms`; // cards in a row slide in one after another
     observer ? observer.observe(n) : n.classList.add("is-visible");
   });
 }
@@ -260,7 +264,15 @@ getJSON("data/games.json").then((g) => g && renderGames(g));
 getJSON("data/places.json").then((p) => p && renderWorld(p));
 load("data/projects.json", document.getElementById("project-list"), renderCard);
 load("data/passions.json", document.getElementById("passion-list"), renderPassionGroup);
-watch(document.querySelectorAll(".section > h2, .pillar, .timeline li, .listening__card"));
+watch(document.querySelectorAll(".pillar, .timeline li, .listening__card"));
+
+// Cut-in shapes behind each section heading (styled in styles.css).
+document.querySelectorAll(".section").forEach((section) => {
+  const cutin = el("div", "cutin");
+  cutin.setAttribute("aria-hidden", "true");
+  cutin.append(el("i"), el("i"), el("i"));
+  section.prepend(cutin);
+});
 
 // Menu: side rail on desktop, full-screen overlay on phones.
 const menu = document.getElementById("menu");
