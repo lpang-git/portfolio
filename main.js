@@ -262,4 +262,43 @@ load("data/projects.json", document.getElementById("project-list"), renderCard);
 load("data/passions.json", document.getElementById("passion-list"), renderPassionGroup);
 watch(document.querySelectorAll(".section > h2, .pillar, .timeline li, .listening__card"));
 
+// Menu: side rail on desktop, full-screen overlay on phones.
+const menu = document.getElementById("menu");
+const toggle = document.querySelector(".menu-toggle");
+
+function setMenu(open) {
+  menu.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.firstElementChild.textContent = open ? "Close" : "Menu";
+}
+toggle.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+menu.addEventListener("click", (e) => {
+  const link = e.target.closest("a");
+  if (!link) return;
+  setMenu(false);
+  const target = document.querySelector(link.getAttribute("href"));
+  if (target && target.id) focusOn(target);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+// The section crossing the middle of the screen becomes the focus: its diagonal
+// overlay slides in, its menu entry lights up, and the other sections step back.
+const links = [...menu.querySelectorAll(".menu__list a")];
+const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+function focusOn(target) {
+  targets.forEach((t) => t.classList.toggle("is-active", t === target));
+  links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === `#${target.id}`));
+}
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js-focus");
+  const focusObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.isIntersecting && focusOn(e.target));
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  targets.forEach((t) => focusObserver.observe(t));
+  focusOn(targets[0]);
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();

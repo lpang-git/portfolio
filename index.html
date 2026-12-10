@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Leon Pang – Game Design, Development & Production</title>
   <meta name="description" content="Leon Pang: game designer and developer from Munich with a focus on production and project management. Projects, and the games and stories that inspire him.">
-  <meta name="theme-color" content="#0e0d12">
+  <meta name="theme-color" content="#070b16">
 
   <!-- TODO: once the site has a final URL, make og:image absolute -->
   <meta property="og:type" content="website">
@@ -18,31 +18,43 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <a class="topbar__name" href="#top"><span class="logo">LP</span> Leon Pang</a>
-    <nav class="topbar__nav" aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#games">Games</a>
-      <a href="#journey">Journey</a>
-      <a href="#world">World</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
   </header>
 
-  <main id="top">
+  <nav class="menu" id="menu" aria-label="Sections">
+    <a class="menu__logo" href="#top"><span class="logo">LP</span></a>
+    <ol class="menu__list">
+      <li><a href="#top">Profile</a></li>
+      <li><a href="#what">What I do</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#games">Games</a></li>
+      <li><a href="#passions">Inspiration</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#toolkit">Toolkit</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#world">World</a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
     <!-- Hero: who I am -->
-    <section class="hero">
-      <div class="hero__glow" aria-hidden="true"></div>
+    <section class="hero" id="top">
+      <div class="hero__slash" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero__text">
         <p class="eyebrow">Game design · Development · Production</p>
-        <h1>Leon <span class="grad">Pang</span></h1>
+        <h1><span>Leon</span> <span class="gold">Pang</span></h1>
         <div class="hero__job">
-          <span class="dot" aria-hidden="true"></span>
+          <span class="hero__job-tag">Now</span>
           <div>
             <p class="hero__job-title">Trainee in Production, Business Operations &amp; AI</p>
             <p class="hero__job-org">Chimera Entertainment · Munich · since Dec 2026</p>
@@ -55,7 +67,9 @@
           <a class="btn" href="#contact">Contact</a>
         </div>
       </div>
-      <img class="hero__photo" src="assets/img/leon.jpg" alt="Portrait of Leon Pang" width="800" height="1200" fetchpriority="high">
+      <div class="hero__portrait">
+        <img class="hero__photo" src="assets/img/leon.jpg" alt="Portrait of Leon Pang" width="800" height="1200" fetchpriority="high">
+      </div>
     </section>
 
     <!-- Currently listening (data/music.json) -->
