@@ -238,32 +238,6 @@ main, .topbar, .footer { max-width: var(--max); margin: 0 auto; padding: 0 1rem;
 .card__built li::marker { color: var(--accent-2); }
 .card .buttons { margin-top: auto; }
 
-/* Case study */
-.case {
-  margin: 2rem -1rem;
-  padding: 4.5rem 1rem;
-  border-radius: 24px;
-  background: linear-gradient(180deg, var(--surface), transparent);
-}
-.case__step { display: grid; gap: 1rem; padding: 2rem 0; border-top: 1px solid var(--border); }
-.case__step:first-of-type { margin-top: 1.5rem; }
-.case__step p { margin: 0; max-width: 60ch; }
-.case__num {
-  font-family: var(--display);
-  background: var(--grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-right: 0.5rem;
-}
-.case__step .btn { justify-self: start; }
-
-@media (min-width: 820px) {
-  .case { padding: 4.5rem 2.5rem; margin: 2rem -2.5rem; }
-  .case__step { grid-template-columns: 1fr 1fr; align-items: start; column-gap: 2.5rem; }
-  .case__step h3 { grid-column: 1 / -1; }
-}
-
 /* Passions */
 .passions { display: grid; gap: 2.25rem; margin-top: 2rem; }
 .passion-group__title { display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; }
@@ -424,18 +398,6 @@ main, .topbar, .footer { max-width: var(--max); margin: 0 auto; padding: 0 1rem;
   transition: transform 0.2s, border-color 0.2s;
 }
 .game:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
-.game__cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.game__cover--empty {
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  text-align: center;
-  font: 700 1.3rem/1.2 var(--display);
-  color: rgba(255, 255, 255, 0.85);
-  background:
-    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08), transparent 40%),
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 35%, var(--surface-2)), color-mix(in srgb, var(--accent-2) 35%, var(--surface-2)));
-}
 .game__body { padding: 1.2rem 1.3rem 1.4rem; }
 .game__title { margin-bottom: 0.2rem; font-size: 1.2rem; }
 .game__date { margin: 0 0 0.7rem; color: var(--muted); font-size: 0.85rem; }

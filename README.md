@@ -32,7 +32,7 @@ All in `data/`. Edit the JSON, push, and the site updates.
 | File | What it drives |
 |------|----------------|
 | `music.json` | "Currently listening to" card under the hero. Set `title`, `artist`, optional `cover` (square image) and `url` (Spotify/YouTube link). Delete `"placeholder": true` |
-| `games.json` | "Games I love" tabs. One group per tab; each game has `title`, `released`, `genres`, `text`, optional `image` (16:9) |
+| `games.json` | "Games I love" tabs. One group per tab; each game has `title`, `released`, `genres`, `text` |
 | `passions.json` | "Inspiration" cards. Groups with `"published": false` are hidden |
 | `places.json` | Cross-cultural tracker map. Each place: `city`, `country`, `lat`, `lng`, `kind` (`home`, `lived`, `studied`, `worked`, `visited`), `note` |
 
@@ -45,12 +45,10 @@ The map uses Leaflet (bundled in `assets/vendor/leaflet/`) with CARTO dark tiles
 - [ ] Photo → `assets/img/leon.jpg`, then swap the placeholder in the hero (`index.html`, comment marks the spot)
 - [ ] Reel → `assets/media/reel.mp4` (or a YouTube/Vimeo embed), swap the placeholder in `#reel`
 - [ ] One GIF/screenshot per project → `assets/media/`, set `media.src` in `projects.json`
-- [ ] Case-study GIFs/sketches → replace the `.placeholder` divs in `#case-study`
 - [ ] CVs → `assets/cv/leon-pang-cv-technical.pdf` and `assets/cv/leon-pang-cv-game-design.pdf`
 - [ ] Email in `#contact`
 - [ ] Current song → `data/music.json`
 - [ ] More places (trips, other countries) → `data/places.json`
-- [ ] Game cover art (optional) → `data/games.json`
 - [ ] Pop culture and hobbies → `data/passions.json` (currently hidden)
 - [ ] Domain: make `og:image` / `og:url` absolute in `<head>`
 - [ ] 2Sync: use only public or approved material

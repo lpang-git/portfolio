@@ -112,13 +112,6 @@ function renderListening(music) {
 
 function renderGame(game) {
   const card = el("article", "game");
-  if (game.image) {
-    const img = el("img", "game__cover");
-    Object.assign(img, { src: game.image, alt: `${game.title} cover`, loading: "lazy", decoding: "async" });
-    card.append(img);
-  } else {
-    card.append(el("div", "game__cover game__cover--empty", game.title));
-  }
   const body = el("div", "game__body");
   body.append(el("h3", "game__title", game.title));
   body.append(el("p", "game__date", `Released ${game.released}`));
@@ -267,6 +260,6 @@ getJSON("data/games.json").then((g) => g && renderGames(g));
 getJSON("data/places.json").then((p) => p && renderWorld(p));
 load("data/projects.json", document.getElementById("project-list"), renderCard);
 load("data/passions.json", document.getElementById("passion-list"), renderPassionGroup);
-watch(document.querySelectorAll(".section > h2, .pillar, .case__step, .timeline li, .listening__card"));
+watch(document.querySelectorAll(".section > h2, .pillar, .timeline li, .listening__card"));
 
 document.getElementById("year").textContent = new Date().getFullYear();
