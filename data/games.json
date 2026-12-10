@@ -1,0 +1,80 @@
+[
+  {
+    "category": "Politics",
+    "games": [
+      {
+        "title": "Cyberpunk 2077",
+        "released": "10 December 2020",
+        "genres": ["Action RPG", "Open world", "Cyberpunk"],
+        "image": "",
+        "text": "A contemporary political statement built on a political statement from over 20 years ago. My heart bleeds for its dystopian vision."
+      },
+      {
+        "title": "Fallout 4",
+        "released": "10 November 2015",
+        "genres": ["Action RPG", "Open world", "Post-apocalyptic"],
+        "image": "",
+        "text": "Another testament to the geopolitical state of the world. Everyone fears a third world war. Personally, it's a fantasy I revel in."
+      },
+      {
+        "title": "The Elder Scrolls V: Skyrim",
+        "released": "11 November 2011",
+        "genres": ["Action RPG", "Open world", "Fantasy"],
+        "image": "",
+        "text": "Politics again, but my sarcastic side visualised. I lose myself in its lore to make fun of racism, and to understand its complexity."
+      }
+    ]
+  },
+  {
+    "category": "Expression",
+    "games": [
+      {
+        "title": "Minecraft",
+        "released": "18 November 2011",
+        "genres": ["Sandbox", "Survival", "Building"],
+        "image": "",
+        "text": "It lives from us making memories in it. A game that proves humans can be creative in millions of ways."
+      },
+      {
+        "title": "Stardew Valley",
+        "released": "26 February 2016",
+        "genres": ["Farming sim", "Life sim", "RPG"],
+        "image": "",
+        "text": "Everyone knows the human drive for survival, but Stardew Valley showed us the modern yearning for a simple, self-made life on a farm."
+      },
+      {
+        "title": "Enshrouded",
+        "released": "24 January 2024 (Early Access)",
+        "genres": ["Survival", "Action RPG", "Base building"],
+        "image": "",
+        "text": "I love organising chests and building my own home. I could name The Sims 4, Terraria or even Fallout 4 for base building, one of my favourite things to do, and it goes hand in hand with project management. But Enshrouded is the coziest."
+      }
+    ]
+  },
+  {
+    "category": "Worldbuilding",
+    "games": [
+      {
+        "title": "Death Stranding",
+        "released": "8 November 2019",
+        "genres": ["Action", "Open world", "Exploration"],
+        "image": "",
+        "text": "It made me want to visit Iceland. A textbook example of a world that feels uncannily beautiful: the reverse rainbow sends chills down my spine, and Timefall is a genius world mechanic."
+      },
+      {
+        "title": "Subnautica",
+        "released": "23 January 2018",
+        "genres": ["Survival", "Open world", "Underwater exploration"],
+        "image": "",
+        "text": "My inner botanist comes out when I scan flora and fauna while swimming for my life from a Reaper Leviathan. In this game I'm 100% driven by curiosity."
+      },
+      {
+        "title": "Undertale",
+        "released": "15 September 2015",
+        "genres": ["RPG", "Bullet hell", "Indie"],
+        "image": "",
+        "text": "The entire world lives from its characters and its music. Young me started loving game soundtracks when this came out."
+      }
+    ]
+  }
+]

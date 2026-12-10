@@ -1,35 +1,26 @@
 [
   {
-    "category": "Games I play",
-    "icon": "🎮",
+    "category": "Who inspires me",
+    "icon": "✨",
     "items": [
-      { "title": "Game title", "note": "One line on why it stuck with me", "image": "", "placeholder": true },
-      { "title": "Game title", "note": "One line on why it stuck with me", "image": "", "placeholder": true },
-      { "title": "Game title", "note": "One line on why it stuck with me", "image": "", "placeholder": true }
+      { "title": "Hideo Kojima", "note": "His visions, but above all how he turns passion into experiences. I believe in memes.", "image": "" },
+      { "title": "My dad", "note": "For teaching me life lessons and philosophies about work and willingness, pain, and learning by doing.", "image": "" },
+      { "title": "jacksepticeye", "note": "Compassion and humility: what it means to be a good person.", "image": "" }
     ]
   },
   {
     "category": "Pop culture I love",
     "icon": "🎬",
+    "published": false,
     "items": [
-      { "title": "Film / series / anime / book", "note": "What I love about it", "image": "", "placeholder": true },
-      { "title": "Film / series / anime / book", "note": "What I love about it", "image": "", "placeholder": true },
       { "title": "Film / series / anime / book", "note": "What I love about it", "image": "", "placeholder": true }
-    ]
-  },
-  {
-    "category": "What inspires me",
-    "icon": "✨",
-    "items": [
-      { "title": "A designer, studio or idea", "note": "How it shapes the way I work", "image": "", "placeholder": true },
-      { "title": "A designer, studio or idea", "note": "How it shapes the way I work", "image": "", "placeholder": true }
     ]
   },
   {
     "category": "Outside work",
     "icon": "🌱",
+    "published": false,
     "items": [
-      { "title": "Hobby", "note": "What I do when I'm not making games", "image": "", "placeholder": true },
       { "title": "Hobby", "note": "What I do when I'm not making games", "image": "", "placeholder": true }
     ]
   }

@@ -27,8 +27,9 @@
     <a class="topbar__name" href="#top"><span class="logo">LP</span> Leon Pang</a>
     <nav class="topbar__nav" aria-label="Sections">
       <a href="#projects">Projects</a>
-      <a href="#passions">Passions</a>
+      <a href="#games">Games</a>
       <a href="#journey">Journey</a>
+      <a href="#world">World</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -39,18 +40,37 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__text">
         <p class="eyebrow">Game design · Development · Production</p>
-        <h1>Hi, I'm <span class="grad">Leon</span>.</h1>
+        <h1>Leon <span class="grad">Pang</span></h1>
+        <div class="hero__job">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <p class="hero__job-title">Trainee in Production, Business Operations &amp; AI</p>
+            <p class="hero__job-org">Chimera Entertainment · Munich · since Dec 2026</p>
+          </div>
+        </div>
         <p class="hero__tagline">I make games and keep the projects behind them on track, turning ideas into concepts a team can actually ship.</p>
-        <p class="hero__now"><span class="dot" aria-hidden="true"></span><span>Currently: Trainee in Production, Business Operations &amp; AI at <strong>Chimera Entertainment</strong>, Munich</span></p>
         <div class="buttons">
-          <a class="btn btn--primary" href="#projects">See my games</a>
-          <a class="btn" href="#passions">What I love</a>
+          <a class="btn btn--primary" href="#projects">See my work</a>
+          <a class="btn" href="#games">Games I love</a>
           <a class="btn" href="#contact">Contact</a>
         </div>
       </div>
       <!-- Replace with <img class="hero__photo" src="assets/img/leon.jpg" alt="Leon Pang" width="400" height="400"> -->
       <div class="hero__photo placeholder" role="img" aria-label="Photo placeholder">
         <span>Photo<br><small>assets/img/leon.jpg</small></span>
+      </div>
+    </section>
+
+    <!-- Currently listening (data/music.json) -->
+    <section id="listening" class="listening" aria-labelledby="listening-label">
+      <div class="listening__card">
+        <div class="listening__cover placeholder" id="listening-cover" aria-hidden="true">♪</div>
+        <div class="listening__info">
+          <p class="eyebrow" id="listening-label"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Currently listening to</p>
+          <p class="listening__title" id="listening-title">…</p>
+          <p class="listening__artist" id="listening-artist"></p>
+        </div>
+        <a class="btn" href="music.html">All the music I love →</a>
       </div>
     </section>
 
@@ -140,11 +160,19 @@
       </div>
     </section>
 
-    <!-- Passions (rendered from data/passions.json) -->
+    <!-- Games I love (data/games.json) -->
+    <section id="games" class="section">
+      <p class="eyebrow">Games I love</p>
+      <h2>Games are the essence of human expression</h2>
+      <p class="lead">Doing, experiencing and reflecting. These are the games that shaped how I think about each.</p>
+      <div class="tabs" role="tablist" aria-label="Game categories" id="game-tabs"></div>
+      <div id="game-panels"></div>
+    </section>
+
+    <!-- Inspiration (data/passions.json) -->
     <section id="passions" class="section">
-      <p class="eyebrow">What I love</p>
-      <h2>Games, stories and the things that inspire me</h2>
-      <p class="lead">The games I play, the pop culture I keep coming back to, and what I do when I'm not working.</p>
+      <p class="eyebrow">Inspiration</p>
+      <h2>The people who shaped me</h2>
       <div id="passion-list" class="passions"></div>
     </section>
 
@@ -224,6 +252,14 @@
         <a class="btn btn--primary" href="mailto:you@example.com">you@example.com</a>
         <a class="btn" href="https://www.linkedin.com/in/leon-pang" target="_blank" rel="noopener">LinkedIn</a>
       </div>
+    </section>
+    <!-- Cross-cultural tracker (data/places.json) -->
+    <section id="world" class="section">
+      <p class="eyebrow">Cross-cultural tracker</p>
+      <h2>Where I've been in the world</h2>
+      <p class="lead" id="world-stats">Places I've lived, studied and worked.</p>
+      <div id="world-map" class="world-map" role="region" aria-label="Map of places Leon has been"></div>
+      <ul id="world-list" class="world-list"></ul>
     </section>
   </main>
 

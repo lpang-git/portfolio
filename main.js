@@ -1,4 +1,4 @@
-// Renders project cards from data/projects.json and passions from data/passions.json.
+// Renders the data-driven sections: music, projects, games, inspiration and the world map (data/*.json).
 // Note: fetch() needs the site to be served over http(s) — open it via a local server, not file://.
 
 function el(tag, className, text) {
@@ -81,7 +81,8 @@ function renderPassionGroup(group) {
       Object.assign(img, { src: item.image, alt: item.title, loading: "lazy", decoding: "async" });
       tile.append(img);
     } else {
-      tile.append(el("div", "passion__img passion__img--empty", group.icon || ""));
+      const initials = item.title.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+      tile.append(el("div", "passion__img passion__img--empty", item.placeholder ? group.icon || "" : initials));
     }
     tile.append(el("p", "passion__title", item.title));
     if (item.note) tile.append(el("p", "passion__note", item.note));
@@ -89,6 +90,139 @@ function renderPassionGroup(group) {
   });
   section.append(row);
   return section;
+}
+
+function renderListening(music) {
+  const cur = music.current;
+  if (!cur) return;
+  document.getElementById("listening-title").textContent = cur.title;
+  document.getElementById("listening-artist").textContent = cur.artist;
+  if (cur.cover) {
+    const img = el("img", "listening__cover");
+    Object.assign(img, { src: cur.cover, alt: "" });
+    document.getElementById("listening-cover").replaceWith(img);
+  }
+  if (cur.url) {
+    const title = document.getElementById("listening-title");
+    const a = el("a", null, cur.title);
+    Object.assign(a, { href: cur.url, target: "_blank", rel: "noopener" });
+    title.replaceChildren(a);
+  }
+}
+
+function renderGame(game) {
+  const card = el("article", "game");
+  if (game.image) {
+    const img = el("img", "game__cover");
+    Object.assign(img, { src: game.image, alt: `${game.title} cover`, loading: "lazy", decoding: "async" });
+    card.append(img);
+  } else {
+    card.append(el("div", "game__cover game__cover--empty", game.title));
+  }
+  const body = el("div", "game__body");
+  body.append(el("h3", "game__title", game.title));
+  body.append(el("p", "game__date", `Released ${game.released}`));
+  const chips = el("ul", "chips");
+  game.genres.forEach((g) => chips.append(el("li", null, g)));
+  body.append(chips);
+  body.append(el("p", "game__text", game.text));
+  card.append(body);
+  return card;
+}
+
+function renderGames(groups) {
+  const tabs = document.getElementById("game-tabs");
+  const panels = document.getElementById("game-panels");
+
+  const select = (i) => {
+    tabs.querySelectorAll("[role=tab]").forEach((t, j) => {
+      t.setAttribute("aria-selected", String(i === j));
+      t.tabIndex = i === j ? 0 : -1;
+    });
+    panels.querySelectorAll("[role=tabpanel]").forEach((p, j) => (p.hidden = i !== j));
+  };
+
+  groups.forEach((group, i) => {
+    const id = group.category.toLowerCase();
+    const tab = el("button", "tab", group.category);
+    Object.assign(tab, { type: "button", id: `tab-${id}` });
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", `panel-${id}`);
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = (i + step + groups.length) % groups.length;
+      select(next);
+      tabs.children[next].focus();
+    });
+    tabs.append(tab);
+
+    const panel = el("div", "games");
+    Object.assign(panel, { id: `panel-${id}` });
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    group.games.forEach((g) => panel.append(renderGame(g)));
+    panels.append(panel);
+  });
+  select(0);
+}
+
+// The map library (~150 KB) only loads once the map is about to scroll into view.
+function loadAsset(tag, attrs) {
+  return new Promise((resolve, reject) => {
+    const node = Object.assign(document.createElement(tag), attrs, { onload: resolve, onerror: reject });
+    document.head.append(node);
+  });
+}
+
+const KIND_LABELS = { home: "Home", lived: "Lived", studied: "Studied", worked: "Worked", visited: "Visited" };
+
+function renderWorld(places) {
+  const countries = new Set(places.map((p) => p.country));
+  document.getElementById("world-stats").textContent =
+    `${places.length} ${places.length === 1 ? "city" : "cities"} in ${countries.size} ${countries.size === 1 ? "country" : "countries"} so far: places I've lived, studied and worked.`;
+
+  const list = document.getElementById("world-list");
+  places.forEach((p) => {
+    const li = el("li", `world-item world-item--${p.kind}`);
+    li.append(el("span", "world-item__kind", KIND_LABELS[p.kind] || p.kind));
+    li.append(el("strong", null, `${p.city}, ${p.country}`));
+    if (p.note) li.append(el("span", "world-item__note", p.note));
+    list.append(li);
+  });
+
+  const mapEl = document.getElementById("world-map");
+  const init = () =>
+    Promise.all([
+      loadAsset("link", { rel: "stylesheet", href: "assets/vendor/leaflet/leaflet.css" }),
+      loadAsset("script", { src: "assets/vendor/leaflet/leaflet.js" }),
+    ]).then(() => {
+      const map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, worldCopyJump: true });
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: "abcd",
+        maxZoom: 18,
+      }).addTo(map);
+      const markers = places.map((p) =>
+        L.circleMarker([p.lat, p.lng], { radius: p.kind === "home" ? 9 : 7, className: `pin pin--${p.kind}` })
+          .bindPopup(`<strong>${p.city}, ${p.country}</strong><br>${p.note || ""}`)
+          .addTo(map)
+      );
+      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40], maxZoom: 5 });
+    }).catch((err) => console.error("Could not load the map:", err));
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        init();
+      }
+    }, { rootMargin: "400px 0px" });
+    io.observe(mapEl);
+  } else {
+    init();
+  }
 }
 
 // Fade sections in as they scroll into view.
@@ -124,8 +258,15 @@ function load(url, target, render) {
     .catch((err) => console.error(`Could not load ${url}:`, err));
 }
 
+function getJSON(url) {
+  return fetch(url).then((res) => res.json()).catch((err) => console.error(`Could not load ${url}:`, err));
+}
+
+getJSON("data/music.json").then((m) => m && renderListening(m));
+getJSON("data/games.json").then((g) => g && renderGames(g));
+getJSON("data/places.json").then((p) => p && renderWorld(p));
 load("data/projects.json", document.getElementById("project-list"), renderCard);
 load("data/passions.json", document.getElementById("passion-list"), renderPassionGroup);
-watch(document.querySelectorAll(".section > h2, .pillar, .case__step, .timeline li"));
+watch(document.querySelectorAll(".section > h2, .pillar, .case__step, .timeline li, .listening__card"));
 
 document.getElementById("year").textContent = new Date().getFullYear();
