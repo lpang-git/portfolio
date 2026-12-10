@@ -274,34 +274,12 @@ document.querySelectorAll(".section").forEach((section) => {
   section.prepend(cutin);
 });
 
-// Menu: side rail on desktop, full-screen overlay on phones.
-const menu = document.getElementById("menu");
-const toggle = document.querySelector(".menu-toggle");
-
-function setMenu(open) {
-  menu.classList.toggle("is-open", open);
-  document.body.classList.toggle("menu-open", open);
-  toggle.setAttribute("aria-expanded", String(open));
-  toggle.firstElementChild.textContent = open ? "Close" : "Menu";
-}
-toggle.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
-menu.addEventListener("click", (e) => {
-  const link = e.target.closest("a");
-  if (!link) return;
-  setMenu(false);
-  const target = document.querySelector(link.getAttribute("href"));
-  if (target && target.id) focusOn(target);
-});
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
-// The section crossing the middle of the screen becomes the focus: its diagonal
-// overlay slides in, its menu entry lights up, and the other sections step back.
-const links = [...menu.querySelectorAll(".menu__list a")];
-const targets = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+// The section crossing the middle of the screen becomes the focus: its cut-in
+// plays, its heading lights up, and the other sections step back.
+const targets = [document.querySelector(".hero"), ...document.querySelectorAll(".section")];
 
 function focusOn(target) {
   targets.forEach((t) => t.classList.toggle("is-active", t === target));
-  links.forEach((a) => a.classList.toggle("is-current", a.getAttribute("href") === `#${target.id}`));
 }
 
 if ("IntersectionObserver" in window) {

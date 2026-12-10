@@ -7,19 +7,20 @@
   <meta name="description" content="The music Leon Pang loves.">
   <meta name="theme-color" content="#070b16">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="preload" href="assets/fonts/im-fell-english-sc-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar topbar--always">
-    <a class="topbar__name" href="index.html"><span class="logo">LP</span> Leon Pang</a>
-    <a class="btn" href="index.html"><span>← Back</span></a>
-  </header>
+  <!-- Rough "inked" edges, used by styles.css (filter: url(#grit)) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="grit" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
 
   <!-- Placeholder page: the full music page gets designed later. -->
-  <main class="main--plain">
+  <main id="main">
     <section class="hero">
       <div class="hero__slash" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero__text">
@@ -34,7 +35,13 @@
   </main>
 
   <footer class="footer">
+    <nav class="footer__nav" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="music.html" aria-current="page">Music</a>
+      <a href="manifest.html">Manifest</a>
+    </nav>
     <p>© 2026 Leon Pang · Munich</p>
   </footer>
+  <script src="nav.js" defer></script>
 </body>
 </html>

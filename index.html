@@ -16,35 +16,20 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="preload" href="assets/fonts/im-fell-english-sc-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="main.js" defer></script>
+  <script src="nav.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="topbar">
-    <a class="topbar__name" href="#top"><span class="logo">LP</span> Leon Pang</a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
-  </header>
-
-  <nav class="menu" id="menu" aria-label="Sections">
-    <a class="menu__logo" href="#top"><span class="logo">LP</span></a>
-    <ol class="menu__list">
-      <li><a href="#top">Profile</a></li>
-      <li><a href="#what">What I do</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#games">Games</a></li>
-      <li><a href="#passions">Inspiration</a></li>
-      <li><a href="#journey">Journey</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#toolkit">Toolkit</a></li>
-      <li><a href="#cv">CV</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="#world">World</a></li>
-    </ol>
-  </nav>
+  <!-- Rough "inked" edges, used by styles.css (filter: url(#grit)) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="grit" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
 
   <main id="main">
     <!-- Hero: who I am -->
@@ -225,6 +210,11 @@
   </main>
 
   <footer class="footer">
+    <nav class="footer__nav" aria-label="Pages">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="music.html">Music</a>
+      <a href="manifest.html">Manifest</a>
+    </nav>
     <p>© <span id="year">2026</span> Leon Pang · Munich</p>
   </footer>
 </body>

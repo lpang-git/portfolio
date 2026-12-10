@@ -2,6 +2,25 @@
 
 Static portfolio site. Plain HTML/CSS/JS, no build step, no dependencies.
 
+## Pages
+
+| Page | File |
+|------|------|
+| Home (portfolio) | `index.html` |
+| Music | `music.html` (placeholder) |
+| Manifest (blog) | `manifest.html` (placeholder) |
+
+The floating shard menu (bottom right) lists these pages. To add a page, add it to `PAGES` in `nav.js` and to the footer links in each page.
+
+## Fonts
+
+Self-hosted in `assets/fonts/`, both under the SIL Open Font License (copyleft for fonts; licence files included):
+
+- **IM Fell English SC**: headings, labels, buttons (placeholder horror/letterpress look)
+- **Inter**: body text
+
+To swap the display font, replace the `@font-face` for it at the top of `styles.css` and the `--display` variable.
+
 ## Run locally
 
 Projects load from `data/projects.json` via `fetch`, so serve the folder instead of opening the file directly:
