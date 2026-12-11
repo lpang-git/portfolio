@@ -61,6 +61,10 @@ Every text on the site takes its font from a variable in `:root` at the top of `
 
 To use a new font, add its file to `assets/fonts/` with an `@font-face` at the top of `styles.css`, then put its name in the variable. The ray text re-measures itself in the new font.
 
+## Publishing changes
+
+The pages load `styles.css` and the scripts with a version tag (`styles.css?v=20261211`). Browsers keep these files for a few minutes, and a visitor who gets the new page with an old stylesheet sees a broken mix. So whenever `styles.css` or a script changes, change the tag in all three pages (`index.html`, `music.html`, `manifest.html`) to a new value, such as today's date, before publishing.
+
 ## Run locally
 
 Projects load from `data/projects.json` via `fetch`, so serve the folder instead of opening the file directly:
