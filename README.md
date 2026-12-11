@@ -106,8 +106,7 @@ The map uses Leaflet (bundled in `assets/vendor/leaflet/`) with CARTO dark tiles
 ## Still to add
 
 - [ ] One GIF/screenshot per project → `assets/media/`, set `media.src` in `projects.json`
-- [ ] CVs → `assets/cv/leon-pang-cv-technical.pdf` and `assets/cv/leon-pang-cv-game-design.pdf`
-- [ ] Email in `#contact`
+- [ ] CVs without birth date and phone number → `assets/cv/leon-pang-cv-technical.pdf` and `assets/cv/leon-pang-cv-project-management.pdf`, then remove `hidden` from `#cv` in `index.html`
 - [ ] Current song → `data/music.json`
 - [ ] More places (trips, other countries) → `data/places.json`
 - [ ] Pop culture and hobbies → `data/passions.json` (currently hidden)

@@ -8,8 +8,9 @@
     "role": "Lead Developer & Project Manager",
     "built": [
       "Designed the player mechanics and the boss fight",
-      "Led development and ran the project",
-      "Hit the deadline by cutting level scope and cutscenes"
+      "Took the team from concept to a published demo as lead developer and project manager",
+      "Hit the deadline by cutting level scope and cutscenes",
+      "Kept developing it at Citrus Entertainment until Jul 2026: a five-person team in two-week sprints, with Notion and GitHub"
     ],
     "media": {
       "type": "gif",
@@ -26,21 +27,30 @@
   {
     "id": "elvenarrows",
     "published": true,
-    "title": "ElvenArrows & House Defender",
-    "genre": "VR (Meta Quest 3)",
-    "context": "Internship at 2Sync GmbH, Potsdam · Mar – Jul 2025",
-    "role": "Intern · Technical Developer & Feature Designer",
+    "title": "Elven Arrows & House Defender",
+    "genre": "Mixed reality (Meta Quest 3)",
+    "context": "Commercial Meta Quest titles · 2Sync GmbH, Berlin · internship, Mar – Aug 2025",
+    "role": "Technical Developer / Content Designer",
     "built": [
-      "ElvenArrows (VR archery): designed and built a boss fight on a state machine with Cinemachine",
-      "ElvenArrows: several inheritance-based enemy types, new combat mechanics, a shop system on the GameManager's state flow",
-      "House Defender (VR arena shooter): reskinned weapons and enemies in the existing system – prefabs, colliders, fire points, particle effects, animator, fire rate"
+      "Elven Arrows (mixed reality archery): a boss fight on a state machine with Cinemachine, several inheritance-based enemy types, new combat mechanics, and a shop system tied into the game manager's state flow",
+      "House Defender (mixed reality shooter): reskinned weapons and enemies within the existing systems – prefabs, colliders, fire points, particle effects, animator setup, fire-rate tuning",
+      "Features shipped in live updates of both games"
     ],
     "media": {
       "type": "gif",
       "src": "",
-      "alt": "ElvenArrows boss fight (public material only)"
+      "alt": "Elven Arrows boss fight (public material only)"
     },
-    "links": []
+    "links": [
+      {
+        "label": "Elven Arrows on Meta",
+        "url": "https://www.meta.com/experiences/elven-arrows-mixed-reality-bow-arrow/25584542847799691/"
+      },
+      {
+        "label": "House Defender on Meta",
+        "url": "https://www.meta.com/experiences/house-defender-mixed-reality/4963491577060478/"
+      }
+    ]
   },
   {
     "id": "wolpertinger",
@@ -50,9 +60,9 @@
     "context": "University project · Oct 2024 – Feb 2025 · team of 4 · graded 1.0",
     "role": "Programmer & Project Manager",
     "built": [
-      "Wrote all of the code, using an MVC architecture for the UI-based puzzles",
+      "Wrote the entire codebase, using an MVC architecture for the UI-driven puzzles",
       "Managed the project",
-      "30–60 minutes of demanding puzzles (puzzle design by a teammate)"
+      "Delivered a 30–60 minute puzzle game (puzzle design by a teammate)"
     ],
     "media": {
       "type": "gif",
@@ -71,12 +81,13 @@
     "published": true,
     "title": "Monstrous Meal",
     "genre": "Point & click · timer-based stress game",
-    "context": "Cross-campus game jam · May 2023 · team of 9 · 1st place",
+    "context": "Cross-campus game jam · 8–12 May 2023 · team of 9 · 1st place",
     "role": "Lead Game Designer & Playtester",
     "built": [
       "Led the gameplay concept and designed the core loop",
       "Designed the clock that announces Grandma's return",
-      "Designed furniture with individual properties (e.g. the fireplace burns a dish in 10 seconds)"
+      "Designed furniture with individual properties (e.g. the fireplace burns a dish in 10 seconds)",
+      "Five days; won first place against teams from all of the university's German campuses"
     ],
     "media": {
       "type": "gif",
@@ -95,12 +106,12 @@
     "published": false,
     "_note": "Set published to true once the Citrus Entertainment team has agreed what can be shown.",
     "title": "Studio Odyssey",
-    "genre": "Cozy studio-management & life sim with social features",
+    "genre": "Cozy management & life sim with social features",
     "context": "Citrus Entertainment (studio in founding, core team of 5) · pre-production · not yet playable",
-    "role": "Lead Technical Developer, Game Designer & Project Manager",
+    "role": "Lead Technical Developer & Project Manager",
     "built": [
-      "Designing the management system, the core loop and further gameplay loops",
-      "Architecture: component-based, Observer, Inversion of Control"
+      "Leading architecture and prototyping: component-based, Observer, Inversion of Control",
+      "Running requirements engineering and the roadmap"
     ],
     "media": {
       "type": "image",

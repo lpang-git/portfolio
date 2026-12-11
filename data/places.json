@@ -1,5 +1,5 @@
 [
-  { "city": "Munich", "country": "Germany", "lat": 48.137, "lng": 11.575, "kind": "home", "note": "Home base. Studied at Macromedia, now at Chimera Entertainment." },
+  { "city": "Munich", "country": "Germany", "lat": 48.137, "lng": 11.575, "kind": "home", "note": "Home base. School, then Macromedia; now at Chimera Entertainment." },
   { "city": "London", "country": "United Kingdom", "lat": 51.483, "lng": -0.006, "kind": "studied", "note": "Semester abroad at the University of Greenwich, Sep – Dec 2023." },
-  { "city": "Potsdam", "country": "Germany", "lat": 52.39, "lng": 13.065, "kind": "worked", "note": "VR/AR internship at 2Sync, Mar – Jul 2025." }
+  { "city": "Berlin", "country": "Germany", "lat": 52.52, "lng": 13.405, "kind": "worked", "note": "Mixed reality internship at 2Sync, Mar – Aug 2025." }
 ]
