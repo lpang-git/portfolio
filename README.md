@@ -10,7 +10,7 @@ Static portfolio site. Plain HTML/CSS/JS, no build step, no dependencies.
 | Music Library | `music.html` (placeholder) |
 | Manifest (blog) | `manifest.html` (placeholder) |
 
-The floating menu ball (福, bottom right) fans these pages out as shards. To add a page, add it to `PAGES` in `nav.js` (and a shape and angle for its shard in the "Menu" part of `styles.css`) and to the footer links in each page.
+The floating menu ball (福, bottom right) fans these pages out as shards. The ball, the shards and their labels are traced from the sketch, so a new page needs its own shard drawing: add it to `PAGES` in `nav.js` with its shapes, and add the page to the footer links on each page.
 
 ## Look
 
@@ -22,16 +22,16 @@ Colours are in `:root` at the top of `styles.css`:
 | `--white` | `#fefbf6` | Text, the band, the skyline |
 | `--cyan` | `#37fff4` | Electric accents, edges, glow |
 | `--cyan-soft` | `#9bfff9` | "Leon", links, chips |
-| `--orange` | `#f6af43` | "Pang", the 福 seal, highlights |
-| `--gold` | `#e2b56b` | Toolkit labels, faint numbers |
+| `--orange` | `#f6af43` | "Pang", highlights |
+| `--gold` | `#e2b56b` | Menu labels, toolkit labels, faint numbers |
 
-The opening screen (the "stage" in `index.html` and `styles.css`) is built around a diagonal band that runs into the menu ball. The photo, name and roles are positioned relative to the band, so they move together at every screen size. Wide screens get the layout from the sketch; phones and portrait tablets get a stacked version. The speed lines and the lightning around the photo come from `main.js`. Everything that moves stops for visitors who have reduced motion turned on.
+The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring, skyline, name and role lettering were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn; phones and portrait tablets turn the art so the band runs up the right side, with the name and roles under the photo. The only motion is a metal shine that runs along the cyan edges (band, ring, ball, shards, job tile), and it stops for visitors who have reduced motion turned on.
 
 ## Fonts
 
 Self-hosted in `assets/fonts/`, both under the SIL Open Font License (copyleft for fonts; licence files included):
 
-- **Sedgwick Ave Display**: name, roles, titles, the menu and footer nav
+- **Sedgwick Ave Display**: section titles, the job tile and the footer nav (the name, roles and menu labels on the opening screen are Leon's own lettering)
 - **Inter**: body text and small labels (dates, genres, buttons)
 
 To swap the display font, replace the `@font-face` for it at the top of `styles.css` and the `--display` variable.

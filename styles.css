@@ -1,6 +1,5 @@
-/* Look: deep navy with cream, electric cyan and gold. Clean, sharp shapes and
-   fast, electric motion: speed lines, marching dashes, sparks and shine.
-   Colours all live in :root below. */
+/* Look: Leon's sketch. Deep navy with cream, cyan and gold, flat shapes, and a
+   metal shine that runs along the cyan edges. Colours all live in :root below. */
 
 /* Fonts are self-hosted (assets/fonts), all under the SIL Open Font License. */
 @font-face {
@@ -39,18 +38,24 @@
   --para: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
   --cut-corner: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
 
-  /* Menu ball (built by nav.js). The homepage band runs into its centre. */
-  --menu-seal: 56px;
-  --menu-ring: 6px;
-  --menu-box: calc(var(--menu-seal) * 1.1 + 2 * var(--menu-ring));
-  --menu-x: 14px;
-  --menu-y: 14px;
-  --mx: calc(var(--menu-x) + var(--menu-box) / 2); /* ball centre, from the right */
-  --my: calc(var(--menu-y) + var(--menu-box) / 2); /* ball centre, from the bottom */
+  /* One unit of Leon's 1920 x 1080 sketch, in pixels: the homepage art and the
+     menu ball are drawn in these units. Phones and portrait screens fit the
+     turned art to the width, wide screens fit the sketch to the height. */
+  --H: 100vh;
+  --u: max(0.45px, min(0.85px, calc((100vw - 20px) / 677), calc((var(--H) - 30px) / 991)));
+  /* Centre of the menu ball (nav.js), measured from the right and from the bottom */
+  --mx: calc(8px + 64 * var(--u));
+  --my: calc(8px + 64 * var(--u));
 }
-/* Wide screens: same breakpoint as the wide stage layout below. */
+@supports (height: 100svh) { :root { --H: 100svh; } }
+/* Wide screens: same breakpoint as the wide stage layout below. The sketch is
+   centred, but moves left when the screen is too narrow for the ball. */
 @media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
-  :root { --menu-seal: 84px; --menu-ring: 7px; --menu-x: max(7vw, 50vw - 840px); --menu-y: 5vh; }
+  :root {
+    --u: min(calc(var(--H) / 1080), calc(100vw / 1450));
+    --mx: max(calc(50vw - 706 * var(--u)), calc(4vw + 64 * var(--u)));
+    --my: calc(167 * var(--u));
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -211,188 +216,70 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 .placeholder small { opacity: 0.7; }
 
 /* ───────── Homepage stage ─────────
-   One screen tall. A cream band runs diagonally into the menu ball (nav.js),
-   with the Munich skyline growing out of it. The photo, name and roles are all
-   placed relative to the band, so they stay attached to it at any size.
-   --H is the screen height; the band's angle is --ang (with its tan and cos).
-   Phones and portrait tablets get a stacked layout, wide screens the layout
-   from the sketch (media query further down). */
+   One screen, drawn from Leon's sketch. The art (band, photo ring, skyline) is
+   one SVG in sketch units (--u), placed so that the band's notch sits exactly
+   around the menu ball (nav.js). The name and the roles are Leon's lettering,
+   one SVG each; the roles are links.
+   Wide screens get the sketch as drawn. Phones and portrait screens turn the
+   art 17deg about the ball, so the band runs up the right side, and the name
+   and roles follow under the photo. */
 .stage {
-  --H: 100vh;
-  --ang: 12deg;
-  --tan: 0.2126;
-  --cos: 0.9781;
-  --bw: clamp(46px, 15vw, 84px);                      /* band width */
-  --cr: min(28vw, calc(var(--H) * 0.19));             /* photo radius */
-  --cy: calc(var(--H) * 0.05 + var(--cr));            /* photo centre, from the top */
-  --k: 0.62;                                          /* photo sits this many radii left of the band */
-  --sky-w: calc(var(--bw) * 5.6);
-  --sky-h: calc(var(--bw) * 1.3);
-  --sky-d: calc((var(--H) * 0.99 - var(--my)) / var(--cos)); /* skyline start, measured back along the band from the ball */
-  --orb-r: calc(var(--mx) + var(--tan) * (var(--H) - var(--my) - var(--cy)) + var(--k) * var(--cr)); /* photo centre, from the right */
+  --bx: calc(100% - var(--mx) - 1666 * var(--u));   /* sketch origin, from the left */
+  --by: calc(var(--H) - var(--my) - 913 * var(--u)); /* sketch origin, from the top */
+  --k: max(0.45px, min(0.95px, calc((100vw - 120px) / 382))); /* lettering scale */
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   min-height: var(--H);
-  padding: calc(var(--cy) + var(--cr) + 1.75rem) 0 2.5rem;
+  /* the photo ring's lowest point (turned art), plus a gap */
+  padding: calc(var(--H) - var(--my) - 415 * var(--u) + 1.25rem) 1.25rem 2.5rem;
   overflow: hidden;
   overflow: clip;
 }
-@supports (height: 100svh) { .stage { --H: 100svh; } }
+.stage__board {
+  position: absolute;
+  left: var(--bx);
+  top: var(--by);
+  width: calc(1920 * var(--u));
+  height: calc(1080 * var(--u));
+  pointer-events: none;
+  transform-origin: calc(1666 * var(--u)) calc(913 * var(--u));
+  transform: rotate(17deg);
+}
+.stage__art { display: block; width: 100%; height: 100%; overflow: visible; }
+.stage__art .cr, .shards .cr { fill: var(--white); }
+.stage__art .cy, .shards .cy { fill: var(--cyan); }
 
-.stage__art { position: absolute; inset: 0 0 auto; height: var(--H); overflow: hidden; pointer-events: none; }
-
-/* Speed lines (added by main.js) zip along the band's direction */
-.stage__speed { position: absolute; inset: 0; }
-.stage__speed i {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--len);
-  height: var(--t);
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--c));
-  opacity: 0;
-  animation: zip var(--dur) linear var(--delay) infinite;
-}
-@keyframes zip {
-  0% { opacity: 0; transform: rotate(calc(90deg - var(--ang))) translateX(-55vmax); }
-  3% { opacity: 0.85; }
-  15%, 100% { opacity: 0; transform: rotate(calc(90deg - var(--ang))) translateX(55vmax); }
+/* Metal shine: a bright bar that runs down the band. It is clipped to the
+   cyan shapes, so only the cyan edges light up as it passes. The menu ball
+   (nav.js) uses the same bar, so its cyan crescent lights up as it arrives. */
+.glint { transform: translateY(-600px); animation: glint 5.5s cubic-bezier(0.5, 0, 0.35, 1) 0.6s infinite; }
+@keyframes glint {
+  0% { transform: translateY(-600px); }
+  40%, 100% { transform: translateY(1500px); }
 }
 
-.stage__band {
-  position: absolute;
-  left: calc(100% - var(--mx));
-  top: calc(var(--H) - var(--my));
-  width: var(--bw);
-  height: 300vmax;
-  background: var(--white);
-  box-shadow: calc(var(--bw) * -0.1) 0 0 var(--cyan), calc(var(--bw) * -0.1) 0 calc(var(--bw) * 0.4) var(--glow);
-  transform: translate(-50%, -50%) rotate(calc(var(--ang) * -1));
-}
-/* Current running down the band's cyan edge */
-.stage__current {
-  position: absolute;
-  left: calc(var(--bw) * -0.1);
-  top: calc(50% - var(--H) * 1.3);
-  width: calc(var(--bw) * 0.1);
-  height: calc(var(--H) * 0.2);
-  background: linear-gradient(180deg, transparent, #fff 45%, var(--cyan-soft) 60%, transparent);
-  box-shadow: 0 0 12px 2px var(--cyan);
-  animation: current 2.4s cubic-bezier(0.55, 0, 0.7, 1) infinite;
-}
-@keyframes current {
-  from { transform: translateY(0); }
-  to { transform: translateY(calc(var(--H) * 1.45)); }
-}
-.stage__skyline {
-  position: absolute;
-  left: calc(100% - 1px);
-  top: calc(50% - var(--sky-d) - var(--sky-h));
-  width: var(--sky-w);
-  height: var(--sky-h);
-  color: var(--white);
-  overflow: visible;
-  transform-origin: 0 100%;
-  transform: rotate(90deg);
-}
-.stage__windows { fill: var(--bg); }
-
-/* Photo in a cream ring with a cyan edge, plus spinning dashes and sparks */
-.stage__orb {
-  position: absolute;
+/* Name and roles: Leon's lettering. --w/--h are their sizes in sketch units. */
+.stage__name, .stage__roles {
+  position: relative;
   z-index: 2;
-  top: var(--cy);
-  right: var(--orb-r);
-  width: calc(var(--cr) * 2);
-  height: calc(var(--cr) * 2);
-  border-radius: 50%;
-  background: var(--white);
-  box-shadow: calc(var(--cr) * -0.08) calc(var(--cr) * 0.08) 0 var(--cyan), 0 0 calc(var(--cr) * 0.45) var(--glow);
-  transform: translate(50%, -50%);
+  flex: none;
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+  margin: 0;
 }
-.stage__photo {
-  position: absolute;
-  top: 5.5%;
-  left: 5.5%;
-  width: 89%;
-  height: 89%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 18%;
-}
-.stage__rings { position: absolute; top: -12%; left: -12%; width: 124%; height: 124%; overflow: visible; pointer-events: none; }
-.ring { fill: none; transform-box: view-box; transform-origin: 62px 62px; }
-.ring--a { stroke: var(--cyan); stroke-width: 1.3; stroke-dasharray: 16 4 2 4 7 9; animation: spin 10s linear infinite; }
-.ring--b { stroke: var(--orange); stroke-width: 0.7; stroke-dasharray: 2 6; animation: spin 16s linear infinite reverse; }
-.bolt { fill: none; stroke: #fff; stroke-width: 0.9; stroke-linejoin: bevel; opacity: 0; filter: drop-shadow(0 0 1.5px var(--cyan)) drop-shadow(0 0 4px var(--cyan)); }
-.bolt.is-on { opacity: 1; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* Name: shine sweeps across every few seconds */
-.stage__name {
-  position: relative;
-  z-index: 3;
-  margin: 0 0 1.4rem 1.25rem;
-  font-size: min(15vw, calc(var(--H) * 0.095));
-  line-height: 0.82;
-}
-.stage__name span {
-  display: block;
-  width: max-content;
-  background: linear-gradient(105deg, currentColor 0 42%, #fff 50%, currentColor 58% 100%) 100% 0 / 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine 6s ease-in-out infinite;
-}
-.stage__name span::first-letter { font-size: 1.45em; margin-right: -0.16em; }
-.stage__first { color: var(--cyan-soft); filter: drop-shadow(0 0 0.12em rgba(55, 255, 244, 0.5)); transform: rotate(-9deg); transform-origin: 0 100%; }
-.stage__last { color: var(--orange); filter: drop-shadow(0 0 0.12em rgba(246, 175, 67, 0.45)); margin: 0.02em 0 0 0.6em; transform: rotate(-16deg); transform-origin: 0 100%; animation-delay: 0.25s !important; }
-@keyframes shine {
-  0%, 55% { background-position: 100% 0; }
-  75%, 100% { background-position: 0 0; }
-}
-
-/* Roles: links into the page */
-.stage__roles {
-  position: relative;
-  z-index: 3;
-  margin: 0 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-  font: min(6.6vw, calc(var(--H) * 0.042))/1.08 var(--display);
-}
-.stage__roles li { transform: translateX(var(--in, 0)) rotate(var(--r, 0deg)); transform-origin: 0 50%; }
-.stage__roles li:nth-child(1) { --r: -8deg; }
-.stage__roles li:nth-child(2) { --r: -5deg; --in: 0.35em; }
-.stage__roles li:nth-child(3) { --r: -2deg; --in: 0.7em; }
-.stage__roles li:nth-child(4) { --r: 1deg; --in: 1.05em; }
-.stage__roles a {
-  position: relative;
-  display: inline-block;
-  padding: 0.04em 0.12em;
-  color: var(--white);
-  text-decoration: none;
-  transition: color 0.15s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), text-shadow 0.2s;
-}
-.stage__roles small { font-size: 0.62em; }
-.stage__roles a::after {
-  content: "";
-  position: absolute;
-  left: 0.12em;
-  right: 0.12em;
-  bottom: 0.04em;
-  height: 0.09em;
-  background: repeating-linear-gradient(90deg, var(--cyan) 0 0.45em, transparent 0.45em 0.6em);
-  transform: scaleX(0);
-  transform-origin: 100% 0;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.stage__roles a:hover, .stage__roles a:focus-visible { color: var(--cyan); text-shadow: 0 0 0.35em var(--glow); transform: translateX(0.15em); }
-.stage__roles a:hover::after, .stage__roles a:focus-visible::after { transform: scaleX(1); }
+.stage__name svg, .stage__roles svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ink--leon { fill: var(--cyan-soft); }
+.ink--pang { fill: var(--orange); }
+.stage__roles { margin-top: 1rem; padding: 0; list-style: none; pointer-events: none; }
+.stage__roles li { position: absolute; left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); }
+/* Only the letters and a snug outline around each role take clicks, so the tilted roles don't block each other */
+.stage__roles a { display: block; width: 100%; height: 100%; pointer-events: none; outline: none; }
+.stage__roles .hit { fill: transparent; pointer-events: auto; }
+.stage__roles .ink { fill: var(--white); pointer-events: auto; transition: fill 0.15s; }
+.stage__roles a:hover .ink, .stage__roles a:focus-visible .ink { fill: var(--cyan-soft); }
+.stage__roles a:focus-visible .hit { stroke: var(--cyan); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 
 /* Current job tile */
 .stage__now {
@@ -400,8 +287,8 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   z-index: 3;
   display: flex;
   align-items: stretch;
-  max-width: calc(100% - 2.5rem);
-  margin: 2rem 1.25rem 0;
+  max-width: 100%;
+  margin: 2rem 0 0;
   overflow: hidden;
   clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   background: linear-gradient(100deg, var(--panel-2), var(--panel) 70%);
@@ -410,17 +297,20 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   transform: rotate(-2deg);
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.stage__now::after { /* marching dashes along the top */
+.stage__now::after { /* cyan edge with the same metal shine passing along it */
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 3px;
-  background: repeating-linear-gradient(90deg, var(--cyan) 0 18px, transparent 18px 28px);
-  animation: march 0.7s linear infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4) 35%, #fff 50%, rgba(255, 255, 255, 0.4) 65%, transparent) -40% 0 / 30% 100% no-repeat, var(--cyan);
+  animation: line-glint 5.5s cubic-bezier(0.5, 0, 0.35, 1) 2.4s infinite;
 }
-@keyframes march { to { background-position: 28px 0; } }
+@keyframes line-glint {
+  0% { background-position: -40% 0, 0 0; }
+  25%, 100% { background-position: 140% 0, 0 0; }
+}
 /* Phones: the tile waits just below the first screen, clear of the menu ball */
 @media (max-width: 599px) {
   .stage { min-height: calc(var(--H) + 10rem); }
@@ -446,64 +336,22 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 .stage__now-title { font: clamp(1.05rem, 2.2vw, 1.3rem)/1.2 var(--display); }
 .stage__now-org { color: var(--muted); font-size: 0.88rem; }
 
-/* Wide screens: the layout from the sketch. Roles fan along the photo's edge,
-   the name sits left of it, the job tile at the bottom middle. */
+/* Wide screens: the sketch as drawn, with the job tile in the free space at
+   the bottom middle. */
 @media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
-  .stage {
-    --ang: 29deg;
-    --tan: 0.5543;
-    --cos: 0.8746;
-    --bw: calc(var(--H) * 0.17);
-    --cr: min(calc(var(--H) * 0.25), 14vw);
-    --cy: calc(var(--H) * 0.34);
-    --k: 0.85;
-    --sky-w: calc(var(--bw) * 3.8);
-    --sky-h: calc(var(--bw) * 0.95);
-    --sky-d: calc((var(--H) * 0.9 - var(--my)) / var(--cos));
-    --edge: calc(var(--orb-r) + var(--cr) * 1.14); /* left edge of the photo, from the right */
-    display: block;
-    height: var(--H);
-    min-height: 0;
-    padding: 0;
-  }
-  .stage__name {
-    position: absolute;
-    top: calc(var(--H) * 0.355);
-    right: calc(var(--edge) + var(--cr) * 0.08);
-    margin: 0;
-    font-size: calc(var(--H) * 0.13);
-  }
-  .stage__name span { margin-left: auto; }
-  .stage__first { transform: rotate(-15deg); transform-origin: 100% 100%; }
-  .stage__last { margin: -0.04em -0.25em 0 0; transform: rotate(-26deg); transform-origin: 100% 100%; }
-
-  .stage__roles {
-    position: absolute;
-    top: calc(var(--H) * 0.05);
-    right: var(--edge);
-    margin: 0;
-    text-align: right;
-    font-size: calc(var(--H) * 0.044);
-    line-height: 1.12;
-  }
-  /* Each role hugs the photo's curve: --dx pulls it in (in photo radii), --r tilts it */
-  .stage__roles li { transform: translateX(calc(var(--cr) * var(--dx))) rotate(var(--r)); transform-origin: 100% 50%; }
-  .stage__roles li:nth-child(1) { --dx: 0.36; --r: 24deg; }
-  .stage__roles li:nth-child(2) { --dx: 0.22; --r: 15deg; }
-  .stage__roles li:nth-child(3) { --dx: 0.1; --r: 8deg; }
-  .stage__roles li:nth-child(4) { --dx: 0.02; --r: 2deg; }
-  .stage__roles a::after { transform-origin: 0 0; }
-  .stage__roles a:hover, .stage__roles a:focus-visible { transform: translateX(-0.15em); }
-
+  .stage { --k: var(--u); display: block; height: var(--H); min-height: 0; padding: 0; }
+  .stage__board { transform: none; }
+  .stage__name { position: absolute; left: calc(var(--bx) + 470 * var(--u)); top: calc(var(--by) + 412 * var(--u)); }
+  .stage__roles { position: absolute; left: calc(var(--bx) + 527 * var(--u)); top: calc(var(--by) + 119 * var(--u)); margin: 0; }
   .stage__now {
     position: absolute;
-    left: 44%;
-    top: calc(var(--H) * 0.775);
-    width: min(31rem, 40vw);
+    left: calc(var(--bx) + 600 * var(--u));
+    top: calc(var(--by) + 800 * var(--u));
+    width: max(22rem, min(30rem, calc(700 * var(--u))));
     margin: 0;
-    transform: translateX(-50%) rotate(-3deg);
+    transform: rotate(-3deg);
   }
-  .stage__now:hover, .stage__now:focus-visible { transform: translateX(-50%) rotate(-3deg) translate(4px, -3px); }
+  .stage__now:hover, .stage__now:focus-visible { transform: rotate(-3deg) translate(4px, -3px); }
 }
 
 /* ───────── Simple page header (Music, Manifest) ───────── */
@@ -752,15 +600,21 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 .footer__nav a:hover, .footer__nav a[aria-current="page"] { color: var(--orange); }
 
 /* ───────── Menu (built by nav.js) ─────────
-   A ball with the character 福 (luck) floats in the bottom-right corner. Opening
-   it fans the pages out of it as shards, with lightning and sparks. */
-.shards { position: fixed; right: var(--menu-x); bottom: var(--menu-y); z-index: 70; width: var(--menu-box); height: var(--menu-box); }
+   The ball with 福 (luck) from the sketch floats in the bottom-right corner. It
+   is drawn in sketch units (--u), so on the homepage it fits the band's notch
+   exactly. Opening it fans the pages out as the sketch's shards. */
+.shards {
+  position: fixed;
+  right: calc(var(--mx) - 64 * var(--u));
+  bottom: calc(var(--my) - 64 * var(--u));
+  z-index: 70;
+  width: calc(128 * var(--u));
+  height: calc(128 * var(--u));
+}
 .shards__scrim {
   position: fixed;
   inset: 0;
-  background:
-    linear-gradient(125deg, transparent 0 52%, rgba(55, 255, 244, 0.1) 52% 68%, transparent 68%),
-    rgba(4, 6, 30, 0.8);
+  background: rgba(4, 6, 30, 0.6);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s, visibility 0s linear 0.25s;
@@ -769,129 +623,58 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 
 .shards__toggle {
   position: relative;
-  display: grid;
-  place-items: center;
+  z-index: 2;
+  display: block;
   width: 100%;
   height: 100%;
   padding: 0;
-  border: var(--menu-ring) solid var(--white);
+  border: 0;
   border-radius: 50%;
-  background: var(--bg);
-  box-shadow: calc(var(--menu-ring) * -0.8) calc(var(--menu-ring) * -0.5) 0 0 var(--cyan), 0 0 22px var(--glow);
+  background: none;
   cursor: pointer;
-  transition: box-shadow 0.25s, transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+  -webkit-tap-highlight-color: transparent;
 }
-/* Electric dashed ring that keeps turning */
-.shards__toggle::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--menu-ring) * -2.3);
-  border-radius: 50%;
-  background: repeating-conic-gradient(var(--cyan) 0 7deg, transparent 7deg 17deg);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  opacity: 0.8;
-  animation: spin 7s linear infinite;
-  pointer-events: none;
-}
-/* Glint that crosses the seal now and then */
-.shards__toggle::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.45) 50%, transparent 60%) 100% 0 / 300% 100% no-repeat;
-  animation: shine 5s ease-in-out 1s infinite;
-  pointer-events: none;
-}
-.fu { width: var(--menu-seal); height: var(--menu-seal); transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
-.fu__ink { fill: var(--orange); }
-.fu__hole { fill: var(--bg); }
-.shards__toggle:hover { transform: scale(1.06); box-shadow: calc(var(--menu-ring) * -0.8) calc(var(--menu-ring) * -0.5) 0 0 var(--cyan), 0 0 34px var(--cyan); }
-.shards__toggle:hover .fu { transform: rotate(-12deg); }
-.shards.is-open .fu { transform: rotate(360deg); }
-.shards.is-open .shards__toggle { box-shadow: calc(var(--menu-ring) * -0.8) calc(var(--menu-ring) * -0.5) 0 0 var(--cyan), 0 0 40px 6px var(--cyan); }
+.shards__toggle:focus-visible { outline: 3px solid var(--cyan-soft); outline-offset: 2px; }
+.ball { display: block; width: 100%; height: 100%; overflow: visible; }
+.ball__disc { fill: var(--bg); }
+.ball__seal { fill: #eab046; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.2, 1); }
+.shards__toggle:hover .ball__seal { transform: rotate(-12deg); }
+.shards.is-open .ball__seal { transform: rotate(360deg); }
 
-/* Shards fan out to the left. Each one is rotated about the ball's centre by --a. */
-.shards__nav { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
-.shard {
-  --gap: calc(var(--menu-box) / 2 + 8px);
+/* Shards: they grow out of the ball's centre (each sits in a group moved to it) */
+.shards__nav { position: absolute; inset: 0; pointer-events: none; }
+.shards__fan {
   position: absolute;
-  right: var(--gap);
-  top: calc(var(--h) / -2);
-  isolation: isolate;
-  display: flex;
-  align-items: center;
-  width: var(--len);
-  height: var(--h);
-  padding-left: 0.5rem;
-  color: var(--orange);
-  font: var(--fs)/1 var(--display);
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  text-shadow: 0.05em 0.06em 0 var(--bg);
-  transform-origin: calc(100% + var(--gap)) 50%;
-  transform: rotate(calc(var(--a) - 35deg)) scale(0.08);
+  left: calc(50% - 366 * var(--u));
+  top: calc(50% - 283 * var(--u));
+  width: calc(380 * var(--u));
+  height: calc(400 * var(--u));
+  overflow: visible;
+}
+.shard {
+  outline: none;
   opacity: 0;
   visibility: hidden;
+  transform: rotate(-40deg) scale(0.12);
   transition: transform 0.2s ease-in, opacity 0.15s ease-in, visibility 0s linear 0.2s;
 }
-.shard::before, .shard::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--shape); transition: background 0.15s, transform 0.2s; }
-.shard::before { background: var(--cyan); transform: translate(-5px, 5px); }
-.shard::after { background: var(--white); }
-.shard:hover::after, .shard:focus-visible::after { background: var(--panel-2); }
-.shard:hover::before, .shard:focus-visible::before { transform: translate(-7px, 7px); }
-.shard[aria-current="page"]::before { background: var(--orange); }
-.shard:focus-visible { outline: none; }
-.shard:nth-child(1) { --a: 34deg; --len: 16rem; --h: 3.4rem; --fs: 1.75rem; --shape: polygon(0 6%, 100% 60%, 96% 74%, 14% 100%); }
-.shard:nth-child(2) { --a: 15deg; --len: 14.5rem; --h: 3.6rem; --fs: 2rem; --shape: polygon(3% 0, 100% 56%, 96% 70%, 0 100%); }
-.shard:nth-child(3) { --a: -6deg; --len: 12rem; --h: 3.6rem; --fs: 2.2rem; --shape: polygon(0 18%, 100% 44%, 97% 58%, 24% 100%); }
 .shards.is-open .shard {
-  transform: rotate(var(--a)) scale(1);
   opacity: 1;
   visibility: visible;
-  transition: transform 0.45s cubic-bezier(0.2, 1.5, 0.4, 1), opacity 0.12s ease-out, visibility 0s;
+  transform: none;
+  transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--i) * 0.05s), opacity 0.12s ease-out calc(var(--i) * 0.05s), visibility 0s;
 }
-.shards.is-open .shard:nth-child(2) { transition-delay: 0.05s; }
-.shards.is-open .shard:nth-child(3) { transition-delay: 0.1s; }
-.shards.is-open .shard:hover, .shards.is-open .shard:focus-visible { transform: rotate(var(--a)) translateX(-8px) scale(1.05); transition-delay: 0s; }
-@media (max-width: 899px), (max-height: 519px), (max-aspect-ratio: 11/10) {
-  .shard:nth-child(1) { --a: 50deg; --len: 12.5rem; --h: 2.8rem; --fs: 1.4rem; }
-  .shard:nth-child(2) { --a: 28deg; --len: 11.5rem; --h: 3rem; --fs: 1.6rem; }
-  .shard:nth-child(3) { --a: 7deg; --len: 9.5rem; --h: 3rem; --fs: 1.75rem; }
-}
+.shards.is-open .shard:hover, .shards.is-open .shard:focus-visible { transform: translate(var(--dx), var(--dy)); transition-delay: 0s; }
+.shard .hit { fill: transparent; pointer-events: auto; }
+.shard:focus-visible .hit { stroke: var(--cyan-soft); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.shard__text { fill: var(--gold); }
 
-/* Lightning along each shard as the menu opens (paths drawn by nav.js) */
-.shards__zap { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
-.shards__zap path { fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: bevel; opacity: 0; filter: drop-shadow(0 0 3px var(--cyan)) drop-shadow(0 0 8px var(--cyan)); }
-.shards.is-open .shards__zap path { animation: zap 0.32s steps(4) forwards; }
-@keyframes zap { 0% { opacity: 1; } 40% { opacity: 0.3; } 60% { opacity: 1; } 100% { opacity: 0; } }
-
-/* Sparks: small triangles that shoot out and fade */
-.spark {
-  position: absolute;
-  left: calc(var(--s, 14px) / -2);
-  top: calc(var(--s, 14px) / -2);
-  width: var(--s, 14px);
-  height: var(--s, 14px);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  background: var(--c, var(--cyan));
-  opacity: 0;
-  pointer-events: none;
-}
-.shards.is-open .spark { animation: spark 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; }
-.spark:nth-of-type(1) { --tx: -220px; --ty: -40px; --s: 16px; --r: 160deg; }
-.spark:nth-of-type(2) { --tx: -150px; --ty: -250px; --s: 11px; --r: -120deg; --c: var(--white); }
-.spark:nth-of-type(3) { --tx: -260px; --ty: -150px; --s: 20px; --r: 220deg; --c: var(--orange); }
-.spark:nth-of-type(4) { --tx: -60px; --ty: -280px; --s: 9px; --r: 90deg; }
-.spark:nth-of-type(5) { --tx: -240px; --ty: 30px; --s: 13px; --r: -200deg; --c: var(--white); }
-.spark:nth-of-type(6) { --tx: -110px; --ty: -130px; --s: 8px; --r: 300deg; --c: var(--orange); }
-@keyframes spark {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0) scale(0.3); }
-  70% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(1.3); }
-}
+/* The metal shine runs out along each shard's cyan edge as the menu opens, and again on hover */
+.shard__glint { transform: translateX(420px); }
+.shards.is-open .shard__glint { animation: shard-glint 0.8s ease-out calc(0.2s + var(--i) * 0.08s) both; }
+.shards.is-open .shard:hover .shard__glint, .shards.is-open .shard:focus-visible .shard__glint { animation: shard-glint-again 0.7s ease-out both; }
+@keyframes shard-glint { from { transform: translateX(380px); } to { transform: translateX(-60px); } }
+@keyframes shard-glint-again { from { transform: translateX(380px); } to { transform: translateX(-60px); } }
 body.shards-open { overflow: hidden; }
 
 /* Scroll reveal (class added by main.js, so content stays visible without JS) */
@@ -901,8 +684,7 @@ body.shards-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__toggle, .shards__scrim, .fu, .btn, .card, .game, .tab, .passion, .stage__roles a, .stage__now { transition: none; }
-  .eq i, .games, .is-active > .cutin i, .spark, .ring, .stage__name span, .stage__now::after, .stage__now-tag i,
-  .shards__toggle::before, .shards__toggle::after, .shards.is-open .shards__zap path { animation: none !important; }
-  .stage__speed, .stage__current, .bolt, .shards__zap { display: none; }
+  .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__scrim, .ball__seal, .btn, .card, .game, .tab, .passion, .stage__roles .ink, .stage__now { transition: none; }
+  .eq i, .games, .is-active > .cutin i, .stage__now::after, .stage__now-tag i, .shard__glint { animation: none !important; }
+  .glint, .shard__glint { display: none; }
 }
