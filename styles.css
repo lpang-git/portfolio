@@ -321,9 +321,11 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .ray--role:hover, .ray--role:focus-visible { color: var(--cyan-soft); }
 .stage__roles { margin: 0; padding: 0; list-style: none; }
 /* Phones and portrait screens: the photo sits higher than the text, so the lines
-   stack under it instead, the name first so it shows on the first screen. They
-   keep their shrink and a gentler tilt, and end short of the band on the right. */
-.stage__name, .stage__roles { position: relative; z-index: 2; align-self: stretch; width: calc(100% - 18vw); }
+   stack under it instead, name first, straight across. Each line ends just short
+   of the band's cyan edge (main.js sets --mr from the edge), so the lines step
+   right as the edge runs down. --band-gap is the space left before the edge. */
+.stage { --band-gap: 14px; }
+.stage__name, .stage__roles { position: relative; z-index: 2; align-self: stretch; }
 .stage__name { margin: 0; }
 .stage__roles { margin: 1.1rem 0 2rem; }
 .stage .ray {
@@ -333,14 +335,11 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
   display: block;
   width: calc(var(--len, 0) * var(--k));
   height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.08));
-  margin-left: auto;
-  --tilt: calc((var(--a) - 180deg) * 0.4);
-  transform: rotate(var(--tilt));
+  margin: var(--push, 0px) var(--mr, 16vw) 0 auto;
+  transform: none;
 }
 .stage .ray--role { --k: calc(var(--u) * 1.3); }
-.stage .ray--leon, .stage .ray--pang { --k: calc(var(--u) * 1.1); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) - 0.04)); }
-/* room for Pang's first letter, which dips out of its line with the tilt */
-.stage .ray--pang { margin-bottom: calc(var(--len, 0) * var(--k) * sin(var(--tilt) * -0.6)); }
+.stage .ray--leon, .stage .ray--pang { --k: calc(var(--u) * 1.1); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
 
 /* Current job tile */
 .stage__now {

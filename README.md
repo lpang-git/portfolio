@@ -25,11 +25,11 @@ Colours are in `:root` at the top of `styles.css`:
 | `--orange` | `#f6af43` | "Pang", highlights |
 | `--gold` | `#e2b56b` | Menu labels, toolkit labels, faint numbers |
 
-The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring and skyline were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn; phones and portrait tablets turn the art so the band runs up the right side, with the name and roles under the photo. The only motion is a metal shine that runs along the cyan edges (band, ring, ball, shards, job tile), and it stops for visitors who have reduced motion turned on.
+The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring and skyline were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn; phones and portrait tablets turn the art so the band runs up the right side, with the name and roles under the photo. There the lines run straight across, name first, and each ends just short of the band's cyan edge, so they step right as the edge runs down (`main.js`; `--band-gap` in `styles.css` is the space left before the edge). The roles start below the menu ball so it never covers them on the first screen. The only motion is a metal shine that runs along the cyan edges (band, ring, ball, shards, job tile), and it stops for visitors who have reduced motion turned on.
 
 ### Ray text
 
-The name and roles come out of the photo ring, and the menu labels out of the ball, like rays: each line points at the circle's centre and its letters shrink towards it. They are real text, so they can be selected, read aloud and restyled. `rays.js` measures the letters in whatever font is set and places them. Each line is a `.ray` in `index.html` (or in `PAGES` in `nav.js` for the menu) with these settings in its `style`:
+On wide screens the name and roles come out of the photo ring, and the menu labels out of the ball, like rays: each line points at the circle's centre and its letters shrink towards it. They are real text, so they can be selected, read aloud and restyled. `rays.js` measures the letters in whatever font is set and places them. Each line is a `.ray` in `index.html` (or in `PAGES` in `nav.js` for the menu) with these settings in its `style`:
 
 | Setting | Meaning |
 |---------|---------|

@@ -291,4 +291,89 @@ if ("IntersectionObserver" in window) {
   focusOn(targets[0]);
 }
 
+// Phones and portrait screens: the name and roles end just short of the band's
+// cyan edge, so the lines step right as the edge runs down the screen. The edge
+// is the long side of the cyan band in the stage art (sketch units), which is
+// turned with the art on these screens. Near the bottom the edge meets the menu
+// ball: on the first screen the name stops short of the ball, and a role that
+// would sit behind it moves down past it, with the roles after it. Wide screens
+// fan the lines out instead.
+const stage = document.querySelector(".stage");
+if (stage && "ResizeObserver" in window && "DOMMatrix" in window) {
+  const board = stage.querySelector(".stage__board");
+  const EDGE = [[-309.4, -1800], [1792.5, 1034]];
+
+  const alignToBand = () => {
+    const rays = [...stage.querySelectorAll(".stage__name .ray, .stage__roles .ray")];
+    const cs = getComputedStyle(board);
+    if (cs.transform === "none") {
+      rays.forEach((ray) => {
+        ray.style.removeProperty("--mr");
+        ray.style.removeProperty("--push");
+      });
+      return;
+    }
+    // Sketch point -> position in the stage, with the art's turn applied
+    const u = board.offsetWidth / 1920;
+    const turn = new DOMMatrix(cs.transform);
+    const [ox, oy] = cs.transformOrigin.split(" ").map(parseFloat);
+    const place = ([x, y]) => {
+      const p = turn.transformPoint(new DOMPoint(x * u - ox, y * u - oy));
+      return [board.offsetLeft + ox + p.x, board.offsetTop + oy + p.y];
+    };
+    const [a, b] = EDGE.map(place);
+    const edgeAt = (y) => a[0] + ((y - a[1]) * (b[0] - a[0])) / (b[1] - a[1]);
+    const gap = parseFloat(getComputedStyle(stage).getPropertyValue("--band-gap")) || 14;
+    const s = stage.getBoundingClientRect();
+    // The ball is fixed to the screen; where it sits over the stage on the first screen
+    const toggle = document.querySelector(".shards__toggle");
+    const ball = toggle && toggle.getBoundingClientRect();
+    const ballTop = ball ? ball.top - (s.top + scrollY) - gap : Infinity;
+    const ballBottom = ball ? ball.bottom - (s.top + scrollY) + gap : Infinity;
+
+    let pushed = 0; // how far the lines measured so far have been moved down
+    let moved = 0; // how far they will be moved now
+    const lines = [];
+    rays.forEach((ray) => {
+      const letters = ray.querySelectorAll(".ray__l");
+      if (!letters.length) return;
+      const box = ray.getBoundingClientRect();
+      pushed += parseFloat(ray.style.getPropertyValue("--push")) || 0;
+      const top = box.top - s.top - pushed + moved;
+      const right = ray.parentElement.getBoundingClientRect().right - s.left;
+      const isName = !!ray.closest(".stage__name");
+      // The line's last letter is nearest the edge: keep the top of it clear
+      const size = parseFloat(getComputedStyle(letters[letters.length - 1]).fontSize);
+      const cap = parseFloat(ray.style.getPropertyValue("--cap")) || 0.7;
+      const end = (t) => edgeAt(t + box.height / 2 - (size * cap) / 2) - gap;
+      const behindBall = (t) => ball && t < ballBottom && t + box.height > ballTop && Math.min(right, end(t)) > ball.left - s.left - gap;
+      let push = 0;
+      let stop = end(top);
+      if (behindBall(top)) {
+        if (isName) stop = ball.left - s.left - gap;
+        else {
+          push = ballBottom - top;
+          moved += push;
+          stop = end(top + push);
+        }
+      }
+      lines.push({ ray, push, stop, right, isName });
+    });
+    // Further down, the edge runs off the screen: those lines keep its slant,
+    // moved left together just enough for the lowest one to fit
+    [true, false].forEach((isName) => {
+      const group = lines.filter((l) => l.isName === isName);
+      const over = Math.max(0, ...group.map((l) => l.stop - l.right));
+      group.forEach((l) => {
+        l.ray.style.setProperty("--push", `${l.push.toFixed(1)}px`);
+        l.ray.style.setProperty("--mr", `${(l.right - l.stop + over).toFixed(1)}px`);
+      });
+    });
+  };
+
+  // Runs again whenever the screen changes size or the lines are laid out
+  const resize = new ResizeObserver(alignToBand);
+  [stage, ...stage.querySelectorAll(".stage__name, .stage__roles")].forEach((n) => resize.observe(n));
+}
+
 document.getElementById("year").textContent = new Date().getFullYear();
