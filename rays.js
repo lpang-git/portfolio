@@ -7,6 +7,8 @@
 // so they can be changed there: this script only measures the letters in
 // whatever font is set and places them. --size-out is the first letter's size
 // and --size-in the last one's (next to the circle), in sketch units.
+// --stretch widens the big letters and narrows the small ones, as in Leon's
+// sketch, where the lettering is drawn in perspective.
 // Without this script the text still shows, at one size.
 
 const Rays = (() => {
@@ -20,6 +22,7 @@ const Rays = (() => {
     const chars = [...source.textContent.trim()].map((c) => (upper ? c.toUpperCase() : c));
     const sizeOut = parseFloat(cs.getPropertyValue("--size-out")) || 40;
     const sizeIn = parseFloat(cs.getPropertyValue("--size-in")) || sizeOut;
+    const stretch = parseFloat(cs.getPropertyValue("--stretch")) || 0;
     const n = chars.length;
 
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`;
@@ -28,10 +31,13 @@ const Rays = (() => {
     const track = (parseFloat(cs.letterSpacing) || 0) / (parseFloat(cs.fontSize) || 16);
     // Size of each letter, shrinking evenly from the first to the last
     const sizes = chars.map((_, i) => sizeOut * (sizeIn / sizeOut) ** (n > 1 ? i / (n - 1) : 0));
+    // Width factor of each letter: letters bigger than the middle size get wider
+    const middle = Math.sqrt(sizeOut * sizeIn);
+    const sx = sizes.map((s) => (s / middle) ** stretch);
     // Width of each letter, with the font's kerning towards the next one
     const widths = chars.map((c, i) => {
       const kern = i < n - 1 ? em(c + chars[i + 1]) - em(c) - em(chars[i + 1]) : 0;
-      return (em(c) + kern + track) * sizes[i];
+      return (em(c) + kern + track) * sizes[i] * sx[i];
     });
 
     // Place the letters from the circle end outwards (x is negative: away from the circle)
@@ -45,7 +51,7 @@ const Rays = (() => {
       l.className = "ray__l";
       l.setAttribute("aria-hidden", "true");
       l.textContent = chars[i];
-      l.style.cssText = `--x:${(-x).toFixed(2)};--s:${sizes[i].toFixed(2)}`;
+      l.style.cssText = `--x:${(-x).toFixed(2)};--s:${sizes[i].toFixed(2)};--sx:${sx[i].toFixed(3)}`;
       letters.unshift(l);
     }
     ray.append(...letters);

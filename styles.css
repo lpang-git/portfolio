@@ -9,8 +9,8 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face { font-family: "STIX Two Text"; src: url("assets/fonts/stix-two-text-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "STIX Two Text"; src: url("assets/fonts/stix-two-text-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("assets/fonts/tinos-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("assets/fonts/tinos-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -38,8 +38,8 @@
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body text */
   --display: "Sedgwick Ave Display", "Comic Sans MS", cursive; /* section titles, job tile, footer nav */
   --label: var(--font); /* small UI labels: tags, dates, buttons */
-  --serif: "STIX Two Text", "Times New Roman", Georgia, serif;
-  --name-font: 700 1em/1 var(--serif); /* "Leon Pang" on the opening screen */
+  --serif: "Tinos", "Times New Roman", Times, serif; /* drawn to match Times New Roman, the sketch's lettering */
+  --name-font: 400 1em/1 var(--serif); /* "Leon Pang" on the opening screen */
   --role-font: 400 1em/1 var(--serif); /* the roles around the photo */
   --menu-font: 400 1em/1 var(--display); /* menu labels */
   /* Shapes */
@@ -274,10 +274,13 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
    A line of text that points at a circle's centre and comes out of it: the
    letters shrink towards the circle. The ray's end sits --r0 sketch units from
    the centre (--ox/--oy), in direction --a. rays.js splits the text into letters
-   (.ray__l) measured in the ray's font; --s is each letter's size. Without
-   rays.js the plain text shows at one size. */
+   (.ray__l) measured in the ray's font; --s is each letter's size. --stretch
+   widens the big letters and narrows the small ones, like text drawn in
+   perspective (0 is off, 1 is true perspective). Without rays.js the plain
+   text shows at one size. */
 .ray {
   --r0: 270;
+  --stretch: 0.5;
   position: absolute;
   left: calc(var(--ox) + var(--r0) * var(--k) * cos(var(--a)));
   top: calc(var(--oy) + var(--r0) * var(--k) * sin(var(--a)));
@@ -294,6 +297,8 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   top: calc(50% - var(--s) * var(--k) * 0.62);
   font-size: calc(var(--s) * var(--k));
   line-height: 1;
+  transform: scaleX(var(--sx, 1));
+  transform-origin: 0 50%;
 }
 .ray:not(.is-split) .ray__text { --s: var(--size-in); left: auto; right: 0; font-size: calc(var(--s) * var(--k) * 1.4); }
 .ray.is-split .ray__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

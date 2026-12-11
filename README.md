@@ -37,6 +37,7 @@ The name and roles come out of the photo ring, and the menu labels out of the ba
 | `--size-out` | Size of the first letter, the one furthest out, in sketch units |
 | `--size-in` | Size of the last letter, next to the circle |
 | `--r0` | How far from the centre the line ends, in sketch units (defaults in `styles.css`: 278 for the name, 270 for the roles; each menu label sets its own) |
+| `--stretch` | How much the big letters widen and the small ones narrow, as if drawn in perspective like the sketch: 0 is off, 1 is full perspective (default 0.5, in `styles.css`) |
 
 Without JavaScript the same lines show at one size.
 
@@ -45,7 +46,7 @@ Without JavaScript the same lines show at one size.
 Self-hosted in `assets/fonts/`, all under the SIL Open Font License (copyleft for fonts; licence files included):
 
 - **Sedgwick Ave Display**: section titles, the menu labels, the job tile and the footer nav
-- **STIX Two Text**: the name and roles on the opening screen
+- **Tinos**: the name and roles on the opening screen (drawn to match Times New Roman, the font of Leon's sketch)
 - **Inter**: body text and small labels (dates, genres, buttons)
 
 Every text on the site takes its font from a variable in `:root` at the top of `styles.css`, so a font is changed in one place:
