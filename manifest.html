@@ -5,19 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Manifest – Leon Pang</title>
   <meta name="description" content="Manifest: Leon Pang's blog. Thoughts on games, design and production.">
-  <meta name="theme-color" content="#070b16">
+  <meta name="theme-color" content="#070b33">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sedgwick-ave-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Rough "inked" edges, used by styles.css (filter: url(#grit)) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="grit" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
 
   <!-- Placeholder page: the blog (Manifest) gets designed later. -->
   <main id="main">
@@ -37,7 +30,7 @@
   <footer class="footer">
     <nav class="footer__nav" aria-label="Pages">
       <a href="index.html">Home</a>
-      <a href="music.html">Music</a>
+      <a href="music.html">Music Library</a>
       <a href="manifest.html" aria-current="page">Manifest</a>
     </nav>
     <p>© 2026 Leon Pang · Munich</p>

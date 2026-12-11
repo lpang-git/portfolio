@@ -274,9 +274,58 @@ document.querySelectorAll(".section").forEach((section) => {
   section.prepend(cutin);
 });
 
+// Homepage stage: speed lines along the band, and lightning crackling around the photo.
+const stage = document.querySelector(".stage");
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (stage && !calm) {
+  const speed = stage.querySelector(".stage__speed");
+  const colors = ["var(--cyan)", "var(--cyan)", "var(--cyan-soft)", "var(--white)", "var(--orange)"];
+  const rand = (min, max) => min + Math.random() * (max - min);
+  for (let i = 0; i < 22; i++) {
+    const line = el("i");
+    line.style.cssText = [
+      `--x:${rand(0, 100).toFixed(1)}%`,
+      `--y:${rand(0, 100).toFixed(1)}%`,
+      `--len:${Math.round(rand(60, 260))}px`,
+      `--t:${[2, 2, 3, 1][i % 4]}px`,
+      `--c:${colors[i % colors.length]}`,
+      `--dur:${rand(3.5, 7.5).toFixed(2)}s`,
+      `--delay:${rand(-7, 0).toFixed(2)}s`,
+    ].join(";");
+    speed.append(line);
+  }
+
+  // A jagged arc just outside the photo (SVG units: centre 62/62, photo radius 50).
+  const bolt = stage.querySelector(".bolt");
+  const arc = () => {
+    const start = rand(0, Math.PI * 2);
+    const span = rand(0.5, 1.6);
+    let d = "";
+    for (let i = 0; i <= 14; i++) {
+      const a = start + (span * i) / 14;
+      const r = 55.5 + (i === 0 || i === 14 ? 0 : rand(-3.5, 3.5));
+      d += `${i ? "L" : "M"}${(62 + Math.cos(a) * r).toFixed(1)} ${(62 + Math.sin(a) * r).toFixed(1)}`;
+    }
+    return d;
+  };
+  const crackle = () => {
+    let flicks = 0;
+    const flick = () => {
+      bolt.setAttribute("d", arc() + arc());
+      bolt.classList.add("is-on");
+      if (++flicks < 4) setTimeout(flick, 70);
+      else setTimeout(() => bolt.classList.remove("is-on"), 90);
+    };
+    if (!document.hidden) flick();
+    setTimeout(crackle, rand(1800, 4200));
+  };
+  setTimeout(crackle, 1200);
+}
+
 // The section crossing the middle of the screen becomes the focus: its cut-in
 // plays, its heading lights up, and the other sections step back.
-const targets = [document.querySelector(".hero"), ...document.querySelectorAll(".section")];
+const targets = [document.querySelector(".stage, .hero"), ...document.querySelectorAll(".section")];
 
 function focusOn(target) {
   targets.forEach((t) => t.classList.toggle("is-active", t === target));
