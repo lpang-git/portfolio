@@ -43,10 +43,9 @@ Without JavaScript the same lines show at one size.
 
 ## Fonts
 
-Self-hosted in `assets/fonts/`, all under the SIL Open Font License (copyleft for fonts; licence files included):
+Self-hosted in `assets/fonts/`, both under the SIL Open Font License (copyleft for fonts; licence files included):
 
-- **Sedgwick Ave Display**: section titles, the menu labels, the job tile and the footer nav
-- **Tinos**: the name and roles on the opening screen (drawn to match Times New Roman, the font of Leon's sketch)
+- **Sedgwick Ave Display**: the name, roles and menu labels on the opening screen, section titles, the job tile and the footer nav
 - **Inter**: body text and small labels (dates, genres, buttons)
 
 Every text on the site takes its font from a variable in `:root` at the top of `styles.css`, so a font is changed in one place:

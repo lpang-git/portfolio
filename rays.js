@@ -27,6 +27,14 @@ const Rays = (() => {
 
     ctx.font = `${cs.fontStyle} ${cs.fontWeight} 100px ${cs.fontFamily}`;
     const em = (s) => ctx.measureText(s).width / 100;
+    // Where the middle of a capital sits in a line box of height 1em, so the
+    // letters centre on the ray whatever the font (fonts differ a lot here)
+    const H = ctx.measureText("H");
+    const asc = H.fontBoundingBoxAscent / 100, desc = H.fontBoundingBoxDescent / 100, cap = H.actualBoundingBoxAscent / 100;
+    if (asc > 0 && cap > 0) {
+      ray.style.setProperty("--cy", ((1 + asc - (desc || 0)) / 2 - cap / 2).toFixed(3));
+      ray.style.setProperty("--cap", cap.toFixed(3));
+    }
     // letter-spacing set in CSS, as a share of the font size ("normal" is 0)
     const track = (parseFloat(cs.letterSpacing) || 0) / (parseFloat(cs.fontSize) || 16);
     // Size of each letter, shrinking evenly from the first to the last
