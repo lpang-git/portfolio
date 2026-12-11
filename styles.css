@@ -9,6 +9,8 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face { font-family: "STIX Two Text"; src: url("assets/fonts/stix-two-text-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: url("assets/fonts/stix-two-text-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -31,9 +33,15 @@
 
   --cut: 14px;
   --max: 1040px;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: "Sedgwick Ave Display", "Comic Sans MS", cursive; /* menu and titles */
+  /* Fonts: every text on the site uses one of these, so swapping a font is one line.
+     A new font also needs its @font-face (top of this file) and files in assets/fonts. */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body text */
+  --display: "Sedgwick Ave Display", "Comic Sans MS", cursive; /* section titles, job tile, footer nav */
   --label: var(--font); /* small UI labels: tags, dates, buttons */
+  --serif: "STIX Two Text", "Times New Roman", Georgia, serif;
+  --name-font: 700 1em/1 var(--serif); /* "Leon Pang" on the opening screen */
+  --role-font: 400 1em/1 var(--serif); /* the roles around the photo */
+  --menu-font: 400 1em/1 var(--display); /* menu labels */
   /* Shapes */
   --para: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
   --cut-corner: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
@@ -218,15 +226,17 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 /* ───────── Homepage stage ─────────
    One screen, drawn from Leon's sketch. The art (band, photo ring, skyline) is
    one SVG in sketch units (--u), placed so that the band's notch sits exactly
-   around the menu ball (nav.js). The name and the roles are Leon's lettering,
-   one SVG each; the roles are links.
+   around the menu ball (nav.js). The name and the roles are text that fans out
+   of the photo ring (Ray text below); the roles are links.
    Wide screens get the sketch as drawn. Phones and portrait screens turn the
    art 17deg about the ball, so the band runs up the right side, and the name
    and roles follow under the photo. */
 .stage {
   --bx: calc(100% - var(--mx) - 1666 * var(--u));   /* sketch origin, from the left */
   --by: calc(var(--H) - var(--my) - 913 * var(--u)); /* sketch origin, from the top */
-  --k: max(0.45px, min(0.95px, calc((100vw - 120px) / 382))); /* lettering scale */
+  --ox: calc(var(--bx) + 1118.5 * var(--u));         /* photo ring centre (wide screens) */
+  --oy: calc(var(--by) + 358 * var(--u));
+  --k: var(--u);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -260,26 +270,75 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   40%, 100% { transform: translateY(1500px); }
 }
 
-/* Name and roles: Leon's lettering. --w/--h are their sizes in sketch units. */
-.stage__name, .stage__roles {
-  position: relative;
-  z-index: 2;
-  flex: none;
-  width: calc(var(--w) * var(--k));
-  height: calc(var(--h) * var(--k));
-  margin: 0;
+/* ───────── Ray text (rays.js) ─────────
+   A line of text that points at a circle's centre and comes out of it: the
+   letters shrink towards the circle. The ray's end sits --r0 sketch units from
+   the centre (--ox/--oy), in direction --a. rays.js splits the text into letters
+   (.ray__l) measured in the ray's font; --s is each letter's size. Without
+   rays.js the plain text shows at one size. */
+.ray {
+  --r0: 270;
+  position: absolute;
+  left: calc(var(--ox) + var(--r0) * var(--k) * cos(var(--a)));
+  top: calc(var(--oy) + var(--r0) * var(--k) * sin(var(--a)));
+  width: 0;
+  height: 0;
+  white-space: pre;
+  text-decoration: none;
+  transform: rotate(calc(var(--a) - 180deg));
+  transform-origin: 100% 50%;
 }
-.stage__name svg, .stage__roles svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ink--leon { fill: var(--cyan-soft); }
-.ink--pang { fill: var(--orange); }
-.stage__roles { margin-top: 1rem; padding: 0; list-style: none; pointer-events: none; }
-.stage__roles li { position: absolute; left: calc(var(--x) * var(--k)); top: calc(var(--y) * var(--k)); width: calc(var(--w) * var(--k)); height: calc(var(--h) * var(--k)); }
-/* Only the letters and a snug outline around each role take clicks, so the tilted roles don't block each other */
-.stage__roles a { display: block; width: 100%; height: 100%; pointer-events: none; outline: none; }
-.stage__roles .hit { fill: transparent; pointer-events: auto; }
-.stage__roles .ink { fill: var(--white); pointer-events: auto; transition: fill 0.15s; }
-.stage__roles a:hover .ink, .stage__roles a:focus-visible .ink { fill: var(--cyan-soft); }
-.stage__roles a:focus-visible .hit { stroke: var(--cyan); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.ray__l, .ray:not(.is-split) .ray__text {
+  position: absolute;
+  left: calc(100% + var(--x) * var(--k));
+  top: calc(50% - var(--s) * var(--k) * 0.62);
+  font-size: calc(var(--s) * var(--k));
+  line-height: 1;
+}
+.ray:not(.is-split) .ray__text { --s: var(--size-in); left: auto; right: 0; font-size: calc(var(--s) * var(--k) * 1.4); }
+.ray.is-split .ray__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Links: the whole wedge the letters fill takes clicks */
+a.ray::before {
+  content: "";
+  position: absolute;
+  left: calc(100% - var(--len, 0) * var(--k));
+  top: calc(50% - var(--size-out) * var(--k) / 2);
+  width: calc(var(--len, 0) * var(--k));
+  height: calc(var(--size-out) * var(--k));
+  clip-path: polygon(0 0, 100% calc(50% - 50% * var(--size-in) / var(--size-out)), 100% calc(50% + 50% * var(--size-in) / var(--size-out)), 0 100%);
+  transition: background 0.15s;
+}
+a.ray { outline: none; }
+a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
+
+/* Name and roles around the photo */
+.ray--leon, .ray--pang { --r0: 278; font: var(--name-font); }
+.ray--leon { color: var(--cyan-soft); }
+.ray--pang { color: var(--orange); }
+.ray--role { font: var(--role-font); color: var(--white); transition: color 0.15s; }
+.ray--role:hover, .ray--role:focus-visible { color: var(--cyan-soft); }
+.stage__roles { margin: 0; padding: 0; list-style: none; }
+/* Phones and portrait screens: the photo sits higher than the text, so the lines
+   stack under it instead, the name first so it shows on the first screen. They
+   keep their shrink and a gentler tilt, and end short of the band on the right. */
+.stage__name, .stage__roles { position: relative; z-index: 2; align-self: stretch; width: calc(100% - 18vw); }
+.stage__name { margin: 0; }
+.stage__roles { margin-top: 0.6rem; }
+.stage .ray {
+  position: relative;
+  left: auto;
+  top: auto;
+  display: block;
+  width: calc(var(--len, 0) * var(--k));
+  height: calc(var(--size-out) * var(--k) * 0.72);
+  margin-left: auto;
+  --tilt: calc((var(--a) - 180deg) * 0.4);
+  transform: rotate(var(--tilt));
+}
+.stage .ray--role { --k: calc(var(--u) * 1.3); }
+.stage .ray--leon, .stage .ray--pang { --k: calc(var(--u) * 1.1); height: calc(var(--size-out) * var(--k) * 0.62); }
+/* room for Pang's first letter, which dips out of its line with the tilt */
+.stage .ray--pang { margin-bottom: calc(var(--len, 0) * var(--k) * sin(var(--tilt) * -0.6)); }
 
 /* Current job tile */
 .stage__now {
@@ -341,8 +400,19 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 @media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
   .stage { --k: var(--u); display: block; height: var(--H); min-height: 0; padding: 0; }
   .stage__board { transform: none; }
-  .stage__name { position: absolute; left: calc(var(--bx) + 470 * var(--u)); top: calc(var(--by) + 412 * var(--u)); }
-  .stage__roles { position: absolute; left: calc(var(--bx) + 527 * var(--u)); top: calc(var(--by) + 119 * var(--u)); margin: 0; }
+  /* The rays fan out of the photo ring itself, placed by .ray (Ray text) */
+  .stage__name, .stage__roles, .stage__roles li { position: static; display: block; width: auto; margin: 0; }
+  .stage .ray, .stage .ray--role, .stage .ray--leon, .stage .ray--pang {
+    --k: var(--u);
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--ox) + var(--r0) * var(--k) * cos(var(--a)));
+    top: calc(var(--oy) + var(--r0) * var(--k) * sin(var(--a)));
+    width: 0;
+    height: 0;
+    margin: 0;
+    transform: rotate(calc(var(--a) - 180deg));
+  }
   .stage__now {
     position: absolute;
     left: calc(var(--bx) + 600 * var(--u));
@@ -641,20 +711,25 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 .shards__toggle:hover .ball__seal { transform: rotate(-12deg); }
 .shards.is-open .ball__seal { transform: rotate(360deg); }
 
-/* Shards: they grow out of the ball's centre (each sits in a group moved to it) */
+/* Shards: each link holds the shard's shape (SVG) and its label (ray text,
+   fanning out of the ball). All three share one box around the ball and grow
+   out of the ball's centre. Only the shape and the letters take clicks. */
 .shards__nav { position: absolute; inset: 0; pointer-events: none; }
-.shards__fan {
+.shard {
+  --ox: calc(366 * var(--u)); /* ball centre inside the box */
+  --oy: calc(283 * var(--u));
+  --k: var(--u);
   position: absolute;
-  left: calc(50% - 366 * var(--u));
-  top: calc(50% - 283 * var(--u));
+  left: calc(50% - var(--ox));
+  top: calc(50% - var(--oy));
   width: calc(380 * var(--u));
   height: calc(400 * var(--u));
-  overflow: visible;
-}
-.shard {
+  pointer-events: none;
   outline: none;
+  text-decoration: none;
   opacity: 0;
   visibility: hidden;
+  transform-origin: var(--ox) var(--oy);
   transform: rotate(-40deg) scale(0.12);
   transition: transform 0.2s ease-in, opacity 0.15s ease-in, visibility 0s linear 0.2s;
 }
@@ -664,10 +739,12 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   transform: none;
   transition: transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--i) * 0.05s), opacity 0.12s ease-out calc(var(--i) * 0.05s), visibility 0s;
 }
-.shards.is-open .shard:hover, .shards.is-open .shard:focus-visible { transform: translate(var(--dx), var(--dy)); transition-delay: 0s; }
+.shards.is-open .shard:hover, .shards.is-open .shard:focus-visible { transform: translate(calc(var(--dx) * var(--u)), calc(var(--dy) * var(--u))); transition-delay: 0s; }
+.shard__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .shard .hit { fill: transparent; pointer-events: auto; }
 .shard:focus-visible .hit { stroke: var(--cyan-soft); stroke-width: 2px; vector-effect: non-scaling-stroke; }
-.shard__text { fill: var(--gold); }
+.ray--menu { --r0: 90; font: var(--menu-font); color: var(--gold); text-transform: uppercase; }
+.shard .ray__l { pointer-events: auto; }
 
 /* The metal shine runs out along each shard's cyan edge as the menu opens, and again on hover */
 .shard__glint { transform: translateX(420px); }
@@ -684,7 +761,7 @@ body.shards-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__scrim, .ball__seal, .btn, .card, .game, .tab, .passion, .stage__roles .ink, .stage__now { transition: none; }
+  .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__scrim, .ball__seal, .btn, .card, .game, .tab, .passion, .ray--role, .stage__now { transition: none; }
   .eq i, .games, .is-active > .cutin i, .stage__now::after, .stage__now-tag i, .shard__glint { animation: none !important; }
   .glint, .shard__glint { display: none; }
 }

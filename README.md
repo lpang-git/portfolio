@@ -10,7 +10,7 @@ Static portfolio site. Plain HTML/CSS/JS, no build step, no dependencies.
 | Music Library | `music.html` (placeholder) |
 | Manifest (blog) | `manifest.html` (placeholder) |
 
-The floating menu ball (福, bottom right) fans these pages out as shards. The ball, the shards and their labels are traced from the sketch, so a new page needs its own shard drawing: add it to `PAGES` in `nav.js` with its shapes, and add the page to the footer links on each page.
+The floating menu ball (福, bottom right) fans these pages out as shards. The ball and the shards are traced from the sketch, so a new page needs its own shard drawing: add it to `PAGES` in `nav.js` with its shapes and its label, and add the page to the footer links on each page.
 
 ## Look
 
@@ -25,16 +25,41 @@ Colours are in `:root` at the top of `styles.css`:
 | `--orange` | `#f6af43` | "Pang", highlights |
 | `--gold` | `#e2b56b` | Menu labels, toolkit labels, faint numbers |
 
-The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring, skyline, name and role lettering were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn; phones and portrait tablets turn the art so the band runs up the right side, with the name and roles under the photo. The only motion is a metal shine that runs along the cyan edges (band, ring, ball, shards, job tile), and it stops for visitors who have reduced motion turned on.
+The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring and skyline were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn; phones and portrait tablets turn the art so the band runs up the right side, with the name and roles under the photo. The only motion is a metal shine that runs along the cyan edges (band, ring, ball, shards, job tile), and it stops for visitors who have reduced motion turned on.
+
+### Ray text
+
+The name and roles come out of the photo ring, and the menu labels out of the ball, like rays: each line points at the circle's centre and its letters shrink towards it. They are real text, so they can be selected, read aloud and restyled. `rays.js` measures the letters in whatever font is set and places them. Each line is a `.ray` in `index.html` (or in `PAGES` in `nav.js` for the menu) with these settings in its `style`:
+
+| Setting | Meaning |
+|---------|---------|
+| `--a` | Direction from the circle's centre (180deg points left, 90deg down) |
+| `--size-out` | Size of the first letter, the one furthest out, in sketch units |
+| `--size-in` | Size of the last letter, next to the circle |
+| `--r0` | How far from the centre the line ends, in sketch units (defaults in `styles.css`: 278 for the name, 270 for the roles; each menu label sets its own) |
+
+Without JavaScript the same lines show at one size.
 
 ## Fonts
 
-Self-hosted in `assets/fonts/`, both under the SIL Open Font License (copyleft for fonts; licence files included):
+Self-hosted in `assets/fonts/`, all under the SIL Open Font License (copyleft for fonts; licence files included):
 
-- **Sedgwick Ave Display**: section titles, the job tile and the footer nav (the name, roles and menu labels on the opening screen are Leon's own lettering)
+- **Sedgwick Ave Display**: section titles, the menu labels, the job tile and the footer nav
+- **STIX Two Text**: the name and roles on the opening screen
 - **Inter**: body text and small labels (dates, genres, buttons)
 
-To swap the display font, replace the `@font-face` for it at the top of `styles.css` and the `--display` variable.
+Every text on the site takes its font from a variable in `:root` at the top of `styles.css`, so a font is changed in one place:
+
+| Variable | Used for |
+|----------|----------|
+| `--font` | Body text |
+| `--display` | Section titles, the job tile, the footer nav |
+| `--label` | Small labels: tags, dates, buttons |
+| `--name-font` | "Leon Pang" on the opening screen (weight, size, family) |
+| `--role-font` | The roles around the photo |
+| `--menu-font` | The menu labels |
+
+To use a new font, add its file to `assets/fonts/` with an `@font-face` at the top of `styles.css`, then put its name in the variable. The ray text re-measures itself in the new font.
 
 ## Run locally
 
