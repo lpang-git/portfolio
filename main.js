@@ -171,39 +171,95 @@ function loadAsset(tag, attrs) {
 
 const KIND_LABELS = { home: "Home", lived: "Lived", studied: "Studied", worked: "Worked", visited: "Visited" };
 
+// One place as a card: what Leon did there. Shown when its dot on the map is
+// picked, or in a list under the map if the map can't load.
+function placeCard(p, tag = "div") {
+  const card = el(tag, `place-card place-card--${p.kind}`);
+  card.append(el("span", "place-card__kind", KIND_LABELS[p.kind] || p.kind));
+  card.append(el("strong", "place-card__city", p.city));
+  card.append(el("span", "place-card__country", p.country));
+  if (p.note) card.append(el("p", "place-card__note", p.note));
+  return card;
+}
+
+// The map is plain country outlines (data/world.json, from Natural Earth), so it
+// needs no map service or key. Countries Leon has been to are lit up.
 function renderWorld(places) {
   const countries = new Set(places.map((p) => p.country));
-  document.getElementById("world-stats").textContent =
+  const stats = document.getElementById("world-stats");
+  stats.textContent =
     `${places.length} ${places.length === 1 ? "city" : "cities"} in ${countries.size} ${countries.size === 1 ? "country" : "countries"} so far: places I've lived, studied and worked.`;
 
-  const list = document.getElementById("world-list");
-  places.forEach((p) => {
-    const li = el("li", `world-item world-item--${p.kind}`);
-    li.append(el("span", "world-item__kind", KIND_LABELS[p.kind] || p.kind));
-    li.append(el("strong", null, `${p.city}, ${p.country}`));
-    if (p.note) li.append(el("span", "world-item__note", p.note));
-    list.append(li);
-  });
-
   const mapEl = document.getElementById("world-map");
+  const showList = () => {
+    mapEl.hidden = true;
+    const list = document.getElementById("world-list");
+    places.forEach((p) => list.append(placeCard(p, "li")));
+  };
+
   const init = () =>
     Promise.all([
       loadAsset("link", { rel: "stylesheet", href: "assets/vendor/leaflet/leaflet.css" }),
       loadAsset("script", { src: "assets/vendor/leaflet/leaflet.js" }),
-    ]).then(() => {
-      const map = L.map(mapEl, { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, worldCopyJump: true });
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 18,
+      fetch("data/world.json").then((res) => res.json()),
+    ]).then(([, , world]) => {
+      // Phones: one finger scrolls the page until the map is zoomed in.
+      const touch = matchMedia("(pointer: coarse)").matches;
+      const map = L.map(mapEl, {
+        attributionControl: false,
+        zoomSnap: 0.5,
+        maxZoom: 5.5,
+        maxBounds: [[-62, -185], [85, 185]],
+        maxBoundsViscosity: 1,
+        scrollWheelZoom: false,
+        dragging: !touch,
+      });
+
+      // Start on the places; never zoom out past the world filling the map's width.
+      map.setMinZoom(Math.max(0, Math.ceil(2 * Math.log2(mapEl.clientWidth / 256)) / 2));
+      map.fitBounds(places.map((p) => [p.lat, p.lng]), { padding: [60, 60], maxZoom: 4 });
+      const home = map.getZoom();
+
+      L.geoJSON(world, {
+        style: (f) => ({ className: countries.has(f.properties.name) ? "land land--been" : "land" }),
+        interactive: false,
       }).addTo(map);
-      const markers = places.map((p) =>
-        L.circleMarker([p.lat, p.lng], { radius: p.kind === "home" ? 9 : 7, className: `pin pin--${p.kind}` })
-          .bindPopup(`<strong>${p.city}, ${p.country}</strong><br>${p.note || ""}`)
-          .addTo(map)
-      );
-      map.fitBounds(L.featureGroup(markers).getBounds(), { padding: [40, 40], maxZoom: 5 });
-    }).catch((err) => console.error("Could not load the map:", err));
+
+      // Cards stay clear of the zoom buttons and inside the map, even on phones.
+      const cardWidth = Math.min(260, mapEl.clientWidth - 124);
+      places.forEach((p) => {
+        const marker = L.marker([p.lat, p.lng], {
+          icon: L.divIcon({ className: `pin pin--${p.kind}`, html: "<span></span>", iconSize: [30, 30], popupAnchor: [0, -12] }),
+          riseOnHover: true,
+        })
+          .bindTooltip(p.city, { permanent: true, direction: "right", offset: [6, 0], className: "pin-label" })
+          .bindPopup(placeCard(p), { className: `place-popup place-popup--${p.kind}`, minWidth: Math.min(200, cardWidth), maxWidth: cardWidth, autoPanPaddingTopLeft: [56, 16], autoPanPaddingBottomRight: [16, 16] })
+          .addTo(map);
+        const dot = marker.getElement();
+        dot.setAttribute("aria-label", `${p.city}, ${p.country}: what I did there`);
+        marker.on("popupopen", () => dot.classList.add("is-open"));
+        marker.on("popupclose", () => dot.classList.remove("is-open"));
+      });
+
+      stats.textContent += " Pick a dot to see what I did there.";
+
+      // City names only once they have room.
+      const update = () => {
+        mapEl.classList.toggle("world-map--far", map.getZoom() < 3);
+        if (touch) map.getZoom() > home ? map.dragging.enable() : map.dragging.disable();
+      };
+      map.on("zoomend", update);
+      update();
+
+      // The mouse wheel zooms only after the map is clicked, so it doesn't
+      // catch the page while scrolling past.
+      map.on("focus", () => map.scrollWheelZoom.enable());
+      map.on("blur", () => map.scrollWheelZoom.disable());
+      mapEl.addEventListener("mouseleave", () => map.scrollWheelZoom.disable());
+    }).catch((err) => {
+      console.error("Could not load the map:", err);
+      showList();
+    });
 
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {

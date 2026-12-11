@@ -97,11 +97,11 @@ All in `data/`. Edit the JSON, push, and the site updates.
 | `music.json` | "Currently listening to" card under the opening screen. Set `title`, `artist`, optional `cover` (square image) and `url` (Spotify/YouTube link). Delete `"placeholder": true` |
 | `games.json` | "Games I love" tabs. One group per tab; each game has `title`, `released`, `genres`, `text` |
 | `passions.json` | "Inspiration" cards. Groups with `"published": false` are hidden |
-| `places.json` | Cross-cultural tracker map. Each place: `city`, `country`, `lat`, `lng`, `kind` (`home`, `lived`, `studied`, `worked`, `visited`), `note` |
+| `places.json` | Cross-cultural tracker map. Each place: `city`, `country`, `lat`, `lng`, `kind` (`home`, `lived`, `studied`, `worked`, `visited`), `note` (what Leon did there, shown on the card that opens from the dot) |
 
 `music.html` is a placeholder page for the full music collection.
 
-The map uses Leaflet (bundled in `assets/vendor/leaflet/`) with CARTO dark tiles. It only loads when you scroll near it.
+The map is deliberately simple: country outlines, one dot per place, and a card that opens from each dot. It needs no map service or API key. The outlines are `data/world.json`, made from Natural Earth's 1:110m countries (public domain, via the `world-atlas` npm package) without Antarctica. Leaflet (bundled in `assets/vendor/leaflet/`) handles zooming and the cards. A country lights up when a place in `places.json` uses its name exactly as `world.json` spells it (for example `United Kingdom`, `United States of America`, `Czechia`). The map only loads when you scroll near it. If it can't load, the cards show as a list instead. On phones, one finger scrolls the page until the map is zoomed in; on computers, the mouse wheel zooms only after the map is clicked.
 
 ## Still to add
 

@@ -477,7 +477,7 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 @keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
 
 /* ───────── Shared panel look ───────── */
-.pillar, .card, .game, .passion, .world-item {
+.pillar, .card, .game, .passion, .world-list .place-card {
   position: relative;
   background: linear-gradient(160deg, var(--panel-2), var(--panel) 55%);
   clip-path: var(--cut-corner);
@@ -494,7 +494,7 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 }
 
 /* Small UI labels */
-.eyebrow, .btn, .stage__now-tag, .card__genre, .tab, .game__date, .chips li, .timeline__date, .world-item__kind {
+.eyebrow, .btn, .stage__now-tag, .card__genre, .tab, .game__date, .chips li, .timeline__date, .place-card__kind {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -633,36 +633,92 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 /* Contact */
 .contact p { color: var(--muted); max-width: 50ch; margin: 0 0 1.5rem; }
 
-/* Cross-cultural tracker */
+/* Cross-cultural tracker: plain country outlines, a dot per place, and a card
+   that opens from each dot (built in main.js). */
 .world-map {
+  --sea: #050828;
+  --land: #111a52;
+  --land-edge: #27318a;
+  --been: #1b2a82;
+  --been-edge: rgba(55, 255, 244, 0.55);
   height: clamp(320px, 55vw, 480px);
   margin-top: 1.5rem;
-  background: var(--bg-2);
+  background: var(--sea);
   clip-path: var(--cut-corner);
   z-index: 0;
 }
-.world-map.leaflet-container { background: var(--bg-2); }
-.leaflet-bar a { background: var(--panel-2); color: var(--white); border-color: var(--line); }
-.leaflet-bar a:hover { background: var(--cyan); color: var(--bg); }
-.pin { stroke: var(--bg); stroke-width: 2; fill-opacity: 1; }
-.pin--home { fill: var(--orange); }
-.pin--studied { fill: var(--cyan); }
-.pin--worked { fill: var(--white); }
-.pin--lived, .pin--visited { fill: var(--cyan-soft); }
-.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel-2); color: var(--white); border-radius: 0; }
-.leaflet-popup-content { font: 0.9rem/1.5 var(--font); }
-.leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
-.leaflet-control-attribution { background: rgba(7, 11, 51, 0.85) !important; color: var(--muted); }
-.leaflet-control-attribution a { color: var(--muted); }
+.world-map.leaflet-container { background: var(--sea); font: inherit; outline-offset: -2px; }
+.world-map[hidden] { display: none; }
+.land { fill: var(--land); fill-opacity: 1; stroke: var(--land-edge); stroke-width: 0.8; stroke-linejoin: round; }
+.land--been { fill: var(--been); stroke: var(--been-edge); }
+/* #world-map: Leaflet's own stylesheet loads later, so these need the id to win. */
+#world-map .leaflet-bar { border: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+#world-map .leaflet-bar a { background: var(--panel-2); color: var(--white); border-color: var(--line); border-radius: 0; }
+#world-map .leaflet-bar a:hover, #world-map .leaflet-bar a:focus-visible { background: var(--cyan); color: var(--bg); }
+#world-map .leaflet-bar a.leaflet-disabled { background: var(--panel); color: var(--line); }
 
+.pin { --pin: var(--cyan); border-radius: 50%; }
+.world-map .pin { display: grid; place-items: center; }
+.pin span {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pin);
+  box-shadow: 0 0 0 3px var(--sea), 0 0 16px var(--pin);
+  transition: transform 0.15s ease;
+}
+.pin--home { --pin: var(--orange); }
+.pin--home span { width: 18px; height: 18px; }
+.pin--worked { --pin: var(--white); }
+.pin--lived, .pin--visited { --pin: var(--cyan-soft); }
+.pin:hover span, .pin.is-open span { transform: scale(1.3); }
+.pin:focus { outline: none; }
+.pin:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+
+.leaflet-tooltip.pin-label {
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--white);
+  font: 400 1rem/1 var(--display);
+  text-shadow: 0 0 3px var(--sea), 0 0 8px var(--sea), 0 0 12px var(--sea);
+  pointer-events: none;
+}
+.leaflet-tooltip.pin-label::before { display: none; }
+.world-map--far .pin-label { display: none; }
+
+.place-popup { --pin: var(--cyan); }
+.place-popup--home { --pin: var(--orange); }
+.place-popup--worked { --pin: var(--white); }
+.place-popup--lived, .place-popup--visited { --pin: var(--cyan-soft); }
+.place-popup .leaflet-popup-content-wrapper {
+  background: linear-gradient(160deg, var(--panel-2), var(--panel) 70%);
+  color: var(--white);
+  border-radius: 0;
+  border-left: 3px solid var(--pin);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.place-popup .leaflet-popup-tip { background: var(--panel); box-shadow: none; }
+.place-popup .leaflet-popup-content { margin: 0.9rem 1.6rem 1rem 1.1rem; font: 0.9rem/1.5 var(--font); }
+#world-map .place-popup a.leaflet-popup-close-button { color: var(--muted); font-size: 1.3rem; width: 28px; height: 28px; }
+#world-map .place-popup a.leaflet-popup-close-button:hover { color: var(--cyan); }
+
+.place-card { display: flex; flex-direction: column; gap: 0.15rem; }
+.place-card__kind { font: 600 0.7rem/1.3 var(--label); color: var(--pin, var(--cyan)); }
+.place-card__city { font: 400 1.35rem/1.2 var(--display); }
+.place-card__country { color: var(--muted); font-size: 0.85rem; }
+.place-card .place-card__note { margin: 0.45rem 0 0; font-size: 0.9rem; line-height: 1.5; }
+
+/* Only if the map can't load: the cards as a list instead. */
 .world-list { display: grid; gap: 0.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.world-list:empty { display: none; }
 @media (min-width: 820px) { .world-list { grid-template-columns: repeat(3, 1fr); } }
-.world-item { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 1.1rem 1rem 1.25rem; border-left: 3px solid var(--cyan); }
-.world-item--home { border-left-color: var(--orange); }
-.world-item--worked { border-left-color: var(--white); }
-.world-item strong { font: 400 1.1rem/1.3 var(--display); }
-.world-item__kind { font: 600 0.7rem/1.3 var(--label); color: var(--orange); }
-.world-item__note { color: var(--muted); font-size: 0.88rem; }
+.world-list .place-card { --pin: var(--cyan); padding: 1rem 1.1rem 1rem 1.25rem; border-left: 3px solid var(--pin); }
+.world-list .place-card--home { --pin: var(--orange); }
+.world-list .place-card--worked { --pin: var(--white); }
+.world-list .place-card--lived, .world-list .place-card--visited { --pin: var(--cyan-soft); }
 
 /* Footer */
 .footer { padding: 2rem 1.25rem 8rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); }
