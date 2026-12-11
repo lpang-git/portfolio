@@ -16,8 +16,8 @@ The floating shard menu (bottom right) lists these pages. To add a page, add it 
 
 Self-hosted in `assets/fonts/`, both under the SIL Open Font License (copyleft for fonts; licence files included):
 
-- **IM Fell English SC**: headings, labels, buttons (placeholder horror/letterpress look)
-- **Inter**: body text
+- **Sedgwick Ave Display**: titles, the shard menu and footer nav
+- **Inter**: body text and small labels (dates, genres, buttons)
 
 To swap the display font, replace the `@font-face` for it at the top of `styles.css` and the `--display` variable.
 
