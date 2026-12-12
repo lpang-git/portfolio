@@ -25,7 +25,7 @@ Colours are in `:root` at the top of `styles.css`:
 | `--orange` | `#f6af43` | "Pang", highlights |
 | `--gold` | `#e2b56b` | Menu labels, toolkit labels, faint numbers |
 
-The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring and skyline were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn, placed so that the whole composition (the sketch with the name and roles on its left) is centred (`--mx` in `styles.css`), with the job tile under the photo, growing with the art; phones and portrait tablets use a 390 × 664 layout scaled to the screen (`--ps` in `styles.css`), after Leon's mockup: the photo and the whole skyline fill the top (golden ratio), with the art turned 15° back so the band runs high and the photo moved off the band's corner to sit upright under the skyline; the name sits on the left across the middle of the screen ("Pang" tucked under the L of "Leon"), the roles on the right, tilted up, and all of it fits on the first screen. Positions are in that layout's pixels in the phone block of `styles.css` (`--y` is a line's middle). The menu ball is a plain corner button there, and the band's notch is filled in. The only motion is a metal shine that runs along the cyan edges (band, ring, ball, shards, job tile), and it stops for visitors who have reduced motion turned on.
+The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring and skyline were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn, placed so that the whole composition (the sketch with the name and roles on its left) is centred (`--mx` in `styles.css`), with the Present Day block (Leon's current job) under the photo, growing with the art; phones and portrait tablets use a 390 × 664 layout scaled to the screen (`--ps` in `styles.css`), after Leon's mockup: the photo and the whole skyline fill the top (golden ratio), with the art turned 15° back so the band runs high and the photo moved off the band's corner to sit upright under the skyline; the name sits on the left across the middle of the screen ("Pang" tucked under the L of "Leon"), the roles on the right, tilted up, and all of it fits on the first screen. Positions are in that layout's pixels in the phone block of `styles.css` (`--y` is a line's middle). The menu ball is a plain corner button there, and the band's notch is filled in. A metal shine runs along the cyan edges (band, ring, ball, shards), and neon stripes in magenta and yellow run round the edges of the Present Day block (`.now__run` in `styles.css`); both stop for visitors who have reduced motion turned on.
 
 ### Ray text
 
@@ -43,15 +43,15 @@ Without JavaScript the same lines show at one size.
 
 The menu labels set these as `--a0`, `--r0`, `--so0` and `--si0` (phones) and `--fa`, `--fx`, `--fy`, `--fso` and `--fsi` (desktop, where each label lies along its own shard from near the tip; see `PAGES` in `nav.js`).
 
-On desktop, hovering a role brings out its own drawn tile: a cream, a cyan and a gold piece on top of each other. The shapes are in `SHARDS` in `rays.js` (set with `data-shards` on the role's `.ray`), in the text's own coordinates, so they follow the text at any screen size. Each menu shard has a gold and a cyan copy of itself underneath, turned a few degrees one way and the other (`TILT` in `nav.js`); phones keep the sketch's cyan edge. Hovering a role or a shard makes its pieces twitch (a shard's cream stays put, with its label): all at once when the hover starts, then each on its own now and then, one to three quick jumps to a random spot sideways and down on the screen, then back to rest (`JUMP` and `CALM` in `rays.js`). The script moves them, rather than a CSS animation, so the browser redraws the shapes at each jump and their corners stay sharp.
+On desktop, hovering a role brings out its own drawn tile: a cream, a cyan and a gold piece on top of each other. The shapes are in `SHARDS` in `rays.js` (set with `data-shards` on the role's `.ray`), in the text's own coordinates, so they follow the text at any screen size. Each menu shard has a cyan and a gold copy of its cream shape behind it, moved up a little (`SHADE` in `nav.js`); phones keep the sketch's cyan edge. On desktop, hovering a shard gives it and its label a glow in the page's colour (`tone` in `PAGES`), and clicking it turns the cream shape into the page's own shape from Leon's drawing (`picked` in `PAGES`) in that colour before the page opens; the label is then drawn in difference mode, so it shows in the inverse of what is under it (pink on cyan, for example). Hovering a role makes its pieces twitch: all at once when the hover starts, then each on its own now and then, one to three quick jumps to a random spot sideways and down on the screen, then back to rest (`JUMP` and `CALM` in `rays.js`). The script moves them, rather than a CSS animation, so the browser redraws the shapes at each jump and their corners stay sharp.
 
 ## Fonts
 
 Self-hosted in `assets/fonts/`:
 
 - **Johnnycyanide** (by reddogf13, [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/), from [1001 Fonts](https://www.1001fonts.com/johnnycyanide-font.html)): "Leon Pang" on the opening screen. The licence needs the credit line in the footer of `index.html`, and the font file may not be changed (no editing or trimming the letters).
-- **Sedgwick Ave Display** (SIL Open Font License): the roles and menu labels on the opening screen, section titles, the job tile and the footer nav
-- **Inter** (SIL Open Font License): body text and small labels (dates, genres, buttons)
+- **Sedgwick Ave Display** (SIL Open Font License): the roles and menu labels on the opening screen, section titles, the Present Day job title and the footer nav
+- **Changa** (by Eduardo Tunni, SIL Open Font License): body text and small labels (dates, genres, buttons), weights 400 to 700
 
 Licence files are in `assets/fonts/`.
 
@@ -60,7 +60,7 @@ Every text on the site takes its font from a variable in `:root` at the top of `
 | Variable | Used for |
 |----------|----------|
 | `--font` | Body text |
-| `--display` | Section titles, the job tile, the footer nav |
+| `--display` | Section titles, the Present Day job title, the footer nav |
 | `--label` | Small labels: tags, dates, buttons |
 | `--name-font` | "Leon Pang" on the opening screen (weight, size, family) |
 | `--role-font` | The roles around the photo |

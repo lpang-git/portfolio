@@ -36,6 +36,15 @@
   --orange: #f6af43;
   --amber: #ffac18; /* the gold of the role tiles, as drawn */
   --white: #fefbf6;
+  /* The Present day block, as Leon drew it */
+  --block: #040724;
+  --block-edge: #551860;
+  --neon-magenta: #b700d3;
+  --neon-yellow: #e8ff3c;
+  --neon-pink: #ea64fe;
+  --mint: #47f9c1;
+  --teal-bright: #43d7a9;
+  --teal: #3cbea5;
   --muted: #aab3db;
   --text: var(--white);
   --glow: rgba(55, 255, 244, 0.45);
@@ -45,7 +54,7 @@
   /* Fonts: every text on the site uses one of these, so swapping a font is one line.
      A new font also needs its @font-face (top of this file) and files in assets/fonts. */
   --font: "Changa", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body text */
-  --display: "Sedgwick Ave Display", "Comic Sans MS", cursive; /* section titles, job tile, footer nav */
+  --display: "Sedgwick Ave Display", "Comic Sans MS", cursive; /* section titles, Present Day job title, footer nav */
   --label: var(--font); /* small UI labels: tags, dates, buttons */
   --name-font: 400 1em/1 "Johnnycyanide", var(--display); /* "Leon Pang" on the opening screen */
   --role-font: 400 1em/1 var(--display); /* the roles around the photo */
@@ -381,60 +390,46 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
   .stage .ray--leon:not(.is-split) .ray__text, .stage .ray--pang:not(.is-split) .ray__text { left: 0; right: auto; }
 }
 
-/* Current job tile */
+/* Current job: "Present day", a dark 3D block from Leon's drawing, with neon
+   running round its edges. The art and the text are laid out level, in the
+   drawing's units (575 x 265, the block's top left corner at 0 0), and the
+   whole block is turned 8.5 degrees. --s is one unit at the block's size. */
 .stage__now {
+  --s: calc(100cqw / 575);
+  container-type: inline-size;
   position: relative;
   z-index: 3;
-  display: flex;
-  align-items: stretch;
-  max-width: 100%;
-  margin: 2rem 0 0;
-  overflow: hidden;
-  clip-path: polygon(0.875em 0, 100% 0, calc(100% - 0.875em) 100%, 0 100%);
-  background: linear-gradient(100deg, var(--panel-2), var(--panel) 70%);
+  display: block;
+  width: min(100%, 34rem);
+  aspect-ratio: 575 / 265;
+  margin: 3rem 0 2.5rem;
   color: var(--white);
   text-decoration: none;
-  transform: rotate(-2deg);
+  transform-origin: 6.96% 5.66%; /* the block's top left corner */
+  transform: rotate(-8.5deg);
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.stage__now::after { /* cyan edge with the same metal shine passing along it */
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: max(3px, 0.19em);
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4) 35%, #fff 50%, rgba(255, 255, 255, 0.4) 65%, transparent) -40% 0 / 30% 100% no-repeat, var(--cyan);
-  animation: line-glint 5.5s cubic-bezier(0.5, 0, 0.35, 1) 2.4s infinite;
-}
-@keyframes line-glint {
-  0% { background-position: -40% 0, 0 0; }
-  25%, 100% { background-position: 140% 0, 0 0; }
-}
-/* Phones: the tile waits just below the first screen, clear of the menu ball */
-@media (max-width: 599px) {
-  .stage { min-height: calc(var(--H) + 10rem); }
-  .stage__now { margin-top: auto; }
-}
-.stage__now:hover, .stage__now:focus-visible { transform: rotate(-2deg) translate(4px, -3px); }
-.stage__now-tag {
-  display: flex;
-  align-items: center;
-  gap: 0.625em; /* em here is the tag's own 0.72em text */
-  padding: 0.833em 0.764em 0.833em 1.597em;
-  background: var(--orange);
-  color: var(--bg);
-  font: 700 0.72em/1 var(--label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-}
-.stage__now-tag i { width: max(7px, 0.6em); height: max(7px, 0.6em); border-radius: 50%; background: var(--bg); animation: live 1.4s ease-in-out infinite; }
-@keyframes live { 50% { opacity: 0.2; } }
-.stage__now-body { display: grid; gap: 0.15em; padding: 0.85em 2em 0.85em 1em; }
-.stage__now-title { font: clamp(1.05em, 2.2vw, 1.3em)/1.2 var(--display); }
-.stage__now-org { color: var(--muted); font-size: 0.88em; }
+.stage__now:hover, .stage__now:focus-visible { transform: rotate(-8.5deg) translate(4px, -3px); }
+.now__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.now__face { fill: var(--block); }
+.now__line { fill: none; stroke: var(--block-edge); stroke-width: 10.9; stroke-linejoin: round; stroke-linecap: round; }
+/* Neon stripes: dashes on the block's two outlines, moving round them.
+   pathLength="100" makes each dash pattern add up to one trip round. */
+.now__run { fill: none; stroke-width: 11.5; stroke-linecap: round; stroke-linejoin: round; animation: now-run 2.6s linear infinite; }
+.now__run--1 { stroke: var(--neon-magenta); stroke-dasharray: 8 22 4 31 10 25; }
+.now__run--2 { stroke: var(--neon-yellow); stroke-dasharray: 3 27 6 41 2 21; }
+.now__run--3 { stroke: var(--neon-magenta); stroke-dasharray: 6 30 9 24 4 27; animation-duration: 3s; }
+.now__run--4 { stroke: var(--neon-yellow); stroke-dasharray: 4 35 3 26 5 27; animation-duration: 3s; }
+@keyframes now-run { to { stroke-dashoffset: -100; } }
+.now__pin { fill: none; stroke: var(--neon-yellow); stroke-width: 2.6; stroke-linejoin: round; }
+.now__pin-dot { fill: var(--neon-yellow); }
+.stage__now > span { position: absolute; white-space: nowrap; line-height: 1; }
+.now__tag { left: calc(65.2 * var(--s)); top: calc(37.2 * var(--s)); font: 700 calc(43 * var(--s))/1 var(--label); text-transform: uppercase; color: var(--neon-pink); }
+.now__since { left: calc(382 * var(--s)); top: calc(67.4 * var(--s)); font: 400 calc(23.2 * var(--s))/1 var(--font); color: var(--neon-yellow); }
+.now__title { left: calc(66.6 * var(--s)); top: calc(106.6 * var(--s)); font: 400 calc(31.3 * var(--s))/1 var(--display); color: var(--mint); }
+.now__place { left: calc(82.7 * var(--s)); top: calc(143.5 * var(--s)); font: 400 calc(25.3 * var(--s))/1 var(--font); color: var(--neon-yellow); }
+.now__job { left: calc(63.1 * var(--s)); top: calc(185.2 * var(--s)); font: 400 calc(22 * var(--s))/1 var(--font); color: var(--teal); }
+.now__job b { font-weight: 700; color: var(--teal-bright); }
 
 /* Wide screens: the sketch as drawn, with the job tile in the free space at
    the bottom middle. */
@@ -454,18 +449,14 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
     margin: 0;
     transform: rotate(calc(var(--a) - 180deg));
   }
-  /* The job tile grows with the art (its sizes are in em) and sits under the photo */
+  /* The Present day block sits under the photo, where Leon drew it, at the art's scale */
   .stage__now {
     position: absolute;
-    left: calc(var(--bx) + 786 * var(--u));
-    top: calc(var(--by) + 783 * var(--u));
-    width: 30em;
+    left: calc(var(--bx) + 824.9 * var(--u));
+    top: calc(var(--by) + 744.2 * var(--u));
+    width: calc(575 * var(--u));
     margin: 0;
-    font-size: max(1rem, calc(23.7 * var(--u)));
-    transform: rotate(-3deg);
   }
-  .stage__now-title { font-size: 1.3em; }
-  .stage__now:hover, .stage__now:focus-visible { transform: rotate(-3deg) translate(4px, -3px); }
 }
 
 /* ───────── Simple page header (Music, Manifest) ───────── */
@@ -537,7 +528,7 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 }
 
 /* Small UI labels */
-.eyebrow, .btn, .stage__now-tag, .card__genre, .tab, .game__date, .chips li, .timeline__date, .place-card__kind {
+.eyebrow, .btn, .card__genre, .tab, .game__date, .chips li, .timeline__date, .place-card__kind {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -861,13 +852,13 @@ body.shards-open { overflow: hidden; }
 
 /* ───────── Desktop: menu labels along their shards, and ray shards ─────────
    Each menu label lies along its shard (`fit` in nav.js), gold with a navy
-   edge so it reads on the cream shard and on the dark page alike.
-   Each shard has a gold and a cyan copy under it, turned a little one way
-   and the other (nav.js), in place of the sketch's cyan edge.
+   edge so it reads on the cream shard and on the dark page alike. Above each
+   shard peek a cyan and a gold copy of it, like shades (nav.js). Hovering a
+   shard makes it glow in its page's colour; clicking it turns it into that
+   page's shape (nav.js).
    Hovering a role brings out its tile (rays.js): a gold, a cyan and a cream
-   piece on top of each other. Hovering a role or a shard makes its gold and
-   cyan (and a role's cream) jump sideways and down now and then, like the
-   tile is charged. */
+   piece on top of each other, which jump sideways and down now and then,
+   like the tile is charged. */
 .rs { display: none; }
 @media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
   .ray--menu {
@@ -882,7 +873,15 @@ body.shards-open { overflow: hidden; }
   }
   .shard .sh { display: inline; }
   .shard .sh-edge { display: none; }
-  .shard .sh__move { transform-box: fill-box; transform-origin: center; }
+  /* A clicked shard turns into its page's shape and colour (nav.js); its
+     shades fade, and the label shows through it inverted: gold over cyan
+     reads pink, over gold dark violet, over cream dark blue. */
+  .shard .cr { transition: fill 0.3s; }
+  .shard.is-picked .cr { fill: var(--tone); }
+  .shard .sh { transition: opacity 0.25s; }
+  .shard.is-picked .sh { opacity: 0; }
+  .shard.is-picked .ray--menu { mix-blend-mode: difference; }
+  .shard.is-picked .ray--menu .ray__l, .shard.is-picked .ray--menu:not(.is-split) .ray__text { text-shadow: none; }
 }
 @media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) and (hover: hover) {
   .rs {
@@ -903,6 +902,14 @@ body.shards-open { overflow: hidden; }
 
   a.ray--role:hover, a.ray--role:focus-visible,
   .shards.is-open .shard:hover, .shards.is-open .shard:focus-visible { z-index: 3; }
+  /* A hovered shard glows in its page's colour (--tone), and so do its letters */
+  .shard__art { transition: filter 0.2s; }
+  .shards.is-open .shard:hover .shard__art, .shards.is-open .shard:focus-visible .shard__art {
+    filter: drop-shadow(0 0 calc(5 * var(--u)) var(--tone)) drop-shadow(0 0 calc(14 * var(--u)) var(--tone));
+  }
+  .shards.is-open .shard:is(:hover, :focus-visible):not(.is-picked) .ray--menu :is(.ray__l, .ray__text) {
+    text-shadow: -0.03em 0 var(--bg), 0.03em 0 var(--bg), 0 -0.03em var(--bg), 0 0.03em var(--bg), 0.07em 0.08em 0 var(--bg), 0 0 0.35em var(--tone);
+  }
   a.ray--role:hover > .rs, a.ray--role:focus-visible > .rs { visibility: visible; }
   /* A role's pieces jump (rays.js); --un and --re undo the ray's slant, so the
      jumps go sideways and down on the screen whatever the ray's angle. */
@@ -921,6 +928,6 @@ body.shards-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__scrim, .ball__seal, .btn, .card, .game, .tab, .passion, .ray--role, .stage__now { transition: none; }
-  .eq i, .games, .is-active > .cutin i, .stage__now::after, .stage__now-tag i, .shard__glint { animation: none !important; }
+  .eq i, .games, .is-active > .cutin i, .now__run, .shard__glint { animation: none !important; }
   .glint, .shard__glint { display: none; }
 }

@@ -7,14 +7,18 @@
 // distance from the ball's centre and letter sizes on phones. On desktop, `fit`
 // lays each label along its shard instead: it starts near the shard's tip (--fx,
 // --fy from the ball's centre) and runs along the line from the tip to the middle
-// of the far edge (--fa), at sizes that fill that wedge. The ball's centre is
-// at 1666 913; the shards fan out to its upper left.
+// of the far edge (--fa), at sizes that fill that wedge. `picked` is the shape
+// Leon drew for the page, which the shard turns into when it is clicked, and
+// `tone` its colour. The ball's centre is at 1666 913; the shards fan out to
+// its upper left.
 const BALL = [1666, 913];
 const SEAL = "M1666.2 867.2c-0.2 -0 -0.2 1 -0.2 3.2 0 3.8 -0.2 3.5 2.5 3.5 1.2 -0 2 0.2 2.8 0.5 0.8 0.2 1.5 0.5 2.5 0.5 1 -0 1.5 0.2 2.2 0.5 0.2 0.2 1 0.5 1.5 0.5 0.5 -0 1 0.2 1.5 0.5 0 0.2 0.5 0.5 1 0.5 0.2 -0 0.8 0.2 1.2 0.5 0.2 0.2 0.8 0.5 1 0.5 0.2 -0 0.5 -0 0.8 0.2 0 0.2 0.5 0.5 1 0.8 1.2 0.5 1.8 0.8 2.8 1.5 0.5 0.5 1.2 0.5 6.2 0.5l5.8 -0 0 -0.5c0 -0.5 -4.5 -4.2 -6.5 -5.5 -0.2 -0 -1 -0.5 -1.5 -1 -0.8 -0.2 -1.5 -1 -2 -1 -0.5 -0.2 -1 -0.5 -1 -0.8 -0.2 -0.2 -0.5 -0.2 -0.8 -0.2 -0.2 -0 -0.8 -0.2 -1 -0.5 -0.5 -0.2 -1 -0.5 -1.2 -0.5 -0.2 -0 -0.8 -0.2 -1 -0.5 -0.5 -0.2 -1.2 -0.5 -1.5 -0.5 -0.2 -0 -1 -0.2 -1.2 -0.5 -0.5 -0.2 -1.2 -0.5 -1.8 -0.5 -0.5 -0 -1.2 -0.2 -1.5 -0.5 -0.8 -0.2 -1.2 -0.5 -2.5 -0.5 -1 -0 -1.8 -0.2 -2.5 -0.5 -0.8 -0.5 -5.5 -0.8 -6.5 -0.2zM1653.5 868.5c-0.5 0.2 -1.2 0.5 -1.8 0.5 -0.5 -0 -1.2 0.2 -1.5 0.5 -0.5 0.2 -1.2 0.5 -1.5 0.5 -0.2 -0 -1 0.2 -1.2 0.5 -0.2 0.2 -0.8 0.5 -1.2 0.5 -0.2 -0 -0.8 0.2 -1 0.5 -0.5 0.2 -0.8 0.5 -1 0.5 -0.2 -0 -1 0.5 -1.8 1 -0.8 0.5 -1.8 1 -1.8 1 0 -0 -0.2 0.2 -0.5 0.2 -0.2 0.2 -1 0.8 -1.8 1.2 -2.8 1.8 -9.8 8.8 -11.2 11.2 -0.2 0.5 -0.8 1.2 -1 1.2 0 0.2 -0.5 1 -0.8 1.5 -0.2 0.8 -0.8 1.5 -1 1.8 -0.2 0.2 -0.5 0.5 -0.5 0.8 0 0.5 -0.2 0.8 -0.5 1 -0.5 0.8 -1 2.5 -0.5 2.8 0.2 0.2 1.8 0.2 3.5 0.2 3.5 -0 3.8 -0.2 4.8 -2.2 0.2 -0.5 0.8 -1.2 1 -1.8 0.5 -0.2 1 -1 1.2 -1.5 0.5 -1.2 7 -7.8 9 -9 0.8 -0.5 1.5 -1 1.5 -1 0.2 -0.2 1.8 -1 3.5 -2 1 -0.5 2 -1.2 2.2 -1.2 0 -0.2 0.5 -0.2 0.8 -0.2l0.5 0.2 0 9c0 6.8 0 9.2 0.2 9.5 0.5 0.5 6 0.2 6.5 -0 0.2 -0.2 0.2 -4.2 0.2 -14l0 -13.8 -1.8 -0c-1.5 -0 -2 -0 -2.8 0.5zM1666.2 885.2c-0.5 0.2 -0.2 21 0 21.5 0.5 0.5 45 0.5 45.5 -0 0.5 -0.5 0.2 -1.5 -0.2 -2.5 -0.2 -0.5 -0.5 -1.5 -0.5 -2.2 0 -0.8 -0.2 -1.2 -0.5 -1.8 -0.2 -0.2 -0.5 -1 -0.5 -1.5 0 -0.2 -0.2 -1 -0.5 -1.5 -0.2 -0.2 -0.5 -0.8 -0.5 -1.2 0 -0.2 -0.2 -0.8 -0.5 -1 -0.2 -0.2 -0.5 -0.8 -0.5 -1 0 -0.5 -0.2 -1 -0.5 -1.2 -0.2 -0 -0.5 -0.5 -0.5 -0.8 0 -0.2 -0.2 -0.8 -0.5 -1 -0.2 -0.2 -0.5 -0.8 -0.5 -0.8 0 -0.2 -0.5 -1 -1 -1.8 -0.5 -0.8 -1 -1.5 -1 -1.5 0 -0.2 -0.2 -0.8 -0.8 -1.2l-0.8 -0.8 -18 -0c-10 -0 -18.2 -0 -18.2 0.2zm33.5 8c0 0.2 0.2 0.5 0.2 0.8 0 0.2 0.2 0.5 0.5 1 0.2 0.2 0.5 0.8 0.5 1 0 0.2 0.2 0.5 0.5 1 0.5 0.8 0.8 1.8 0.2 2.2 -0.5 0.5 -28 0.5 -28.5 -0 -0.2 -0.2 -0.2 -1.2 -0.2 -3 0 -1.8 0 -2.8 0.2 -3 0.5 -0.5 26 -0.5 26.5 -0zM1620.2 903.2c0 0.2 -0.2 0.5 -0.2 0.8 0 0.2 -0.2 1 -0.5 1.5l-0.5 0.8 0 7.5 0 7.2 0.5 1c0.2 0.8 0.5 1.5 0.5 2.2 0 1 0.2 1.8 0.5 2.2 0.2 0.5 0.5 1.2 0.5 1.5 0 0.5 0.2 1.2 0.5 1.5 0.2 0.5 0.5 1 0.5 1.5 0 0.2 0.2 0.8 0.5 1 0.2 0.5 0.5 0.8 0.5 1 0 0.5 1.2 3 1.8 3.2 0 0.2 0.2 0.5 0.2 0.8 0 0.2 0.2 0.5 0.2 0.8 0.2 0.2 0.8 0.8 0.8 1.2 0.2 0.5 1 1.5 1.5 2 0.8 0.8 1.5 2 1.8 2.5 0.5 0.8 0.8 1.2 1.2 1.2l0.5 -0 0 -6 0 -6 -0.5 -0.5c-0.2 -0.5 -0.5 -0.8 -0.5 -1 0 -0.2 -0.2 -0.8 -0.5 -1 -0.2 -0.5 -0.5 -1 -0.5 -1.2 0 -0.2 -0.2 -0.8 -0.5 -1 -0.2 -0.2 -0.5 -1 -0.5 -1.5 0 -0.5 -0.2 -1 -0.5 -1.5 -0.2 -0.5 -0.5 -1 -0.5 -2 0 -0.8 -0.2 -1.8 -0.5 -2.2 -0.5 -1 -0.5 -1.5 -0.5 -5.5l0 -4.8 0.5 -0.2c0.2 -0.2 2.2 -0.2 4.8 -0.2 3.8 -0 4.2 -0 4.5 0.5l0.5 0.5 0 19.5 0 19.2 1.8 1.8c0.8 0.8 1.8 1.5 2 1.5 0.2 -0 0.5 -0 0.8 0.2 0.2 0.5 2 1.5 2.5 1.5 0.8 -0 0.8 -1.5 0.8 -23.8l0 -20.5 0.5 -0.2c0.5 -0.2 5.8 -0.2 6.2 -0 0.2 0.2 0.2 4 0.2 23.8l0 23.8 0.5 0.5c0.5 0.8 1 0.8 2 0.8 0.8 -0 1.5 0.2 2 0.5 0.8 0.5 1.8 0.8 2.2 0.2 0.5 -0.5 0.5 -56 0 -56.5 -0.5 -0.5 -37 -0.5 -37.5 -0zM1666.2 914c-0.2 0.5 -0.2 46 0 46.5 0.2 0.2 0.5 0.2 2 -0 0.8 -0.2 2.8 -0.5 4.2 -0.5 2 -0 2.8 -0.2 3.2 -0.5 0.2 -0.2 1 -0.5 1.8 -0.5 0.8 -0 1.5 -0.2 2 -0.5 0.2 -0.2 1 -0.5 1.5 -0.5 0.2 -0 1 -0.2 1.5 -0.5 0.2 -0.2 0.8 -0.5 1.2 -0.5 0.2 -0 0.8 -0.2 1 -0.5 0.5 -0.2 1 -0.5 1.2 -0.5 0.2 -0 0.5 -0 0.8 -0.2 0 -0.2 0.5 -0.5 1 -0.8 1.2 -0.5 3.2 -1.8 4.8 -3 0.5 -0.2 1.2 -0.8 1.8 -1 1 -0.8 8.2 -7.8 8.8 -9 0.2 -0.5 0.8 -1.2 1 -1.5 0.5 -0.5 1 -1.2 1.2 -1.8 0.2 -0.5 0.8 -1.2 1 -1.8 0.5 -0.5 0.8 -1 0.8 -1.2 0 -0.2 0.2 -0.8 0.5 -0.8 0.2 -0.2 0.5 -0.8 0.5 -1 0 -0.5 0.2 -1 0.5 -1 0.2 -0.2 0.5 -0.8 0.5 -1.2 0 -0.2 0.2 -1 0.5 -1.5 0.2 -0.5 0.5 -1 0.5 -1.5 0 -0.2 0.2 -1 0.5 -1.5 0.2 -0.5 0.5 -1.2 0.5 -2 0 -1 0.2 -1.5 0.5 -2.2 0.5 -0.5 0.5 -1 0.5 -3.8 0 -1.8 0.2 -3.5 0.2 -4 0.2 -0.8 0.2 -0.8 -0.2 -1.2l-0.2 -0.5 -22.8 -0 -22.8 -0 0 0.5zm16.8 10.8c0 2.5 0 3.8 -0.2 4 -0.5 0.2 -9 0.5 -9.5 -0 -0.2 -0.5 -0.5 -7.2 0 -7.5 0 -0.2 2.2 -0.2 4.8 -0.2l5 -0 0 3.8zm21.5 -3.5c0.2 0.2 0 0.8 -0.2 1 0 0.2 -0.2 1 -0.2 1.5 0 0.8 -0.2 1.5 -0.5 1.8 -0.2 0.5 -0.5 1.2 -0.5 1.5 0 0.5 -0.2 1 -0.5 1.5l-0.8 0.5 -5.5 -0c-4 -0 -5.8 -0 -6 -0.2 -0.2 -0.5 -0.2 -7 0 -7.5 0.5 -0.5 14.2 -0.2 14.2 -0zm-21.8 15c0.2 0.2 0.2 2 0.2 6.8 0 6.8 0 7 -1 7 -0.2 -0 -0.8 0.2 -1.2 0.5 -0.2 0.2 -1 0.5 -1.2 0.5 -0.5 -0 -1.2 0.2 -1.5 0.5 -0.5 0.2 -1 0.5 -1.8 0.5 -0.5 -0 -1.2 0.2 -1.8 0.5 -1.5 0.8 -1.5 0.8 -1.5 -8 0 -5.8 0 -8 0.2 -8.2 0.2 -0.2 1.8 -0.2 4.8 -0.2 3 -0 4.5 -0 4.8 0.2zm15 -0c0.2 0.8 -1.5 3 -4 5.5 -2.5 2.5 -3.2 3 -3.5 2 -0.5 -0.8 -0.2 -7 0.2 -7.2 0.5 -0.8 7 -0.8 7.2 -0.2z";
 const PAGES = [
   {
     href: "music.html",
     label: "About Me",
+    picked: "1432.7,717.3 1499.5,794.5 1607.8,820.1 1500.1,729.8",
+    tone: "amber",
     ray: "--a0:214deg;--r0:78;--so0:62;--si0:26",
     fit: "--fa:-143.4deg;--fx:-87.4;--fy:-95.2;--fso:42.1;--fsi:25.3",
     hit: "1351.5,689.8 1400.7,652.2 1407.9,650 1413,654 1618.1,842.8 1630.1,854.9 1624,857 1603.7,859.4 1491.2,803 1353.4,696",
@@ -24,6 +28,8 @@ const PAGES = [
   {
     href: "manifest.html",
     label: "Manifest",
+    picked: "1351.6,847.3 1360.9,850.5 1559.9,887 1399.5,790.7 1379.9,802.1",
+    tone: "cyan",
     ray: "--a0:196deg;--r0:96;--so0:60;--si0:27",
     fit: "--fa:-161.1deg;--fx:-137.2;--fy:-39.6;--fso:49.7;--fsi:26.1",
     hit: "1323.1,820.9 1340.7,779.4 1345.8,775.2 1354.9,777.1 1541,860.6 1575.9,877.1 1598.8,895.5 1596.7,901.7 1584.6,901.9 1562.5,898.1 1403.3,869.7 1383.1,865 1326.1,827.1",
@@ -33,6 +39,8 @@ const PAGES = [
   {
     href: "index.html",
     label: "Home",
+    picked: "1549.6,943 1540.3,931.5 1471.3,918 1412,939.7 1399.2,1012.4",
+    tone: "white",
     ray: "--a0:167deg;--r0:112;--so0:80;--si0:34",
     fit: "--fa:171.7deg;--fx:-136.2;--fy:30.8;--fso:68.7;--fsi:34.4",
     hit: "1356.1,931.1 1527,926 1552.3,927.4 1592.8,932.7 1595.9,941.1 1584,947.4 1494.7,988.8 1479.3,994.2 1468.8,997.8 1384.2,991.4",
@@ -45,6 +53,10 @@ const PAGES = [
   const file = location.pathname.split("/").pop() || "index.html";
   const [cx, cy] = BALL;
   const svgAttrs = 'aria-hidden="true" focusable="false"';
+  // Desktop: behind each cream shard lie a cyan and a gold copy of it (.sh),
+  // SHADE and twice SHADE sketch units higher, so they show above it like
+  // shades. Phones keep the sketch's cyan edge (.sh-edge) instead.
+  const SHADE = 6;
 
   // Light that runs along the cyan edges (same bar as the homepage band)
   const glintBar = (clip) =>
@@ -107,15 +119,15 @@ const PAGES = [
     </button>
     <nav class="shards__nav" id="shards-nav" aria-label="Pages">
       ${PAGES.map((p, i) => `
-      <a class="shard" href="${p.href}"${p.href === file ? ' aria-current="page"' : ""} style="--i:${i};${nudge(p.hit)}">
+      <a class="shard" href="${p.href}"${p.href === file ? ' aria-current="page"' : ""} style="--i:${i};--tone:var(--${p.tone});${nudge(p.hit)}">
         <svg class="shard__art" viewBox="${cx - 366} ${cy - 283} 380 400" ${svgAttrs}>
           <defs>
             <clipPath id="shard-cy-${i}"><path d="${p.cyan}"/></clipPath>
             <clipPath id="shard-cr-${i}"><path d="${p.cream}"/></clipPath>
           </defs>
           <polygon class="hit" points="${p.hit}"/>
-          <g class="sh"><g class="sh__move"><path class="au" d="${p.cream}"/></g></g>
-          <g class="sh"><g class="sh__move"><path class="cy" d="${p.cream}"/>${glint(`shard-cr-${i}`)}</g></g>
+          <g class="sh" transform="translate(0 ${-2 * SHADE})"><path class="au" d="${p.cream}"/></g>
+          <g class="sh" transform="translate(0 ${-SHADE})"><path class="cy" d="${p.cream}"/>${glint(`shard-cr-${i}`)}</g>
           <g class="sh-edge"><path class="cy" d="${p.cyan}"/>${glint(`shard-cy-${i}`)}</g>
           <path class="cr" d="${p.cream}"/>
         </svg>
@@ -123,19 +135,6 @@ const PAGES = [
       </a>`).join("")}
     </nav>`;
   document.body.append(root);
-
-  // Desktop: under each cream shard lie a gold and a cyan copy of it (.sh),
-  // turned TILT degrees one way and the other about the shard's middle, so
-  // they show on both sides of it. Hovering the shard makes them twitch
-  // (rays.js). Phones keep the sketch's cyan edge (.sh-edge) instead.
-  const TILT = 4;
-  root.querySelectorAll(".shard").forEach((shard) => {
-    const b = shard.querySelector(".cr").getBBox();
-    const [px, py] = [b.x + b.width / 2, b.y + b.height / 2].map((v) => v.toFixed(1));
-    const [au, cyan] = shard.querySelectorAll(".sh");
-    au.setAttribute("transform", `rotate(${TILT} ${px} ${py})`);
-    cyan.setAttribute("transform", `rotate(${-TILT} ${px} ${py})`);
-  });
 
   // The labels have other sizes on desktop: lay them out again when that changes
   const wide = matchMedia("(min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10)");
@@ -145,9 +144,6 @@ const PAGES = [
   const toggle = root.querySelector(".shards__toggle");
   const label = toggle.querySelector(".sr-only");
   const shards = [...root.querySelectorAll(".shard")];
-  const hoverWide = matchMedia("(min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) and (hover: hover)");
-  if (typeof Rays !== "undefined") shards.forEach((shard) =>
-    Rays.twitch(shard, [...shard.querySelectorAll(".sh__move")], (x, y, r) => `translate(${x}px, ${y}px) rotate(${r}deg)`, () => hoverWide.matches));
 
   const setOpen = (open) => {
     root.classList.toggle("is-open", open);
@@ -156,6 +152,56 @@ const PAGES = [
     label.textContent = open ? "Close menu" : "Menu";
     if (open) shards[0].focus({ preventScroll: true });
   };
+
+  // Desktop: clicking a shard turns it into the shape Leon drew for its page,
+  // in that shape's colour (--tone), and its label shows through inverted
+  // (styles.css). Then the page opens. The outline is resampled to N points on
+  // both shapes, matched up where they lie closest, and moved point by point.
+  const N = 96;
+  const sample = (path) => {
+    const len = path.getTotalLength();
+    return Array.from({ length: N }, (_, i) => { const p = path.getPointAtLength((len * i) / N); return [p.x, p.y]; });
+  };
+  const area = (P) => P.reduce((s, [x, y], i) => s + x * P[(i + 1) % N][1] - P[(i + 1) % N][0] * y, 0);
+  const morph = (shard, points, ms) => new Promise((done) => {
+    const cr = shard.querySelector(".cr");
+    const to = cr.cloneNode();
+    to.setAttribute("d", `M${points.replace(/ /g, "L")}Z`);
+    cr.after(to);
+    const A = sample(cr);
+    let B = sample(to);
+    to.remove();
+    if (Math.sign(area(A)) !== Math.sign(area(B))) B.reverse();
+    let shift = 0, best = Infinity;
+    for (let k = 0; k < N; k++) {
+      let d = 0;
+      for (let i = 0; i < N; i++) d += (A[i][0] - B[(i + k) % N][0]) ** 2 + (A[i][1] - B[(i + k) % N][1]) ** 2;
+      if (d < best) [best, shift] = [d, k];
+    }
+    B = A.map((_, i) => B[(i + shift) % N]);
+    const t0 = performance.now();
+    const frame = (now) => {
+      const t = ms ? Math.min(1, (now - t0) / ms) : 1;
+      const e = t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      cr.setAttribute("d", `M${A.map((a, i) => `${(a[0] + (B[i][0] - a[0]) * e).toFixed(1)} ${(a[1] + (B[i][1] - a[1]) * e).toFixed(1)}`).join("L")}Z`);
+      if (t < 1) requestAnimationFrame(frame); else done();
+    };
+    requestAnimationFrame(frame);
+  });
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  shards.forEach((shard, i) => shard.addEventListener("click", (e) => {
+    if (!wide.matches || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (shard.classList.contains("is-picked")) return;
+    shard.classList.add("is-picked");
+    morph(shard, PAGES[i].picked, still.matches ? 0 : 420).then(() => setTimeout(() => { location.href = shard.href; }, 180));
+  }));
+  // Back from the next page, the browser may show this one as it was left
+  addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    shards.forEach((shard, i) => { shard.classList.remove("is-picked"); shard.querySelector(".cr").setAttribute("d", PAGES[i].cream); });
+    if (root.classList.contains("is-open")) setOpen(false);
+  });
 
   toggle.addEventListener("click", () => setOpen(!root.classList.contains("is-open")));
   scrim.addEventListener("click", () => setOpen(false));

@@ -118,9 +118,8 @@ const Rays = (() => {
     });
   }
 
-  // Pieces that twitch while their host is hovered or keyboard-focused: the
-  // role tiles here, and the menu shards' gold and cyan copies (nav.js). All
-  // twitch at once when the hover starts, then each on its own, now and then.
+  // Pieces that twitch while their host is hovered or keyboard-focused (the
+  // role tiles). All twitch at once when the hover starts, then each on its own, now and then.
   // A twitch is one to three quick jumps to a random spot, sideways and down on
   // the screen, with a slight tilt; then the piece snaps back to its place and
   // rests for a while (CALM, ms). place(x, y, r) gives a piece's transform for
@@ -165,5 +164,5 @@ const Rays = (() => {
   }
 
   document.addEventListener("DOMContentLoaded", () => { addShards(); layoutAll(); });
-  return { layoutAll, twitch };
+  return { layoutAll };
 })();
