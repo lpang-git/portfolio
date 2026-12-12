@@ -80,32 +80,32 @@ const Rays = (() => {
 
   // A tile that flickers behind a ray's text on hover (desktop; see "ray
   // shards" in styles.css). data-shards="kind" picks its shape: a gold piece
-  // under a cyan one under a cream one, which CSS shakes out of step. The roles'
-  // pieces were drawn for the site, one shape per colour; a menu tile is a
-  // single shape drawn in all three colours.
+  // under a cyan one under a cream one, each shaken on its own beat. The roles'
+  // pieces were drawn for the site, one shape per colour, with sharp corners; a
+  // menu tile is a single shape drawn in all three colours, shaken by CSS.
   // Coordinates: x runs along the text from its outer end (0) to the end at the
   // circle (100), y across it (50 is the middle line, the outer letters fill
   // about 30 to 70). A piece may reach past the text.
   const SHARDS = {
     singer: {
-      au: "-18.7,44.6 41.8,82.5 113.9,52.2 118,49 53.7,23.5",
-      cy: "-19.7,62.5 -16.5,64.9 71.4,64.6 89.8,74.7 112,38.3 109.1,36.2 77,43.5 60.4,45.2 7.2,14.8",
-      cr: "-3.1,61.5 20.5,78.5 36.6,55.8 60.8,59.2 64.3,43.8 111.8,31.3 112.7,29.6 104,26.6 62.7,37.8 51.4,28.1 33.6,43.3 6.4,33.5",
+      au: "-18.7,44.6 41.8,82.5 119.9,49.7 53.7,23.5",
+      cy: "-20.9,64.8 71.4,64.6 89.8,74.7 113.5,35.9 77,43.5 60.4,45.2 7.2,14.8",
+      cr: "19.8,79.5 36.6,55.8 60.8,59.2 64.3,43.8 115.2,30.4 104,26.6 62.7,37.8 51.4,28.1 33.6,43.3 6.8,32.5 -4.1,60.7",
     },
     production: {
-      au: "-7.1,46.7 -4.9,50.4 24.3,78.4 44.1,62.5 71.5,81.5 111.4,53 110.1,51.1 29.1,27.3",
-      cy: "-15.6,59.7 7.1,85.5 8.5,83.9 9.8,70.8 23.9,70.7 31.2,88.2 44.8,70.4 52.3,70.7 52.9,90.3 67.4,70.3 71.7,70.8 79.6,89.3 90.7,70.6 101,73.6 102.6,71.7 101.9,46.8 85,56.8 78.4,53.7 80.1,29.3 65.1,35.6 54.1,42.8 47.8,39.5 48.2,18.1 47.3,16.3 24.9,29.3 14.6,1.8 -2.7,51.1",
-      cr: "-5.5,78.9 -3.2,79 26.8,57.3 28.7,79.8 58.1,64 59,64.7 59.5,82.3 60.7,82.9 96.4,57.3 58.2,24.8 57.2,25.6 57.9,42.6 26.4,17.5 25.1,18.6 25.8,37.5 5.8,17.6 4.7,19",
+      au: "-8.2,47.3 24.3,78.4 44.1,62.5 71.5,81.5 114.1,52.3 29.1,27.3",
+      cy: "-2.4,73.9 8.2,86.9 9.8,70.8 23.9,70.7 31.2,88.2 44.8,70.4 52.3,70.7 52.2,91.2 70.1,66.6 79.1,90.2 90.7,70.6 102.7,74.1 101.8,45.7 85,56.8 78.4,53.7 80.8,29 65.1,35.6 54.1,42.8 47.8,39.5 48.2,15.8 24.9,29.3 14.6,1.8 -2.7,51.1 -17.3,59.2",
+      cr: "-5.8,80.9 26.8,57.3 28,80.1 58.9,63.5 59.6,83.7 97.3,56.8 57.1,23.9 57.9,42.6 25,16.4 26.6,38.3 5,16.8",
     },
     pm: {
-      au: "-3.9,53 21.7,84 103.1,63.5 104.5,61.9 103.2,59.7 10,23",
-      cy: "82.2,58.7 81.4,56.1 31.2,18.3 17.2,52.6 -25.8,69.8 -25,72 37.6,82.8 47.6,87 71.2,60.5",
-      cr: "1.3,30.7 1.9,72.3 8.2,83.2 48.2,58.8 97.7,68 66.9,31.7 58,52.5 50.2,27 38,49.7 27.9,13.2 15,48 2.5,30.6",
+      au: "-4.2,53.8 21.7,84 104.2,61.4 10,23",
+      cy: "84.3,58.4 31.2,18.3 28.4,23.9 17.2,52.6 -26,70.1 37.6,82.8 47.6,87 71.2,60.5",
+      cr: "1.9,72.3 8.2,83.2 48.2,58.8 97.7,68 66.9,31.7 58,52.5 50.5,26.5 38,49.7 27.7,12.4 15,48 1.3,29",
     },
     gamedev: {
-      au: "-6.6,13.4 13.8,89.1 105.9,58.9 105.6,57.2 96.1,53.1 105.4,47.9 104.6,45.4 -6,11.9",
-      cy: "-19.6,36.1 -7.2,79.3 98.6,80.9 105,79.6 74.9,26.9 -19,34.6",
-      cr: "-4,47.8 2,78.2 13.4,63.4 21.6,78.1 20.9,98.3 41.7,105.4 43.5,74.3 44.9,82.3 59,71.8 58.2,89.3 78.9,101.9 79.9,99.8 81.1,85.2 82.8,93.2 93.3,83.7 90,55.7 83.3,59.7 84.3,44.8 63.7,32.2 62.7,33 61.5,48 57.8,19.2 39.5,33.1 39.3,36.3 40.8,48.8 32.4,45.8 33.7,37.4 17.7,9.8 9.5,41 7.8,32.5 6.3,33",
+      au: "13.8,89.1 105.7,58 96.1,53.1 108,46.4 -7.1,11.5",
+      cy: "-7.2,79.3 105.8,80.9 74.9,26.9 -20,34.6",
+      cr: "-4,47.8 2,78.2 13.4,63.4 21.6,78.1 20.9,98.3 41.7,105.4 43.5,74.3 44.9,82.3 59,71.8 57.8,89.1 79.6,102.3 81.1,85.2 82.4,93.6 93.3,83.7 90,55.7 83.3,59.7 84.6,45 62.9,31.7 61.5,48 57.8,19.2 38.8,33.7 41.8,49.1 32.4,45.8 33.7,37.4 17.7,9.8 9.5,41 7.5,31.2",
     },
     blade1: "-5,20 100,35 116,50 100,65 -5,80 6,50",
     blade2: "-4,18 58,26 100,36 114,50 100,64 -4,82 8,52",
@@ -117,7 +117,46 @@ const Rays = (() => {
       if (!shape || ray.querySelector(".rs")) return;
       ray.insertAdjacentHTML("afterbegin", ["au", "cy", "cr"].map((c) =>
         `<svg class="rs rs--${c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="${shape[c] || shape}"/></svg>`).join(""));
+      if (ray.classList.contains("ray--role")) jumps(ray);
     });
+  }
+
+  // A hovered role's pieces jump: each one every 60 to 80 ms or so to a new
+  // random spot, sideways and down on the screen (--un and --re in styles.css
+  // undo the ray's slant), with a slight tilt. This is done here rather than
+  // with a CSS animation so that the browser draws the shapes afresh at every
+  // jump: an animated transform is moved around as a picture, and its edges
+  // come out soft. Per piece, gold, cyan, cream: furthest sideways and down
+  // (sketch units) and the beat (ms).
+  const JUMP = [[14, 16, 80], [12, 13, 70], [8, 9, 60]];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  function jumps(ray) {
+    const pieces = [...ray.querySelectorAll(":scope > .rs")];
+    const timers = new Map();
+    let hover = false, focus = false;
+    const start = () => {
+      if (timers.size || still.matches || getComputedStyle(pieces[0]).display === "none") return;
+      pieces.forEach((svg, i) => {
+        const [side, down, ms] = JUMP[i];
+        const jump = () => {
+          const x = (Math.random() * 2 - 1) * side, y = Math.random() * down, r = Math.random() * 4 - 2;
+          svg.style.transform = `rotate(var(--un)) translate(calc(${x.toFixed(1)} * var(--k)), calc(${y.toFixed(1)} * var(--k))) rotate(var(--re)) rotate(${r.toFixed(1)}deg)`;
+          timers.set(svg, setTimeout(jump, ms * (0.8 + Math.random() * 0.4)));
+        };
+        jump();
+      });
+    };
+    const stop = () => {
+      timers.forEach(clearTimeout);
+      timers.clear();
+      pieces.forEach((svg) => svg.style.removeProperty("transform"));
+    };
+    const update = () => (hover || focus ? start() : stop());
+    const focusVisible = () => { try { return ray.matches(":focus-visible"); } catch { return true; } };
+    ray.addEventListener("mouseenter", () => { hover = true; update(); });
+    ray.addEventListener("mouseleave", () => { hover = false; update(); });
+    ray.addEventListener("focus", () => { focus = focusVisible(); update(); });
+    ray.addEventListener("blur", () => { focus = false; update(); });
   }
 
   document.addEventListener("DOMContentLoaded", () => { addShards(); layoutAll(); });

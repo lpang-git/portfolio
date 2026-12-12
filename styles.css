@@ -910,12 +910,9 @@ body.shards-open { overflow: hidden; }
   .shards.is-open .shard:hover .rs--cr, .shards.is-open .shard:focus-visible .rs--cr { animation: jit-a 0.3s steps(1) infinite; }
   .shards.is-open .shard:hover .rs--cy, .shards.is-open .shard:focus-visible .rs--cy { animation: jit-b 0.37s steps(1) infinite; }
   .shards.is-open .shard:hover .rs--au, .shards.is-open .shard:focus-visible .rs--au { animation: jit-c 0.44s steps(1) infinite; }
-  /* A role's pieces jump further. --un and --re undo the ray's slant, so the
+  /* A role's pieces jump (rays.js); --un and --re undo the ray's slant, so the
      jumps go sideways and down on the screen whatever the ray's angle. */
   a.ray--role .rs { --un: calc(180deg - var(--a)); --re: calc(var(--a) - 180deg); }
-  a.ray--role:hover > .rs--cr, a.ray--role:focus-visible > .rs--cr { animation: vol-a 0.48s steps(1) infinite; }
-  a.ray--role:hover > .rs--cy, a.ray--role:focus-visible > .rs--cy { animation: vol-b 0.56s steps(1) infinite; }
-  a.ray--role:hover > .rs--au, a.ray--role:focus-visible > .rs--au { animation: vol-c 0.64s steps(1) infinite; }
 
   /* The hovered role turns navy on its cream shard, with a gold edge */
   a.ray--role:hover, a.ray--role:focus-visible { color: var(--bg); }
@@ -933,37 +930,6 @@ body.shards-open { overflow: hidden; }
 @keyframes jit-a { 0% { transform: translate(0, 0); } 20% { transform: translate(2px, -1px); } 40% { transform: translate(-1px, 2px); } 60% { transform: translate(1px, 1px); } 80% { transform: translate(-2px, -1px); } }
 @keyframes jit-b { 0% { transform: translate(1px, 1px); } 20% { transform: translate(-2px, 0); } 40% { transform: translate(0, -2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(-1px, 1px); } }
 @keyframes jit-c { 0% { transform: translate(-1px, 0); } 20% { transform: translate(1px, 2px); } 40% { transform: translate(3px, -1px); } 60% { transform: translate(-2px, 2px); } 80% { transform: translate(0, -2px); } }
-/* The roles' jumps: x is sideways, y down (sketch units), then a slight tilt */
-@keyframes vol-a {
-  0% { transform: rotate(var(--un)) translate(0, 0) rotate(var(--re)); }
-  12.5% { transform: rotate(var(--un)) translate(calc(-6 * var(--k)), calc(3 * var(--k))) rotate(var(--re)) rotate(-1deg); }
-  25% { transform: rotate(var(--un)) translate(calc(5 * var(--k)), calc(1 * var(--k))) rotate(var(--re)) rotate(0.5deg); }
-  37.5% { transform: rotate(var(--un)) translate(calc(-3 * var(--k)), calc(7 * var(--k))) rotate(var(--re)) rotate(1deg); }
-  50% { transform: rotate(var(--un)) translate(calc(8 * var(--k)), calc(4 * var(--k))) rotate(var(--re)) rotate(-0.5deg); }
-  62.5% { transform: rotate(var(--un)) translate(calc(-8 * var(--k)), calc(2 * var(--k))) rotate(var(--re)); }
-  75% { transform: rotate(var(--un)) translate(calc(2 * var(--k)), calc(9 * var(--k))) rotate(var(--re)) rotate(-1deg); }
-  87.5% { transform: rotate(var(--un)) translate(calc(6 * var(--k)), 0) rotate(var(--re)) rotate(0.8deg); }
-}
-@keyframes vol-b {
-  0% { transform: rotate(var(--un)) translate(calc(-9 * var(--k)), calc(6 * var(--k))) rotate(var(--re)) rotate(1deg); }
-  12.5% { transform: rotate(var(--un)) translate(calc(7 * var(--k)), calc(10 * var(--k))) rotate(var(--re)) rotate(-1.5deg); }
-  25% { transform: rotate(var(--un)) translate(calc(-4 * var(--k)), calc(2 * var(--k))) rotate(var(--re)); }
-  37.5% { transform: rotate(var(--un)) translate(calc(11 * var(--k)), calc(5 * var(--k))) rotate(var(--re)) rotate(1deg); }
-  50% { transform: rotate(var(--un)) translate(calc(-12 * var(--k)), calc(9 * var(--k))) rotate(var(--re)) rotate(-0.5deg); }
-  62.5% { transform: rotate(var(--un)) translate(calc(3 * var(--k)), calc(13 * var(--k))) rotate(var(--re)) rotate(1.5deg); }
-  75% { transform: rotate(var(--un)) translate(calc(9 * var(--k)), calc(1 * var(--k))) rotate(var(--re)) rotate(-1deg); }
-  87.5% { transform: rotate(var(--un)) translate(calc(-6 * var(--k)), calc(11 * var(--k))) rotate(var(--re)); }
-}
-@keyframes vol-c {
-  0% { transform: rotate(var(--un)) translate(calc(10 * var(--k)), calc(9 * var(--k))) rotate(var(--re)) rotate(-1deg); }
-  12.5% { transform: rotate(var(--un)) translate(calc(-11 * var(--k)), calc(4 * var(--k))) rotate(var(--re)) rotate(1deg); }
-  25% { transform: rotate(var(--un)) translate(calc(5 * var(--k)), calc(15 * var(--k))) rotate(var(--re)) rotate(-2deg); }
-  37.5% { transform: rotate(var(--un)) translate(calc(-7 * var(--k)), calc(12 * var(--k))) rotate(var(--re)) rotate(0.5deg); }
-  50% { transform: rotate(var(--un)) translate(calc(13 * var(--k)), calc(3 * var(--k))) rotate(var(--re)) rotate(1.5deg); }
-  62.5% { transform: rotate(var(--un)) translate(calc(-14 * var(--k)), calc(8 * var(--k))) rotate(var(--re)) rotate(-1deg); }
-  75% { transform: rotate(var(--un)) translate(calc(2 * var(--k)), calc(16 * var(--k))) rotate(var(--re)); }
-  87.5% { transform: rotate(var(--un)) translate(calc(12 * var(--k)), calc(13 * var(--k))) rotate(var(--re)) rotate(2deg); }
-}
 
 /* Scroll reveal (class added by main.js, so content stays visible without JS) */
 .reveal { opacity: 0; transform: translateX(-28px) skewX(-3deg); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
