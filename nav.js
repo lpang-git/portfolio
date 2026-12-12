@@ -93,8 +93,12 @@ const PAGES = [
     const h = Math.sqrt(r * r - (cx - fx) ** 2 - (cy - fy) ** 2);
     return [[fx - h * ux, fy - h * uy], [fx + h * ux, fy + h * uy]].map((p) => p.map((v) => v.toFixed(1)).join(" "));
   };
-  const [outTop, outBottom] = onEdge(64), [inTop, inBottom] = onEdge(57);
-  const crescent = `M${outTop}A64 64 0 0 1 ${outBottom}L${inBottom}A57 57 0 0 0 ${inTop}Z`;
+  // Its outer edge reaches 1.5 units past the notch (64), so at the top of the
+  // homepage it overlaps the band rather than meeting it edge to edge, which
+  // left a dark hairline between them.
+  const OUT = 65.5;
+  const [outTop, outBottom] = onEdge(OUT), [inTop, inBottom] = onEdge(57);
+  const crescent = `M${outTop}A${OUT} ${OUT} 0 0 1 ${outBottom}L${inBottom}A57 57 0 0 0 ${inTop}Z`;
 
   const root = document.createElement("div");
   root.className = "shards";
