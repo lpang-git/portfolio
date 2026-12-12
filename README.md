@@ -41,6 +41,10 @@ On wide screens the name and roles come out of the photo ring, and the menu labe
 
 Without JavaScript the same lines show at one size.
 
+The menu labels set these as `--a0`, `--r0`, `--so0` and `--si0` (phones) and `--fa`, `--fx`, `--fy`, `--fso` and `--fsi` (desktop, where each label lies along its own shard from near the tip; see `PAGES` in `nav.js`).
+
+On desktop, hovering a role or a menu shard makes it flicker: one tile in cream over cyan over gold, each copy shifting a little out of step. A role's tile is set with `data-shards` on its `.ray`; the shapes are in `SHARDS` in `rays.js`. The menu has two looks to compare while choosing: by default its shards stay and flicker on hover with a gold copy under them; with `?menu=b` in the address there are no shards until a label is hovered, which then gets a tile like the roles.
+
 ## Fonts
 
 Self-hosted in `assets/fonts/`:

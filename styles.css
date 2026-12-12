@@ -837,7 +837,9 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .shard__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .shard .hit { fill: transparent; pointer-events: auto; }
 .shard:focus-visible .hit { stroke: var(--cyan-soft); stroke-width: 2px; vector-effect: non-scaling-stroke; }
-.ray--menu { --r0: 90; font: var(--menu-font); color: var(--gold); text-transform: uppercase; }
+/* nav.js sets the phone values (--a0, --so0, --si0) and the desktop ones (--fa, --fso, --fsi) */
+.ray--menu { --r0: 90; --a: var(--a0); --size-out: var(--so0); --size-in: var(--si0); font: var(--menu-font); color: var(--gold); text-transform: uppercase; }
+.shard .au { display: none; }
 .shard .ray__l { pointer-events: auto; }
 
 /* The metal shine runs out along each shard's cyan edge as the menu opens, and again on hover */
@@ -848,6 +850,78 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 @keyframes shard-glint-again { from { transform: translateX(380px); } to { transform: translateX(-60px); } }
 body.shards-open { overflow: hidden; }
 
+/* ───────── Desktop: menu labels along their shards, and ray shards ─────────
+   Each menu label lies along its shard (`fit` in nav.js), gold with a navy
+   edge so it reads on the cream shard and on the dark page alike.
+   Hovering a role brings out its tile (rays.js): one shape in gold, cyan and
+   cream, each copy shifting a little, out of step with the others, like the
+   tile is charged. The menu has two looks to compare: "a" keeps its shards,
+   which flicker the same way with a gold copy under them on hover; "b"
+   (?menu=b) shows no shards until a label is hovered, then a tile like the
+   roles'. */
+.rs { display: none; }
+@media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
+  .ray--menu {
+    --a: var(--fa);
+    --size-out: var(--fso);
+    --size-in: var(--fsi);
+    left: calc(var(--ox) + var(--fx) * var(--k));
+    top: calc(var(--oy) + var(--fy) * var(--k));
+  }
+  .ray--menu .ray__l, .ray--menu:not(.is-split) .ray__text {
+    text-shadow: -0.03em 0 var(--bg), 0.03em 0 var(--bg), 0 -0.03em var(--bg), 0 0.03em var(--bg), 0.07em 0.08em 0 var(--bg);
+  }
+  .shards[data-look="b"] .shard__art > .cy,
+  .shards[data-look="b"] .shard__art > .cr,
+  .shards[data-look="b"] .shard__art > g { opacity: 0; }
+}
+@media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) and (hover: hover) {
+  .rs {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: calc(var(--size-out) * var(--cap, 0.7) * -1.25 * var(--k));
+    width: calc(var(--len, 0) * var(--k));
+    height: calc(var(--size-out) * var(--cap, 0.7) * 2.5 * var(--k));
+    overflow: visible;
+    pointer-events: none;
+    visibility: hidden;
+    fill: currentColor;
+  }
+  .rs--cr { color: var(--white); }
+  .rs--cy { color: var(--cyan); translate: calc(4 * var(--k)) calc(4 * var(--k)); }
+  .rs--au { color: var(--gold); translate: calc(8 * var(--k)) calc(8 * var(--k)); }
+  /* Look "a": the menu shard itself flickers, so its label needs no tile */
+  .shards[data-look="a"] .ray--menu .rs { display: none; }
+
+  a.ray--role:hover, a.ray--role:focus-visible,
+  .shards.is-open .shard:hover, .shards.is-open .shard:focus-visible { z-index: 3; }
+  a.ray--role:hover > .rs, a.ray--role:focus-visible > .rs,
+  .shards.is-open .shard:hover .rs, .shards.is-open .shard:focus-visible .rs { visibility: visible; }
+  a.ray--role:hover > .rs--cr, a.ray--role:focus-visible > .rs--cr,
+  .shards.is-open .shard:hover .rs--cr, .shards.is-open .shard:focus-visible .rs--cr { animation: jit-a 0.3s steps(1) infinite; }
+  a.ray--role:hover > .rs--cy, a.ray--role:focus-visible > .rs--cy,
+  .shards.is-open .shard:hover .rs--cy, .shards.is-open .shard:focus-visible .rs--cy { animation: jit-b 0.37s steps(1) infinite; }
+  a.ray--role:hover > .rs--au, a.ray--role:focus-visible > .rs--au,
+  .shards.is-open .shard:hover .rs--au, .shards.is-open .shard:focus-visible .rs--au { animation: jit-c 0.44s steps(1) infinite; }
+
+  /* The hovered role turns navy on its cream shard, with a gold edge */
+  a.ray--role:hover, a.ray--role:focus-visible { color: var(--bg); }
+  a.ray--role:hover .ray__l, a.ray--role:focus-visible .ray__l { text-shadow: 0.06em 0.07em 0 var(--gold); }
+  .shards[data-look="b"] .shard:hover .ray--menu, .shards[data-look="b"] .shard:focus-visible .ray--menu { color: var(--bg); }
+  .shards[data-look="b"] .shard:hover .ray__l, .shards[data-look="b"] .shard:focus-visible .ray__l { text-shadow: 0.06em 0.07em 0 var(--gold); }
+
+  /* Look "a": the shard's own cream and cyan shift out of step, over a gold copy */
+  .shards[data-look="a"] .shard .au { display: inline; visibility: hidden; fill: var(--gold); translate: calc(var(--gx) * 1px) calc(var(--gy) * 1px); }
+  .shards[data-look="a"].is-open .shard:hover .au, .shards[data-look="a"].is-open .shard:focus-visible .au { visibility: visible; animation: jit-c 0.44s steps(1) infinite; }
+  .shards[data-look="a"].is-open .shard:hover .shard__art > .cy, .shards[data-look="a"].is-open .shard:focus-visible .shard__art > .cy { animation: jit-b 0.37s steps(1) infinite; }
+  .shards[data-look="a"].is-open .shard:hover .shard__art > .cr, .shards[data-look="a"].is-open .shard:focus-visible .shard__art > .cr { animation: jit-a 0.3s steps(1) infinite; }
+}
+/* Small shifts (sketch units) in a different order for each copy */
+@keyframes jit-a { 0% { transform: translate(0, 0); } 20% { transform: translate(2px, -1px); } 40% { transform: translate(-1px, 2px); } 60% { transform: translate(1px, 1px); } 80% { transform: translate(-2px, -1px); } }
+@keyframes jit-b { 0% { transform: translate(1px, 1px); } 20% { transform: translate(-2px, 0); } 40% { transform: translate(0, -2px); } 60% { transform: translate(2px, 2px); } 80% { transform: translate(-1px, 1px); } }
+@keyframes jit-c { 0% { transform: translate(-1px, 0); } 20% { transform: translate(1px, 2px); } 40% { transform: translate(3px, -1px); } 60% { transform: translate(-2px, 2px); } 80% { transform: translate(0, -2px); } }
+
 /* Scroll reveal (class added by main.js, so content stays visible without JS) */
 .reveal { opacity: 0; transform: translateX(-28px) skewX(-3deg); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -856,6 +930,6 @@ body.shards-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__scrim, .ball__seal, .btn, .card, .game, .tab, .passion, .ray--role, .stage__now { transition: none; }
-  .eq i, .games, .is-active > .cutin i, .stage__now::after, .stage__now-tag i, .shard__glint { animation: none !important; }
+  .eq i, .games, .is-active > .cutin i, .stage__now::after, .stage__now-tag i, .shard__glint, .rs, .shard .au, .shard__art > .cy, .shard__art > .cr { animation: none !important; }
   .glint, .shard__glint { display: none; }
 }

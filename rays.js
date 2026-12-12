@@ -78,6 +78,31 @@ const Rays = (() => {
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => layoutAll());
+  // A tile that flickers behind a ray's text on hover (desktop; see "ray
+  // shards" in styles.css). data-shards="kind" picks its shape. It is drawn three times,
+  // gold under cyan under cream, and CSS shifts the copies out of step.
+  // Coordinates: x runs along the text from its outer end (0) to the end at the
+  // circle (100), y across it (50 is the middle line, the outer letters fill
+  // about 30 to 70). A tile may reach past the text.
+  const SHARDS = {
+    singer: "-3,24 62,31 100,41 110,50 100,59 60,69 -3,78 6,50",
+    production: "-2,22 8,22 100,37 97,64 -6,80 -2,64",
+    pm: "0,26 36,29 40,18 45,31 100,40 100,62 56,67 51,80 46,68 -2,76",
+    gamedev: "4,24 94,37 107,50 94,63 4,78 -9,50",
+    blade1: "-5,20 100,35 116,50 100,65 -5,80 6,50",
+    blade2: "-4,18 58,26 100,36 114,50 100,64 -4,82 8,52",
+    blade3: "-6,22 100,34 112,50 100,66 -6,78 4,48",
+  };
+  function addShards(root = document) {
+    root.querySelectorAll(".ray[data-shards]").forEach((ray) => {
+      const points = SHARDS[ray.dataset.shards];
+      if (!points || ray.querySelector(".rs")) return;
+      const art = `<polygon points="${points}"/>`;
+      ray.insertAdjacentHTML("afterbegin", ["au", "cy", "cr"].map((c) =>
+        `<svg class="rs rs--${c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${art}</svg>`).join(""));
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => { addShards(); layoutAll(); });
   return { layoutAll };
 })();
