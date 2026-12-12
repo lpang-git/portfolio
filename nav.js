@@ -77,12 +77,20 @@ const PAGES = [
     return `--dx:${((mx / d) * 12).toFixed(1)};--dy:${((my / d) * 12).toFixed(1)}`;
   };
 
-  // Cyan crescent on the ball's upper right, where it sits in the band's notch
-  const pt = (r, deg) => {
-    const a = (deg * Math.PI) / 180;
-    return `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+  // Cyan crescent on the ball's upper right, where it sits in the band's notch.
+  // Its ends are cut along the band's outer edge (the cyan polygon in
+  // index.html) rather than towards the centre, so on the homepage the band's
+  // cyan line runs on into the crescent and out again without a step.
+  const EDGE = [[-309.4, -1800], [1792.5, 1034]];
+  const onEdge = (r) => { // where the edge line crosses the circle of radius r: [upper, lower]
+    const [[x1, y1], [x2, y2]] = EDGE;
+    const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+    const t = (cx - x1) * ux + (cy - y1) * uy, fx = x1 + t * ux, fy = y1 + t * uy;
+    const h = Math.sqrt(r * r - (cx - fx) ** 2 - (cy - fy) ** 2);
+    return [[fx - h * ux, fy - h * uy], [fx + h * ux, fy + h * uy]].map((p) => p.map((v) => v.toFixed(1)).join(" "));
   };
-  const crescent = `M${pt(64, -95)}A64 64 0 0 1 ${pt(64, 22)}L${pt(57, 22)}A57 57 0 0 0 ${pt(57, -95)}Z`;
+  const [outTop, outBottom] = onEdge(64), [inTop, inBottom] = onEdge(57);
+  const crescent = `M${outTop}A64 64 0 0 1 ${outBottom}L${inBottom}A57 57 0 0 0 ${inTop}Z`;
 
   const root = document.createElement("div");
   root.className = "shards";
