@@ -55,12 +55,13 @@
      menu ball are drawn in these units. Phones and portrait screens fit the
      turned art to the width, wide screens fit the sketch to the height. */
   --H: 100vh;
-  --u: max(0.26px, min(0.85px, calc((100vw - 36px) / 907), calc((var(--H) - 20px) / 1404)));
-  /* Centre of the menu ball (nav.js), measured from the right and from the bottom.
-     Phones: 20px in from the right; as high as the art puts it (the band starts
-     at the top left), but never closer than 20px to the bottom. */
-  --mx: calc(20px + 64 * var(--u));
-  --my: max(calc(20px + 64 * var(--u)), calc(var(--H) - 1340 * var(--u)));
+  /* Phones and portrait screens are laid out as a 390 x 664 screen, scaled to fit:
+     --s is 1px there. The menu ball is a 56px corner button on that screen. */
+  --s: min(calc(100vw / 390), calc(var(--H) / 664));
+  --u: calc(0.4375 * var(--s));
+  /* Centre of the menu ball (nav.js), measured from the right and from the bottom */
+  --mx: calc(18px + 64 * var(--u));
+  --my: calc(18px + 64 * var(--u));
 }
 @supports (height: 100svh) { :root { --H: 100svh; } }
 /* Wide screens: same breakpoint as the wide stage layout below. The sketch is
@@ -251,7 +252,9 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   align-items: flex-start;
   min-height: var(--H);
   /* the photo ring's lowest point (turned art), plus a gap */
-  padding: calc(var(--H) - var(--my) - 229 * var(--u) + 1.25rem) 1.25rem 2.5rem;
+  /* phones: below the art (photo and skyline), with the name across the middle of
+     the screen on taller phones; in a column centred on wider screens */
+  padding: max(calc(276 * var(--s)), calc(var(--H) / 2 - 72 * var(--s))) calc((100% - 390 * var(--s)) / 2 + 20 * var(--s)) 2.5rem;
   overflow: hidden;
   overflow: clip;
 }
@@ -262,8 +265,8 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   width: calc(1920 * var(--u));
   height: calc(1080 * var(--u));
   pointer-events: none;
-  transform-origin: calc(1666 * var(--u)) calc(913 * var(--u));
-  transform: rotate(-5deg);
+  transform-origin: 0 0;
+  transform: rotate(-15deg);
 }
 .stage__art { display: block; width: 100%; height: 100%; overflow: visible; }
 .stage__art .cr, .shards .cr { fill: var(--white); }
@@ -349,11 +352,22 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
   margin: var(--push, 0px) var(--mr, 16vw) 0 auto;
   transform: none;
 }
-.stage .ray--role { --k: calc(var(--u) * 1.3); }
-.stage .ray--leon, .stage .ray--pang { --k: calc(var(--u) * 1.1); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
-/* Phones only: "Pang" rises to the right, like "Leon" */
+.stage .ray--role { --k: calc(0.59 * var(--s)); }
+.stage .ray--leon, .stage .ray--pang { --k: calc(0.4 * var(--s)); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
+/* Phones and portrait screens, on the 390 x 664 layout (--s): the photo and the
+   whole skyline fill the top ~38% (golden ratio), turned 15deg back so the band
+   runs high; the name sits across the middle and all roles fit on the first
+   screen. The numbers place the art: its scale and its sketch origin, worked
+   out from the shapes of the photo ring and skyline. */
 @media not all and (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
-  .stage .ray--pang { transform: rotate(-8deg); transform-origin: 0 50%; }
+  .stage {
+    --u: calc(0.4362 * var(--s));
+    --bx: calc((100% - 390 * var(--s)) / 2 - 391.8 * var(--s));
+    --by: calc(119.2 * var(--s));
+  }
+  .stage .ray--pang { transform: rotate(-8deg); transform-origin: 0 50%; } /* rises to the right, like "Leon" */
+  /* The menu ball is a plain corner button here, so the band's notch is filled in */
+  .stage__art g[mask] { mask: none; }
 }
 
 /* Current job tile */
