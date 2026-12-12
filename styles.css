@@ -337,7 +337,8 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
    name ("Pang" tucked under the L of "Leon") sits on the left across the middle
    of the screen and the roles on the right, tilted up, all on the first screen.
    Positions are in that layout's pixels: --y is a line's middle from the top,
-   and --off shares a taller screen's extra height above and below the text. */
+   and --off is half a taller screen's extra height. On such screens the name
+   moves up towards the photo and the roles down a little (--d, capped). */
 @media not all and (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
   .stage {
     --u: calc(0.4362 * var(--ps));                 /* the art's scale */
@@ -345,7 +346,9 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
     --off: calc((var(--H) - 664 * var(--ps)) / 2);
     --bx: calc(var(--col) - 391.8 * var(--ps));    /* where the art's sketch origin goes */
     --by: calc(119.2 * var(--ps));
-    padding: var(--H) 1.25rem 2.5rem;              /* the job tile comes after the first screen */
+    /* The job tile starts below the tallest first screen (100vh is the viewport without the
+       browser bars), as some phones draw the page a little past 100svh, under the gesture bar */
+    padding: calc(100vh + 2.5rem) 1.25rem 2.5rem;
   }
   /* In sketch units: moved under the skyline, and turned back 15° about the ring centre so the photo stands straight */
   .stage__photo { transform-origin: 1118.5px 358px; transform: translate(60px, 81px) rotate(15deg); }
@@ -358,13 +361,13 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
     width: calc(var(--len, 0) * var(--k));
     height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.08));
     margin: 0;
-    top: calc(var(--off) + var(--y, 0) * var(--ps));
+    top: calc(var(--off) + var(--y, 0) * var(--ps) + var(--d, 0px));
     transform: translateY(-50%);
   }
-  .stage .ray--leon, .stage .ray--pang { --k: calc(0.53 * var(--ps)); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
+  .stage .ray--leon, .stage .ray--pang { --d: calc(-1 * min(0.7 * var(--off), 28 * var(--ps))); --k: calc(0.53 * var(--ps)); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
   .stage .ray--leon { --y: 340; left: calc(var(--col) + 28 * var(--ps)); }
   .stage .ray--pang { --y: 414; left: calc(var(--col) + 78 * var(--ps)); transform: translateY(-50%) rotate(-8deg); transform-origin: 0 50%; }
-  .stage .ray--role { --k: calc(0.69 * var(--ps)); left: auto; right: calc(var(--col) + 24 * var(--ps)); transform: translateY(-50%) rotate(-13deg); transform-origin: 100% 50%; }
+  .stage .ray--role { --d: min(0.4 * var(--off), 16 * var(--ps)); --k: calc(0.69 * var(--ps)); left: auto; right: calc(var(--col) + 24 * var(--ps)); transform: translateY(-50%) rotate(-13deg); transform-origin: 100% 50%; }
   .stage__roles li:nth-child(1) .ray { --y: 364; }
   .stage__roles li:nth-child(2) .ray { --y: 413; }
   .stage__roles li:nth-child(3) .ray { --y: 462; }
