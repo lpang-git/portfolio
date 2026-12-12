@@ -17,9 +17,11 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+/* Body text and labels: Changa by Eduardo Tunni, credited in the footer. */
+@font-face { font-family: "Changa"; src: url("assets/fonts/changa-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Changa"; src: url("assets/fonts/changa-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Changa"; src: url("assets/fonts/changa-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Changa"; src: url("assets/fonts/changa-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   /* Palette */
@@ -42,7 +44,7 @@
   --max: 1040px;
   /* Fonts: every text on the site uses one of these, so swapping a font is one line.
      A new font also needs its @font-face (top of this file) and files in assets/fonts. */
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body text */
+  --font: "Changa", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body text */
   --display: "Sedgwick Ave Display", "Comic Sans MS", cursive; /* section titles, job tile, footer nav */
   --label: var(--font); /* small UI labels: tags, dates, buttons */
   --name-font: 400 1em/1 "Johnnycyanide", var(--display); /* "Leon Pang" on the opening screen */
