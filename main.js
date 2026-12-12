@@ -1,4 +1,5 @@
-// Renders the data-driven sections: music, projects, games, inspiration and the world map (data/*.json).
+// Renders the data-driven sections: music, projects, games, inspiration and the world map (data/*.json),
+// on whichever page has them.
 // Note: fetch() needs the site to be served over http(s) — open it via a local server, not file://.
 
 function el(tag, className, text) {
@@ -315,11 +316,13 @@ function getJSON(url) {
   return fetch(url).then((res) => res.json()).catch((err) => console.error(`Could not load ${url}:`, err));
 }
 
-getJSON("data/music.json").then((m) => m && renderListening(m));
-getJSON("data/games.json").then((g) => g && renderGames(g));
-getJSON("data/places.json").then((p) => p && renderWorld(p));
-load("data/projects.json", document.getElementById("project-list"), renderCard);
-load("data/passions.json", document.getElementById("passion-list"), renderPassionGroup);
+// Each page has only some of these sections (the homepage, About Me).
+const has = (id) => document.getElementById(id);
+if (has("listening")) getJSON("data/music.json").then((m) => m && renderListening(m));
+if (has("game-tabs")) getJSON("data/games.json").then((g) => g && renderGames(g));
+if (has("world-map")) getJSON("data/places.json").then((p) => p && renderWorld(p));
+if (has("project-list")) load("data/projects.json", has("project-list"), renderCard);
+if (has("passion-list")) load("data/passions.json", has("passion-list"), renderPassionGroup);
 watch(document.querySelectorAll(".pillar, .timeline li, .listening__card"));
 
 // Cut-in shapes behind each section heading (styled in styles.css).
@@ -347,4 +350,4 @@ if ("IntersectionObserver" in window) {
   focusOn(targets[0]);
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+if (has("year")) has("year").textContent = new Date().getFullYear();

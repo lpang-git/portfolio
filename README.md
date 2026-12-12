@@ -7,7 +7,7 @@ Static portfolio site. Plain HTML/CSS/JS, no build step, no dependencies.
 | Page | File |
 |------|------|
 | Home (portfolio) | `index.html` |
-| About Me | `music.html` (placeholder, still the music page for now) |
+| About Me | `music.html` (about me, people who shaped me, games I love) |
 | Manifest (blog) | `manifest.html` (placeholder) |
 
 The floating menu ball (福, bottom right) fans these pages out as shards. The ball and the shards are traced from the sketch, so a new page needs its own shard drawing: add it to `PAGES` in `nav.js` with its shapes and its label, and add the page to the footer links on each page.
