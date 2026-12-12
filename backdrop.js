@@ -1,9 +1,8 @@
 // Tears in the page background: thin, straight white lines that rip slowly
 // across the whole screen, from the top or the bottom, led by a glowing tip.
-// Once the tip has gone off the far edge the line stays for good, so over a
-// long visit lines slowly build up (they are kept for the visit, across pages,
-// until there is one for every few pixels of width). A new tear starts only now
-// and then, at a random place. Inspired by the white lines in a painting Leon
+// Once the tip has gone off the far edge the line stays while the page is open,
+// so lines slowly build up (until there is one for every few pixels of width);
+// a reload starts afresh. A new tear starts only now and then, at a random place. Inspired by the white lines in a painting Leon
 // likes; the backdrop they run over is in styles.css ("Backdrop").
 //
 // A ripping tear is one drawing (the line with its tip at the front) that only
@@ -19,7 +18,6 @@
   const TIP = [70, 130];         // px of glowing tip
   const PAD = 12;                // room beside the line for its glow
   const SPACING = 5;             // no new lines once there is one per this many px of width
-  const KEY = "tears";           // where the visit's lines are kept (sessionStorage)
   const NS = "http://www.w3.org/2000/svg";
   const between = ([a, b]) => a + Math.random() * (b - a);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -33,10 +31,7 @@
   const open = new Set(); // x of the tears now ripping
   let made = 0;           // tears made on this page, for their tip's gradient id
 
-  // The visit's finished lines: [share of the width, px wide]
-  let lines = [];
-  try { lines = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { lines = []; }
-  if (!Array.isArray(lines)) lines = [];
+  const lines = []; // finished lines: [share of the width, px wide]
   const draw = ([f, w]) => {
     const l = document.createElementNS(NS, "line");
     const x = `${(f * 100).toFixed(4)}%`;
@@ -51,7 +46,6 @@
     const line = [+f.toFixed(6), +w.toFixed(2)];
     lines.push(line);
     draw(line);
-    try { sessionStorage.setItem(KEY, JSON.stringify(lines)); } catch { /* kept for this page only */ }
   };
   const full = () => lines.length + open.size >= layer.clientWidth / SPACING;
 
@@ -120,7 +114,6 @@
 
   const start = () => {
     document.body.prepend(layer);
-    lines.forEach(draw);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return calm();
     loop();
   };
