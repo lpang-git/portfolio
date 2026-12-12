@@ -35,6 +35,12 @@ Colours are in `:root` at the top of `styles.css`:
 | `--pink-pale` | `#ffd1ea` | "Manifest" on its clicked menu shard |
 | `--crimson-dark` | `#3b0713` | "Home" on its clicked menu shard |
 
+Behind every page, fixed to the screen (the "Backdrop" block in `styles.css`):
+
+- **Photo**: Leon's photo of a misty field (`assets/img/fog.jpg`, 1920 × 1080), blended into `--bg` with soft light at 50%, so the navy stays and the photo only lightens and darkens it. It fills the screen; when the screen is wider than the photo, the ground at the bottom is cut first so the trees stay in view (`background-position` 50% 28%).
+- **Currents**: five thin white lines running down the screen at uneven places, each with a pulse of light moving slowly along it (`backdrop.js`, styles under `.current`). Their places, lengths, widths and speeds are in `LINES` at the top of `backdrop.js`. With reduced motion turned on, the lines stay and the pulses are hidden.
+- **Grain**: fine light grain over both (`body::after`, an SVG noise pattern).
+
 The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring and skyline were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn, placed so that the whole composition (the sketch with the name and roles on its left) is centred (`--mx` in `styles.css`), with the Present Day block (Leon's current job) under the photo, growing with the art; phones and portrait tablets use a 390 × 664 layout scaled to the screen (`--ps` in `styles.css`), after Leon's mockup: the photo and the whole skyline fill the top (golden ratio), with the art turned 15° back so the band runs high and the photo moved off the band's corner to sit upright under the skyline; the name sits on the left across the middle of the screen ("Pang" tucked under the L of "Leon"), the roles on the right, tilted up, and all of it fits on the first screen. Positions are in that layout's pixels in the phone block of `styles.css` (`--y` is a line's middle). The menu ball is a plain corner button there, and the band's notch is filled in. A metal shine runs along the cyan edges (band, ring, ball, shards), and neon stripes in magenta and yellow run round the edges of the Present Day block (`.now__run` in `styles.css`), a thin-lined block over circuit traces; both stop for visitors who have reduced motion turned on.
 
 ### Ray text
