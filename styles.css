@@ -56,12 +56,12 @@
      turned art to the width, wide screens fit the sketch to the height. */
   --H: 100vh;
   /* Phones and portrait screens are laid out as a 390 x 664 screen, scaled to fit:
-     --s is 1px there. The menu ball is a 56px corner button on that screen. */
-  --s: min(calc(100vw / 390), calc(var(--H) / 664));
-  --u: calc(0.4375 * var(--s));
+     --ps is 1px there. The menu ball is a 72px corner button on that screen. */
+  --ps: min(calc(100vw / 390), calc(var(--H) / 664));
+  --u: calc(0.5625 * var(--ps));
   /* Centre of the menu ball (nav.js), measured from the right and from the bottom */
-  --mx: calc(18px + 64 * var(--u));
-  --my: calc(18px + 64 * var(--u));
+  --mx: calc(24 * var(--ps) + 64 * var(--u));
+  --my: calc(22 * var(--ps) + 64 * var(--u));
 }
 @supports (height: 100svh) { :root { --H: 100svh; } }
 /* Wide screens: same breakpoint as the wide stage layout below. The sketch is
@@ -252,9 +252,6 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   align-items: flex-start;
   min-height: var(--H);
   /* the photo ring's lowest point (turned art), plus a gap */
-  /* phones: below the art (photo and skyline), with the name across the middle of
-     the screen on taller phones; in a column centred on wider screens */
-  padding: max(calc(276 * var(--s)), calc(var(--H) / 2 - 72 * var(--s))) calc((100% - 390 * var(--s)) / 2 + 20 * var(--s)) 2.5rem;
   overflow: hidden;
   overflow: clip;
 }
@@ -334,40 +331,45 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .ray--role { font: var(--role-font); color: var(--white); transition: color 0.15s; }
 .ray--role:hover, .ray--role:focus-visible { color: var(--cyan-soft); }
 .stage__roles { margin: 0; padding: 0; list-style: none; }
-/* Phones and portrait screens: the photo sits higher than the text, so the lines
-   stack under it instead, name first, straight across. Each line ends just short
-   of the band's cyan edge (main.js sets --mr from the edge), so the lines step
-   right as the edge runs down. --band-gap is the space left before the edge. */
-.stage { --band-gap: 14px; }
-.stage__name, .stage__roles { position: relative; z-index: 2; align-self: stretch; }
-.stage__name { margin: 0; }
-.stage__roles { margin: 1.1rem 0 2rem; }
-.stage .ray {
-  position: relative;
-  left: auto;
-  top: auto;
-  display: block;
-  width: calc(var(--len, 0) * var(--k));
-  height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.08));
-  margin: var(--push, 0px) var(--mr, 16vw) 0 auto;
-  transform: none;
-}
-.stage .ray--role { --k: calc(0.59 * var(--s)); }
-.stage .ray--leon, .stage .ray--pang { --k: calc(0.4 * var(--s)); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
-/* Phones and portrait screens, on the 390 x 664 layout (--s): the photo and the
-   whole skyline fill the top ~38% (golden ratio), turned 15deg back so the band
-   runs high; the name sits across the middle and all roles fit on the first
-   screen. The numbers place the art: its scale and its sketch origin, worked
-   out from the shapes of the photo ring and skyline. */
+/* Phones and portrait screens, on the 390 x 664 layout (--ps, golden ratio): the
+   photo and the whole skyline fill the top, turned 15deg back so the band runs
+   high, and the photo moves off the band's corner to sit under the skyline. The
+   name ("Pang" tucked under the L of "Leon") sits on the left across the middle
+   of the screen and the roles on the right, tilted up, all on the first screen.
+   Positions are in that layout's pixels: --y is a line's middle from the top,
+   and --off shares a taller screen's extra height above and below the text. */
 @media not all and (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
   .stage {
-    --u: calc(0.4362 * var(--s));
-    --bx: calc((100% - 390 * var(--s)) / 2 - 391.8 * var(--s));
-    --by: calc(119.2 * var(--s));
+    --u: calc(0.4362 * var(--ps));                 /* the art's scale */
+    --col: calc((100% - 390 * var(--ps)) / 2);     /* left edge of the layout on wider screens */
+    --off: calc((var(--H) - 664 * var(--ps)) / 2);
+    --bx: calc(var(--col) - 391.8 * var(--ps));    /* where the art's sketch origin goes */
+    --by: calc(119.2 * var(--ps));
+    padding: var(--H) 1.25rem 2.5rem;              /* the job tile comes after the first screen */
   }
-  .stage .ray--pang { transform: rotate(-8deg); transform-origin: 0 50%; } /* rises to the right, like "Leon" */
-  /* The menu ball is a plain corner button here, so the band's notch is filled in */
-  .stage__art g[mask] { mask: none; }
+  .stage__photo { transform: translate(96px, 157px); } /* in sketch units */
+  .stage__art g[mask] { mask: none; }             /* the menu ball is a plain corner button: no notch */
+  .stage__name, .stage__roles { position: static; margin: 0; }
+  .stage .ray {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: calc(var(--len, 0) * var(--k));
+    height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.08));
+    margin: 0;
+    top: calc(var(--off) + var(--y, 0) * var(--ps));
+    transform: translateY(-50%);
+  }
+  .stage .ray--leon, .stage .ray--pang { --k: calc(0.53 * var(--ps)); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
+  .stage .ray--leon { --y: 358; left: calc(var(--col) + 28 * var(--ps)); }
+  .stage .ray--pang { --y: 414; left: calc(var(--col) + 78 * var(--ps)); transform: translateY(-50%) rotate(-8deg); transform-origin: 0 50%; }
+  .stage .ray--role { --k: calc(0.69 * var(--ps)); left: auto; right: calc(var(--col) + 24 * var(--ps)); transform: translateY(-50%) rotate(-13deg); transform-origin: 100% 50%; }
+  .stage__roles li:nth-child(1) .ray { --y: 364; }
+  .stage__roles li:nth-child(2) .ray { --y: 413; }
+  .stage__roles li:nth-child(3) .ray { --y: 462; }
+  .stage__roles li:nth-child(4) .ray { --y: 512; --k: calc(0.58 * var(--ps)); }
+  /* Without JavaScript the name shows as plain text: start it at the left */
+  .stage .ray--leon:not(.is-split) .ray__text, .stage .ray--pang:not(.is-split) .ray__text { left: 0; right: auto; }
 }
 
 /* Current job tile */
