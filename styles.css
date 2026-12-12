@@ -466,17 +466,18 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .now__fade-end { stop-color: var(--block-edge); stop-opacity: 0; }
 /* Neon stripes: magenta and yellow dashes moving round the top face, and
    along the lower and left sides, at the same slow speed (about 150 units
-   a second). pathLength="100" makes each pattern one trip; the yellow pattern
-   starts in the magenta one's gaps (its offset and delay), so they never meet. */
+   a second). pathLength="100" makes each pattern one trip. Few stripes, as far apart
+   as they go: on the face two magenta and two yellow, taking turns a quarter
+   round apart; on the sides one of each, half way apart (the yellow's delay). */
 .now__run { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; animation: now-run linear infinite; }
 .now__run--m { stroke: var(--neon-magenta); }
 .now__run--y { stroke: var(--neon-yellow); }
 .now__run--face { animation-duration: 9.6s; }
-.now__run--face.now__run--m { stroke-dasharray: 6 19 3 25 8 22 4 13; }
-.now__run--face.now__run--y { stroke-dasharray: 4 19 7 25 3 42; stroke-dashoffset: -9; animation-delay: -0.864s; }
+.now__run--face.now__run--m { stroke-dasharray: 7 43; }
+.now__run--face.now__run--y { stroke-dasharray: 5 45; animation-delay: -2.4s; }    /* a quarter round behind */
 .now__run--side { animation-duration: 5.28s; }
-.now__run--side.now__run--m { stroke-dasharray: 10 40 5 45; }
-.now__run--side.now__run--y { stroke-dasharray: 7 41 12 40; stroke-dashoffset: -16; animation-delay: -0.845s; }
+.now__run--side.now__run--m { stroke-dasharray: 9 91; }
+.now__run--side.now__run--y { stroke-dasharray: 7 93; animation-delay: -2.64s; }   /* half way behind */
 @keyframes now-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 .now__pin { fill: none; stroke: var(--neon-yellow); stroke-width: 2.6; stroke-linejoin: round; }
 .now__pin-dot { fill: var(--neon-yellow); }
