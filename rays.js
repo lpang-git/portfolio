@@ -78,11 +78,9 @@ const Rays = (() => {
     });
   }
 
-  // A tile that flickers behind a ray's text on hover (desktop; see "ray
-  // shards" in styles.css). data-shards="kind" picks its shape: a gold piece
-  // under a cyan one under a cream one, each shaken on its own beat. The roles'
-  // pieces were drawn for the site, one shape per colour, with sharp corners; a
-  // menu tile is a single shape drawn in all three colours, shaken by CSS.
+  // A role's tile, behind its text on hover (desktop; see "ray shards" in
+  // styles.css). data-shards="kind" picks its shape: a gold piece under a cyan
+  // one under a cream one, drawn for the site with sharp corners.
   // Coordinates: x runs along the text from its outer end (0) to the end at the
   // circle (100), y across it (50 is the middle line, the outer letters fill
   // about 30 to 70). A piece may reach past the text.
@@ -107,65 +105,65 @@ const Rays = (() => {
       cy: "-7.2,79.3 105.8,80.9 74.9,26.9 -20,34.6",
       cr: "-4.5,48.5 2.5,77.4 13.4,60.1 22.1,72.8 22,93.1 43,95.5 43.7,64 45.3,71.8 59.1,58 58.4,75.5 80.6,83.7 81.6,66.4 83.1,74.5 93.6,62.1 89.4,34.9 82.9,40.5 83.7,25.5 61.6,17.2 60.7,33.8 56.1,5.9 37.7,24.7 41.2,39.4 31.7,38.2 32.8,29.5 15.9,5.7 8.7,38.6 6.4,29.3",
     },
-    blade1: "-5,20 100,35 116,50 100,65 -5,80 6,50",
-    blade2: "-4,18 58,26 100,36 114,50 100,64 -4,82 8,52",
-    blade3: "-6,22 100,34 112,50 100,66 -6,78 4,48",
   };
   function addShards(root = document) {
     root.querySelectorAll(".ray[data-shards]").forEach((ray) => {
       const shape = SHARDS[ray.dataset.shards];
       if (!shape || ray.querySelector(".rs")) return;
       ray.insertAdjacentHTML("afterbegin", ["au", "cy", "cr"].map((c) =>
-        `<svg class="rs rs--${c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="${shape[c] || shape}"/></svg>`).join(""));
-      if (ray.classList.contains("ray--role")) jumps(ray);
+        `<svg class="rs rs--${c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="${shape[c]}"/></svg>`).join(""));
+      twitch(ray, [...ray.querySelectorAll(":scope > .rs")],
+        (x, y, r) => `rotate(var(--un)) translate(calc(${x} * var(--k)), calc(${y} * var(--k))) rotate(var(--re)) rotate(${r}deg)`,
+        () => getComputedStyle(ray.querySelector(".rs")).display !== "none");
     });
   }
 
-  // A hovered role's pieces twitch: all at once when the hover starts, then
-  // each on its own, now and then. A twitch is one to three quick jumps to a
-  // random spot, sideways and down on the screen (--un and --re in styles.css
-  // undo the ray's slant), with a slight tilt; then the piece snaps back to
-  // where it was drawn and rests for a while (CALM, ms). This is done here
-  // rather than with a CSS animation so that the browser draws the shapes
-  // afresh at every jump: an animated transform is moved around as a picture,
-  // and its edges come out soft. Per piece, gold, cyan, cream: furthest
-  // sideways and down (sketch units) and how long a jump holds (ms).
+  // Pieces that twitch while their host is hovered or keyboard-focused: the
+  // role tiles here, and the menu shards' gold and cyan copies (nav.js). All
+  // twitch at once when the hover starts, then each on its own, now and then.
+  // A twitch is one to three quick jumps to a random spot, sideways and down on
+  // the screen, with a slight tilt; then the piece snaps back to its place and
+  // rests for a while (CALM, ms). place(x, y, r) gives a piece's transform for
+  // a jump of x sideways and y down (sketch units) and r degrees of tilt.
+  // This is done here rather than with a CSS animation so that the browser
+  // draws the shapes afresh at every jump: an animated transform is moved
+  // around as a picture, and its edges come out soft. Per piece, gold, cyan,
+  // cream: furthest sideways and down (sketch units) and how long a jump holds (ms).
   const JUMP = [[14, 16, 80], [12, 13, 70], [8, 9, 60]];
   const CALM = [900, 2600];
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  function jumps(ray) {
-    const pieces = [...ray.querySelectorAll(":scope > .rs")];
+  function twitch(host, pieces, place, shown) {
     const timers = new Map();
     let hover = false, focus = false;
     const start = () => {
-      if (timers.size || still.matches || getComputedStyle(pieces[0]).display === "none") return;
-      pieces.forEach((svg, i) => {
+      if (timers.size || still.matches || !shown()) return;
+      pieces.forEach((el, i) => {
         const [side, down, ms] = JUMP[i];
-        const twitch = (jumps) => {
+        const jump = (n) => {
           const x = (Math.random() * 2 - 1) * side, y = Math.random() * down, r = Math.random() * 4 - 2;
-          svg.style.transform = `rotate(var(--un)) translate(calc(${x.toFixed(1)} * var(--k)), calc(${y.toFixed(1)} * var(--k))) rotate(var(--re)) rotate(${r.toFixed(1)}deg)`;
-          timers.set(svg, setTimeout(() => (jumps > 1 ? twitch(jumps - 1) : rest()), ms * (0.8 + Math.random() * 0.4)));
+          el.style.transform = place(x.toFixed(1), y.toFixed(1), r.toFixed(1));
+          timers.set(el, setTimeout(() => (n > 1 ? jump(n - 1) : rest()), ms * (0.8 + Math.random() * 0.4)));
         };
         const rest = () => {
-          svg.style.removeProperty("transform");
-          timers.set(svg, setTimeout(() => twitch(1 + Math.floor(Math.random() * 3)), CALM[0] + Math.random() * (CALM[1] - CALM[0])));
+          el.style.removeProperty("transform");
+          timers.set(el, setTimeout(() => jump(1 + Math.floor(Math.random() * 3)), CALM[0] + Math.random() * (CALM[1] - CALM[0])));
         };
-        twitch(2);
+        jump(2);
       });
     };
     const stop = () => {
       timers.forEach(clearTimeout);
       timers.clear();
-      pieces.forEach((svg) => svg.style.removeProperty("transform"));
+      pieces.forEach((el) => el.style.removeProperty("transform"));
     };
     const update = () => (hover || focus ? start() : stop());
-    const focusVisible = () => { try { return ray.matches(":focus-visible"); } catch { return true; } };
-    ray.addEventListener("mouseenter", () => { hover = true; update(); });
-    ray.addEventListener("mouseleave", () => { hover = false; update(); });
-    ray.addEventListener("focus", () => { focus = focusVisible(); update(); });
-    ray.addEventListener("blur", () => { focus = false; update(); });
+    const focusVisible = () => { try { return host.matches(":focus-visible"); } catch { return true; } };
+    host.addEventListener("mouseenter", () => { hover = true; update(); });
+    host.addEventListener("mouseleave", () => { hover = false; update(); });
+    host.addEventListener("focus", () => { focus = focusVisible(); update(); });
+    host.addEventListener("blur", () => { focus = false; update(); });
   }
 
   document.addEventListener("DOMContentLoaded", () => { addShards(); layoutAll(); });
-  return { layoutAll };
+  return { layoutAll, twitch };
 })();
