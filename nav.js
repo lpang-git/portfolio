@@ -133,8 +133,8 @@ const PAGES = [
     const b = shard.querySelector(".cr").getBBox();
     const [px, py] = [b.x + b.width / 2, b.y + b.height / 2].map((v) => v.toFixed(1));
     const [au, cyan] = shard.querySelectorAll(".sh");
-    au.setAttribute("transform", `rotate(${-TILT} ${px} ${py})`);
-    cyan.setAttribute("transform", `rotate(${TILT} ${px} ${py})`);
+    au.setAttribute("transform", `rotate(${TILT} ${px} ${py})`);
+    cyan.setAttribute("transform", `rotate(${-TILT} ${px} ${py})`);
   });
 
   // The labels have other sizes on desktop: lay them out again when that changes
