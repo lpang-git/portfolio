@@ -347,7 +347,8 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
     --by: calc(119.2 * var(--ps));
     padding: var(--H) 1.25rem 2.5rem;              /* the job tile comes after the first screen */
   }
-  .stage__photo { transform: translate(96px, 157px); } /* in sketch units */
+  /* In sketch units: moved under the skyline, and turned back 15° about the ring centre so the photo stands straight */
+  .stage__photo { transform-origin: 1118.5px 358px; transform: translate(60px, 81px) rotate(15deg); }
   .stage__art g[mask] { mask: none; }             /* the menu ball is a plain corner button: no notch */
   .stage__name, .stage__roles { position: static; margin: 0; }
   .stage .ray {
@@ -361,7 +362,7 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
     transform: translateY(-50%);
   }
   .stage .ray--leon, .stage .ray--pang { --k: calc(0.53 * var(--ps)); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
-  .stage .ray--leon { --y: 358; left: calc(var(--col) + 28 * var(--ps)); }
+  .stage .ray--leon { --y: 340; left: calc(var(--col) + 28 * var(--ps)); }
   .stage .ray--pang { --y: 414; left: calc(var(--col) + 78 * var(--ps)); transform: translateY(-50%) rotate(-8deg); transform-origin: 0 50%; }
   .stage .ray--role { --k: calc(0.69 * var(--ps)); left: auto; right: calc(var(--col) + 24 * var(--ps)); transform: translateY(-50%) rotate(-13deg); transform-origin: 100% 50%; }
   .stage__roles li:nth-child(1) .ray { --y: 364; }
