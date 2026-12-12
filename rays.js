@@ -79,27 +79,44 @@ const Rays = (() => {
   }
 
   // A tile that flickers behind a ray's text on hover (desktop; see "ray
-  // shards" in styles.css). data-shards="kind" picks its shape. It is drawn three times,
-  // gold under cyan under cream, and CSS shifts the copies out of step.
+  // shards" in styles.css). data-shards="kind" picks its shape: a gold piece
+  // under a cyan one under a cream one, which CSS shakes out of step. The roles'
+  // pieces were drawn for the site, one shape per colour; a menu tile is a
+  // single shape drawn in all three colours.
   // Coordinates: x runs along the text from its outer end (0) to the end at the
   // circle (100), y across it (50 is the middle line, the outer letters fill
-  // about 30 to 70). A tile may reach past the text.
+  // about 30 to 70). A piece may reach past the text.
   const SHARDS = {
-    singer: "-3,24 62,31 100,41 110,50 100,59 60,69 -3,78 6,50",
-    production: "-2,22 8,22 100,37 97,64 -6,80 -2,64",
-    pm: "0,26 36,29 40,18 45,31 100,40 100,62 56,67 51,80 46,68 -2,76",
-    gamedev: "4,24 94,37 107,50 94,63 4,78 -9,50",
+    singer: {
+      au: "-18.7,44.6 41.8,82.5 113.9,52.2 118,49 53.7,23.5",
+      cy: "-7.7,66.8 -4.6,69.2 98.8,68.6 101.5,67.1 19.1,19",
+      cr: "-15.4,54.7 -13.7,56.1 57.7,56.2 64.7,72.1 78.5,58.9 88.4,70.3 110.8,55.2 92.4,35.7 90.3,35.2 77.1,42.9 63.2,30.9 48.5,43 -11.5,41.7",
+    },
+    production: {
+      au: "-7.1,46.7 -4.9,50.4 24.3,78.4 44.1,62.5 71.5,81.5 111.4,53 110.1,51.1 29.1,27.3",
+      cy: "2.2,65.6 98.7,63 102.2,35.6 99.1,34.1 4.6,32 3.6,33.9",
+      cr: "-5.5,78.9 -3.2,79 26.8,57.3 28.7,79.8 58.1,64 59,64.7 59.5,82.3 60.7,82.9 96.4,57.3 58.2,24.8 57.2,25.6 57.9,42.6 26.4,17.5 25.1,18.6 25.8,37.5 5.8,17.6 4.7,19",
+    },
+    pm: {
+      au: "-3.9,53 21.7,84 103.1,63.5 104.5,61.9 103.2,59.7 10,23",
+      cy: "-6.9,77.7 -5.6,79.5 83.9,74.4 104.6,45.1 104.1,43.3 22.1,47.6",
+      cr: "1.3,30.7 1.9,72.3 8.2,83.2 96.7,70.2 97.7,68 66.9,31.7 58,52.5 50.2,27 38,49.7 27.9,13.2 15,48 2.5,30.6",
+    },
+    gamedev: {
+      au: "-6.6,13.4 13.8,89.1 105.9,58.9 105.6,57.2 96.1,53.1 105.4,47.9 104.6,45.4 -6,11.9",
+      cy: "-19.6,36.1 -7.2,79.3 98.6,80.9 105,79.6 74.9,26.9 -19,34.6",
+      cr: "-4,47.8 2,78.2 13.4,63.4 21.6,78.1 20.9,98.3 41.7,105.4 43.5,74.3 44.9,82.3 59,71.8 58.2,89.3 78.9,101.9 79.9,99.8 81.1,85.2 82.8,93.2 93.3,83.7 90,55.7 83.3,59.7 84.3,44.8 63.7,32.2 62.7,33 61.5,48 57.8,19.2 39.5,33.1 39.3,36.3 40.8,48.8 32.4,45.8 33.7,37.4 17.7,9.8 9.5,41 7.8,32.5 6.3,33",
+    },
     blade1: "-5,20 100,35 116,50 100,65 -5,80 6,50",
     blade2: "-4,18 58,26 100,36 114,50 100,64 -4,82 8,52",
     blade3: "-6,22 100,34 112,50 100,66 -6,78 4,48",
   };
   function addShards(root = document) {
     root.querySelectorAll(".ray[data-shards]").forEach((ray) => {
-      const points = SHARDS[ray.dataset.shards];
-      if (!points || ray.querySelector(".rs")) return;
-      const art = `<polygon points="${points}"/>`;
+      const shape = SHARDS[ray.dataset.shards];
+      if (!shape || ray.querySelector(".rs")) return;
       ray.insertAdjacentHTML("afterbegin", ["au", "cy", "cr"].map((c) =>
-        `<svg class="rs rs--${c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${art}</svg>`).join(""));
+        `<svg class="rs rs--${c}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polygon points="${shape[c] || shape}"/></svg>`).join(""));
     });
   }
 
