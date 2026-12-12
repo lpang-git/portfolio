@@ -1,5 +1,5 @@
 /* Look: Leon's sketch. Deep navy with cream, cyan and gold, flat shapes, and a
-   metal shine that runs along the cyan edges. Colours all live in :root below. */
+   still metal shine on the band's cyan edge. Colours all live in :root below. */
 
 /* Fonts are self-hosted (assets/fonts), all under the SIL Open Font License. */
 @font-face {
@@ -26,6 +26,7 @@
 :root {
   /* Palette */
   --bg: #070b33;
+  --bg-mist: #0a103d; /* the backdrop's average, under it (Backdrop) */
   --bg-2: #0a0f42;
   --panel: #0d1450;
   --panel-2: #141d66;
@@ -97,7 +98,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; overflow-x: hidden; 
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg-mist);
   color: var(--text);
   font: 16px/1.65 var(--font);
   -webkit-font-smoothing: antialiased;
@@ -105,26 +106,33 @@ body {
 }
 
 /* ───────── Backdrop ─────────
-   Behind everything, fixed to the screen: Leon's photo of a misty field,
-   blended into the page colour (soft light, so the navy stays and the photo
-   only lightens and darkens it); the currents (backdrop.js); and film grain
-   over both. When the screen is wider than the photo, it loses mostly ground at
-   the bottom, so the trees stay in view. */
-body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-body::before { background: url("assets/img/fog.jpg") 50% 28% / cover no-repeat; opacity: 0.5; mix-blend-mode: soft-light; }
-body::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 3 0 0 0 -1.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px 180px; opacity: 0.1; }
-.currents { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-/* Each line flickers now and then, and a pulse of light runs along it:
-   pathLength 100, so the dash pattern (8 lit, 150 dark) has the pulse cross
-   the line and then rest a while before the next one. */
-.current__line { fill: none; stroke: var(--white); stroke-width: var(--w); stroke-linejoin: round; opacity: 0.22; animation: current-flicker 7s steps(1, end) var(--delay) infinite; }
-.current__line--twin { stroke-width: calc(var(--w) * 0.6); }
-.current__pulse { fill: none; stroke: var(--white); stroke-width: calc(var(--w) + 1); stroke-linecap: round; stroke-dasharray: 8 150; stroke-dashoffset: 8; animation: current-run var(--dur) linear var(--delay) infinite; }
-@keyframes current-run { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -150; } }
-@keyframes current-flicker {
-  0% { opacity: 0.22; } 31% { opacity: 0.3; } 32% { opacity: 0.17; } 33% { opacity: 0.22; }
-  71% { opacity: 0.36; } 72% { opacity: 0.2; } 73.5% { opacity: 0.28; } 75% { opacity: 0.22; }
+   Behind every page, fixed to the screen while the page scrolls over it: one
+   layer with fine light grain over the page navy, into which Leon's photo of a
+   misty field is mixed (soft light at 50%, done once in assets/img/backdrop.jpg,
+   so nothing is blended while the page moves). It is as tall as the screen with
+   a phone's address bar hidden (lvh), so no gap opens while scrolling. When the
+   screen is wider than the photo, it loses mostly ground at the bottom. The
+   tears (backdrop.js) run over it. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.3 0 0 0 -0.16'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px 180px, url("assets/img/backdrop.jpg") 50% 28% / cover no-repeat, var(--bg-mist);
 }
+.currents { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; contain: strict; }
+/* A tear runs down from the top, or up from the bottom (flipped). Its line
+   and its glowing tip each sit in a window that the script slides along it. */
+.tear { position: absolute; top: 0; width: 24px; }
+.tear--up { top: auto; bottom: 0; transform: scaleY(-1); }
+.tear__win { position: absolute; top: 0; left: 0; width: 100%; overflow: hidden; will-change: transform; }
+.tear__win > svg { display: block; overflow: visible; fill: none; stroke: var(--white); stroke-linecap: round; stroke-linejoin: round; will-change: transform; }
+.tear__tip { -webkit-mask-image: linear-gradient(transparent, #000 80%); mask-image: linear-gradient(transparent, #000 80%); }
 
 a { color: var(--cyan-soft); }
 img, video { display: block; max-width: 100%; }
@@ -308,14 +316,11 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 .stage__art .cr, .shards .cr { fill: var(--white); }
 .stage__art .cy, .shards .cy { fill: var(--cyan); }
 
-/* Metal shine: a bright bar that runs down the band. It is clipped to the
-   cyan shapes, so only the cyan edges light up as it passes. The menu ball
-   (nav.js) uses the same bar, so its cyan crescent lights up as it arrives. */
-.glint { transform: translateY(-600px); animation: glint 5.5s cubic-bezier(0.5, 0, 0.35, 1) 0.6s infinite; }
-@keyframes glint {
-  0% { transform: translateY(-600px); }
-  40%, 100% { transform: translateY(1500px); }
-}
+/* Metal shine: a still, bright bar across the band's lower part, just above
+   the menu ball. It is clipped to the band's cyan edge, so only that edge
+   lights up. (It does not move: a moving shine made the browser redraw the
+   whole opening picture, photo included, on every frame.) */
+.glint { transform: translateY(930px); }
 
 /* ───────── Ray text (rays.js) ─────────
    A line of text that points at a circle's centre and comes out of it: the
@@ -444,18 +449,18 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .now__fade-top { stop-color: var(--neon-magenta); stop-opacity: 0.55; }
 .now__fade-end { stop-color: var(--block-edge); stop-opacity: 0; }
 /* Neon stripes: magenta and yellow dashes moving round the top face, and
-   along the lower and left sides, at the same speed (about 400 units a
-   second). pathLength="100" makes each pattern one trip; the yellow pattern
+   along the lower and left sides, at the same slow speed (about 150 units
+   a second). pathLength="100" makes each pattern one trip; the yellow pattern
    starts in the magenta one's gaps (its offset and delay), so they never meet. */
 .now__run { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; animation: now-run linear infinite; }
 .now__run--m { stroke: var(--neon-magenta); }
 .now__run--y { stroke: var(--neon-yellow); }
-.now__run--face { animation-duration: 3.6s; }
+.now__run--face { animation-duration: 9.6s; }
 .now__run--face.now__run--m { stroke-dasharray: 6 19 3 25 8 22 4 13; }
-.now__run--face.now__run--y { stroke-dasharray: 4 19 7 25 3 42; stroke-dashoffset: -9; animation-delay: -0.324s; }
-.now__run--side { animation-duration: 1.98s; }
+.now__run--face.now__run--y { stroke-dasharray: 4 19 7 25 3 42; stroke-dashoffset: -9; animation-delay: -0.864s; }
+.now__run--side { animation-duration: 5.28s; }
 .now__run--side.now__run--m { stroke-dasharray: 10 40 5 45; }
-.now__run--side.now__run--y { stroke-dasharray: 7 41 12 40; stroke-dashoffset: -16; animation-delay: -0.317s; }
+.now__run--side.now__run--y { stroke-dasharray: 7 41 12 40; stroke-dashoffset: -16; animation-delay: -0.845s; }
 @keyframes now-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 .now__pin { fill: none; stroke: var(--neon-yellow); stroke-width: 2.6; stroke-linejoin: round; }
 .now__pin-dot { fill: var(--neon-yellow); }
@@ -962,6 +967,5 @@ body.shards-open { overflow: hidden; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__scrim, .ball__seal, .btn, .card, .game, .tab, .passion, .ray--role, .stage__now { transition: none; }
   .eq i, .games, .is-active > .cutin i, .now__run, .shard__glint { animation: none !important; }
-  .glint, .shard__glint, .current__pulse { display: none; }
-  .current__line { animation: none; }
+  .shard__glint { display: none; }
 }

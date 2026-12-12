@@ -57,9 +57,7 @@ const PAGES = [
   // twice SHADE sketch units higher, so they show above it like shades.
   const SHADE = 6;
 
-  // Light that runs along the cyan edges (same bar as the homepage band)
-  const glintBar = (clip) =>
-    `<g clip-path="url(#${clip})"><g transform="translate(1150 0) rotate(-32.2)"><rect class="glint" x="-760" y="-170" width="1520" height="340" fill="url(#menu-glint)"/></g></g>`;
+  // Shine for the shards (the band on the homepage has a still one)
   const glintStops = `
       <stop offset="0.3" stop-color="#03404a" stop-opacity="0"/>
       <stop offset="0.43" stop-color="#03404a" stop-opacity="0.7"/>
@@ -105,13 +103,10 @@ const PAGES = [
     <button class="shards__toggle" type="button" aria-expanded="false" aria-controls="shards-nav">
       <svg class="ball" viewBox="${cx - 64} ${cy - 64} 128 128" ${svgAttrs}>
         <defs>
-          <clipPath id="ball-crescent"><path d="${crescent}"/></clipPath>
-          <linearGradient id="menu-glint" x1="0" y1="0" x2="0" y2="1">${glintStops}</linearGradient>
           <linearGradient id="shard-glint" x1="0" y1="0" x2="1" y2="0">${glintStops}</linearGradient>
         </defs>
         <circle class="ball__disc" cx="${cx}" cy="${cy}" r="57"/>
         <path class="cy" d="${crescent}"/>
-        ${glintBar("ball-crescent")}
         <g transform="translate(${cx} ${cy})"><g class="ball__seal"><path transform="translate(${-cx} ${-cy})" d="${SEAL}"/></g></g>
       </svg>
       <span class="sr-only">Menu</span>

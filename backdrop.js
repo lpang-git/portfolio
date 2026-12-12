@@ -1,101 +1,127 @@
-// Currents in the page background: a few thin white lines running down the
-// screen, each with a slow pulse of light moving along it like electric
-// current. Inspired by the white lines in a painting Leon likes; the photo and
-// the grain behind and over them are in styles.css ("Backdrop").
-// The lines are drawn for the screen's size, so their kinks and widths stay the
-// same everywhere, and drawn again when the screen changes shape.
-(function currents() {
-  // x: where the line runs (share of the screen's width); from, to: its ends
-  // (share of the height); w: width in px; dur: seconds per pulse; delay: where
-  // the pulse starts (negative seconds); up: the pulse runs upwards; seed: the
-  // line's kinks; split: share of the height where the line runs double.
-  const LINES = [
-    { x: 0.064, from: -0.02, to: 1.02, w: 1.1, dur: 11, delay: -3, seed: 3 },
-    { x: 0.183, from: -0.02, to: 0.57, w: 2.2, dur: 8, delay: -6.5, seed: 11, gap: [0.31, 0.36] },
-    { x: 0.571, from: 0.23, to: 1.02, w: 1, dur: 13.5, delay: -1, up: true, seed: 7 },
-    { x: 0.713, from: -0.02, to: 1.02, w: 1.6, dur: 9.5, delay: -8, seed: 5, split: [0.34, 0.52] },
-    { x: 0.944, from: 0.07, to: 0.83, w: 1.4, dur: 12, delay: -4.5, seed: 2 },
-  ];
+// Tears in the page background: thin, straight white lines that rip in slowly
+// from the top or the bottom of the screen, led by a glowing tip, hold a moment, draw
+// back the way they came and are gone; then another opens somewhere else. At
+// most five at a time, at random places. Inspired by the white lines in a
+// painting Leon likes; the backdrop they run over is in styles.css ("Backdrop").
+//
+// Each tear is drawn once and only moved: a window slides over it with the tip
+// (both moved with transforms, which the graphics card does on its own), so the
+// page is never redrawn while they run.
+(function tears() {
+  const MAX = 5;                 // tears on screen at once
+  const SPEED = [70, 130];       // px a second while ripping in
+  const BACK = 1.6;              // drawing back is this much faster
+  const HOLD = [1000, 3000];     // ms a tear stays open
+  const GAP = [500, 4000];       // ms before a slot opens the next one
+  const LENGTH = [0.3, 1];       // share of the screen's height a tear reaches
+  const WIDTH = [0.9, 2];        // px
+  const TIP = [70, 130];         // px of glowing tip
+  const PAD = 12;                // room beside the line for its glow
   const NS = "http://www.w3.org/2000/svg";
+  const between = ([a, b]) => a + Math.random() * (b - a);
 
-  // Small seeded random numbers, so each line keeps its shape
-  const random = (seed) => () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  const layer = document.createElement("div");
+  layer.className = "currents";
+  layer.setAttribute("aria-hidden", "true");
+  const open = new Set(); // x of the tears now on screen
+
+  // The line, straight down from its end at the screen's edge
+  const path = (len) => `M${PAD} -6V${len}`;
+  const svg = (d, len, w, tip) => {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("width", 2 * PAD);
+    s.setAttribute("height", len);
+    s.setAttribute("viewBox", `0 0 ${2 * PAD} ${len}`);
+    // The tip glows: the same line drawn wider and fainter under a bright core
+    const strokes = tip ? [[w + 9, 0.1], [w + 4, 0.25], [w + 0.6, 1]] : [[w, 0.3]];
+    s.innerHTML = strokes.map(([sw, o]) => `<path d="${d}" stroke-width="${sw}" stroke-opacity="${o}"/>`).join("");
+    return s;
+  };
+  // A window over the line and the line inside it, moved against each other so
+  // the line stays put while the window's edge (at p) travels along it
+  const pane = (cls, art, height) => {
+    const win = document.createElement("div");
+    win.className = cls;
+    win.style.height = `${height}px`;
+    win.append(art);
+    return win;
   };
 
-  // A line from top to bottom that wanders a little and now and then jumps
-  // sideways, like a crack or a spark
-  const points = (line, W, H) => {
-    const r = random(line.seed);
-    const base = line.x * W, end = line.to * H;
-    let x = base, y = line.from * H;
-    const pts = [[x, y]];
-    while (y < end) {
-      y = Math.min(end, y + 26 + r() * 90);
-      x += (r() - 0.5) * 5;
-      if (r() < 0.3) { // a jump: a short step sideways
-        const step = (r() < 0.5 ? -1 : 1) * (4 + r() * 9);
-        pts.push([x, y]);
-        y = Math.min(end, y + 2 + r() * 4);
-        x += step;
-      }
-      x = Math.max(base - 18, Math.min(base + 18, x));
-      pts.push([x, y]);
+  const placeX = (W) => {
+    for (let i = 0; i < 20; i++) {
+      const x = between([0.02, 0.98]) * W;
+      if ([...open].every((o) => Math.abs(o - x) > 80)) return x;
     }
-    return pts;
-  };
-  const d = (pts) => "M" + pts.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
-  const el = (name, attrs) => {
-    const e = document.createElementNS(NS, name);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    return e;
+    return null;
   };
 
-  const svg = el("svg", { class: "currents", "aria-hidden": "true", focusable: "false", preserveAspectRatio: "none" });
-  let size = [0, 0];
-  const draw = () => {
-    const W = innerWidth, H = innerHeight;
-    size = [W, H];
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.textContent = "";
-    const glow = el("filter", { id: "current-glow", filterUnits: "userSpaceOnUse", x: -40, y: -40, width: W + 80, height: H + 80 });
-    glow.innerHTML = '<feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>';
-    svg.append(glow);
-    LINES.forEach((line) => {
-      const pts = points(line, W, H);
-      const g = el("g", { class: "current", style: `--w:${line.w};--dur:${line.dur}s;--delay:${line.delay}s` });
-      const base = el("path", { class: "current__line", d: d(pts) });
-      if (line.gap) { // a break in the line
-        const len = (line.to - line.from) * H, a = (line.gap[0] - line.from) * H, b = (line.gap[1] - line.from) * H;
-        base.setAttribute("stroke-dasharray", `${a.toFixed(0)} ${(b - a).toFixed(0)} ${len.toFixed(0)}`);
-      }
-      g.append(base);
-      if (line.split) { // a second strand beside it for a stretch
-        const [a, b] = line.split.map((s) => s * H);
-        const twin = pts.filter(([, y]) => y >= a && y <= b).map(([x, y], i, all) => [x + 6 * Math.sin((Math.PI * i) / (all.length - 1 || 1)), y]);
-        if (twin.length > 1) g.append(el("path", { class: "current__line current__line--twin", d: d(twin) }));
-      }
-      const pulse = el("path", { class: "current__pulse", d: d(line.up ? pts.slice().reverse() : pts), pathLength: 100, filter: "url(#current-glow)" });
-      g.append(pulse);
-      svg.append(g);
-    });
+  const tear = () => new Promise((done) => {
+    const W = layer.clientWidth, H = layer.clientHeight;
+    const x = placeX(W);
+    if (x === null) return done();
+    open.add(x);
+    const len = Math.round(between(LENGTH) * H) + 6, w = between(WIDTH), tip = Math.round(between(TIP));
+    const d = path(len);
+    const el = document.createElement("div");
+    el.className = `tear${Math.random() < 0.5 ? " tear--up" : ""}`;
+    el.style.left = `${(x - PAD).toFixed(0)}px`;
+    el.style.height = `${len}px`;
+    const line = pane("tear__win", svg(d, len, w, false), len);
+    const head = pane("tear__win tear__tip", svg(d, len, w, true), tip + 3);
+    el.append(line, head);
+    layer.append(el);
+
+    const grow = (len / between(SPEED)) * 1000, hold = between(HOLD), back = grow / BACK;
+    const total = grow + hold + back, g = grow / total, h = (grow + hold) / total;
+    const timing = { duration: total, fill: "both" };
+    // Rip in (slowing towards the end), hold, draw back, gone: p is how far
+    // along the line the tip is
+    const frames = (f) => [
+      { offset: 0, easing: "cubic-bezier(0.2, 0.6, 0.35, 1)", ...f(0, 0) },
+      { offset: g, easing: "linear", ...f(len, 1) },
+      { offset: h, easing: "cubic-bezier(0.6, 0, 0.4, 1)", ...f(len, 2) },
+      { offset: 1, ...f(0, 3) },
+    ];
+    const ty = (v) => `translateY(${v.toFixed(1)}px)`;
+    const runs = [
+      line.animate(frames((p) => ({ transform: ty(p - len) })), timing),
+      line.firstChild.animate(frames((p) => ({ transform: ty(len - p) })), timing),
+      head.animate(frames((p, i) => ({ transform: ty(p - tip), opacity: i === 3 ? 0 : 1 })), timing), // the tip fades as it draws back
+      head.firstChild.animate(frames((p) => ({ transform: ty(tip - p) })), timing),
+    ];
+    runs[0].finished.then(() => { el.remove(); open.delete(x); done(); }, () => { el.remove(); open.delete(x); done(); });
+  });
+
+  // Each slot opens a tear, waits a while, and opens the next
+  const slot = async (first) => {
+    await new Promise((r) => setTimeout(r, first));
+    for (;;) {
+      await tear();
+      await new Promise((r) => setTimeout(r, between(GAP)));
+    }
+  };
+
+  // With reduced motion: a few still lines, nothing moving
+  const still = () => {
+    const W = layer.clientWidth, H = layer.clientHeight;
+    for (let i = 0; i < 4; i++) {
+      const x = placeX(W);
+      if (x === null) continue;
+      open.add(x);
+      const len = Math.round(between([0.5, 1]) * H) + 6;
+      const el = document.createElement("div");
+      el.className = `tear${i % 2 ? " tear--up" : ""}`;
+      el.style.left = `${(x - PAD).toFixed(0)}px`;
+      el.style.height = `${len}px`;
+      el.append(pane("tear__win", svg(path(len), len, between(WIDTH), false), len));
+      layer.append(el);
+    }
   };
 
   const start = () => {
-    draw();
-    document.body.prepend(svg);
-    // Redraw when the screen changes shape, not for the small height changes
-    // of a phone's address bar while scrolling
-    let timer;
-    addEventListener("resize", () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        if (Math.abs(innerWidth / size[0] - 1) > 0.05 || Math.abs(innerHeight / size[1] - 1) > 0.2) draw();
-      }, 150);
-    });
+    document.body.prepend(layer);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return still();
+    for (let i = 0; i < MAX; i++) slot(i === 0 ? 300 : between([800, 9000]));
   };
   if (document.body) start();
   else document.addEventListener("DOMContentLoaded", start);
