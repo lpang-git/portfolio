@@ -17,12 +17,13 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sedgwick-ave-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261212-31">
-  <script src="backdrop.js?v=20261212-31" defer></script>
-  <script src="main.js?v=20261212-31" defer></script>
-  <script src="neon.js?v=20261212-31" defer></script>
-  <script src="rays.js?v=20261212-31" defer></script>
-  <script src="nav.js?v=20261212-31" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261212-32">
+  <script src="backdrop.js?v=20261212-32" defer></script>
+  <script src="main.js?v=20261212-32" defer></script>
+  <script src="neon.js?v=20261212-32" defer></script>
+  <script src="vibe.js?v=20261212-32" defer></script>
+  <script src="rays.js?v=20261212-32" defer></script>
+  <script src="nav.js?v=20261212-32" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -115,6 +116,72 @@
         <span class="now__place">Munich</span>
         <span class="now__job"><b>Trainee at</b> Chimera Entertainment</span>
       </a>
+      <!-- Record player, wide screens only for now (vibe.js; "Record player" in
+           styles.css). The song is set here: the cloud's text and link. -->
+      <div class="vibe">
+        <button class="vibe__disc" type="button" aria-expanded="false" aria-controls="vibe-cloud" aria-label="Vinyl: show the song I'm listening to">
+          <svg class="vibe__spin" viewBox="-200 -200 400 400" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="vibe-wax"><stop offset=".35" stop-color="#18181d"/><stop offset="1" stop-color="#09090c"/></radialGradient>
+              <radialGradient id="vibe-paper" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#9bfff9"/><stop offset="1" stop-color="#22d6cc"/></radialGradient>
+              <path id="vibe-arc" d="M-49 0a49 49 0 1 1 98 0a49 49 0 1 1 -98 0"/>
+            </defs>
+            <circle r="200" fill="url(#vibe-wax)"/>
+            <circle r="198.6" fill="none" stroke="#34343c" stroke-width="2.4"/>
+            <path d="M72 0A72 72 0 1 0 -72 0A72 72 0 1 0 72 0M73.8 0A73.8 73.8 0 1 0 -73.8 0A73.8 73.8 0 1 0 73.8 0M75.5 0A75.5 75.5 0 1 0 -75.5 0A75.5 75.5 0 1 0 75.5 0M77.5 0A77.5 77.5 0 1 0 -77.5 0A77.5 77.5 0 1 0 77.5 0M79.3 0A79.3 79.3 0 1 0 -79.3 0A79.3 79.3 0 1 0 79.3 0M81 0A81 81 0 1 0 -81 0A81 81 0 1 0 81 0M83 0A83 83 0 1 0 -83 0A83 83 0 1 0 83 0M85.5 0A85.5 85.5 0 1 0 -85.5 0A85.5 85.5 0 1 0 85.5 0M87.9 0A87.9 87.9 0 1 0 -87.9 0A87.9 87.9 0 1 0 87.9 0M90.2 0A90.2 90.2 0 1 0 -90.2 0A90.2 90.2 0 1 0 90.2 0M92.1 0A92.1 92.1 0 1 0 -92.1 0A92.1 92.1 0 1 0 92.1 0M94.2 0A94.2 94.2 0 1 0 -94.2 0A94.2 94.2 0 1 0 94.2 0M96.1 0A96.1 96.1 0 1 0 -96.1 0A96.1 96.1 0 1 0 96.1 0M97.8 0A97.8 97.8 0 1 0 -97.8 0A97.8 97.8 0 1 0 97.8 0M99.6 0A99.6 99.6 0 1 0 -99.6 0A99.6 99.6 0 1 0 99.6 0M101.4 0A101.4 101.4 0 1 0 -101.4 0A101.4 101.4 0 1 0 101.4 0M103.9 0A103.9 103.9 0 1 0 -103.9 0A103.9 103.9 0 1 0 103.9 0M106.3 0A106.3 106.3 0 1 0 -106.3 0A106.3 106.3 0 1 0 106.3 0M108.7 0A108.7 108.7 0 1 0 -108.7 0A108.7 108.7 0 1 0 108.7 0M111.1 0A111.1 111.1 0 1 0 -111.1 0A111.1 111.1 0 1 0 111.1 0M112.9 0A112.9 112.9 0 1 0 -112.9 0A112.9 112.9 0 1 0 112.9 0M114.8 0A114.8 114.8 0 1 0 -114.8 0A114.8 114.8 0 1 0 114.8 0M117.1 0A117.1 117.1 0 1 0 -117.1 0A117.1 117.1 0 1 0 117.1 0M119.4 0A119.4 119.4 0 1 0 -119.4 0A119.4 119.4 0 1 0 119.4 0M121.9 0A121.9 121.9 0 1 0 -121.9 0A121.9 121.9 0 1 0 121.9 0M124.3 0A124.3 124.3 0 1 0 -124.3 0A124.3 124.3 0 1 0 124.3 0M126 0A126 126 0 1 0 -126 0A126 126 0 1 0 126 0M128.2 0A128.2 128.2 0 1 0 -128.2 0A128.2 128.2 0 1 0 128.2 0M130.5 0A130.5 130.5 0 1 0 -130.5 0A130.5 130.5 0 1 0 130.5 0M132.6 0A132.6 132.6 0 1 0 -132.6 0A132.6 132.6 0 1 0 132.6 0M134.4 0A134.4 134.4 0 1 0 -134.4 0A134.4 134.4 0 1 0 134.4 0M136.5 0A136.5 136.5 0 1 0 -136.5 0A136.5 136.5 0 1 0 136.5 0M138.1 0A138.1 138.1 0 1 0 -138.1 0A138.1 138.1 0 1 0 138.1 0M140.7 0A140.7 140.7 0 1 0 -140.7 0A140.7 140.7 0 1 0 140.7 0M143.1 0A143.1 143.1 0 1 0 -143.1 0A143.1 143.1 0 1 0 143.1 0M145.3 0A145.3 145.3 0 1 0 -145.3 0A145.3 145.3 0 1 0 145.3 0M147.2 0A147.2 147.2 0 1 0 -147.2 0A147.2 147.2 0 1 0 147.2 0M149.7 0A149.7 149.7 0 1 0 -149.7 0A149.7 149.7 0 1 0 149.7 0M151.9 0A151.9 151.9 0 1 0 -151.9 0A151.9 151.9 0 1 0 151.9 0M154.4 0A154.4 154.4 0 1 0 -154.4 0A154.4 154.4 0 1 0 154.4 0M156.8 0A156.8 156.8 0 1 0 -156.8 0A156.8 156.8 0 1 0 156.8 0M158.9 0A158.9 158.9 0 1 0 -158.9 0A158.9 158.9 0 1 0 158.9 0M160.9 0A160.9 160.9 0 1 0 -160.9 0A160.9 160.9 0 1 0 160.9 0M163.1 0A163.1 163.1 0 1 0 -163.1 0A163.1 163.1 0 1 0 163.1 0M165.2 0A165.2 165.2 0 1 0 -165.2 0A165.2 165.2 0 1 0 165.2 0M166.9 0A166.9 166.9 0 1 0 -166.9 0A166.9 166.9 0 1 0 166.9 0M168.8 0A168.8 168.8 0 1 0 -168.8 0A168.8 168.8 0 1 0 168.8 0M171.2 0A171.2 171.2 0 1 0 -171.2 0A171.2 171.2 0 1 0 171.2 0M172.9 0A172.9 172.9 0 1 0 -172.9 0A172.9 172.9 0 1 0 172.9 0M174.5 0A174.5 174.5 0 1 0 -174.5 0A174.5 174.5 0 1 0 174.5 0M176.7 0A176.7 176.7 0 1 0 -176.7 0A176.7 176.7 0 1 0 176.7 0M178.6 0A178.6 178.6 0 1 0 -178.6 0A178.6 178.6 0 1 0 178.6 0M180.8 0A180.8 180.8 0 1 0 -180.8 0A180.8 180.8 0 1 0 180.8 0M182.8 0A182.8 182.8 0 1 0 -182.8 0A182.8 182.8 0 1 0 182.8 0M184.8 0A184.8 184.8 0 1 0 -184.8 0A184.8 184.8 0 1 0 184.8 0M187.4 0A187.4 187.4 0 1 0 -187.4 0A187.4 187.4 0 1 0 187.4 0M189.2 0A189.2 189.2 0 1 0 -189.2 0A189.2 189.2 0 1 0 189.2 0M191.2 0A191.2 191.2 0 1 0 -191.2 0A191.2 191.2 0 1 0 191.2 0M193 0A193 193 0 1 0 -193 0A193 193 0 1 0 193 0" fill="none" stroke="#fff" stroke-opacity=".055" stroke-width=".8"/>
+            <g fill="none" stroke="#030304" stroke-width="2.6"><circle r="99"/><circle r="127"/><circle r="152"/><circle r="175"/></g>
+            <path d="M78.9 -28.7A84 84 0 0 1 79.9 26.0M-96.1 55.5A111 111 0 0 1 -102.9 -41.6M106.5 89.3A139 139 0 0 1 47.5 130.6M-124.9 -104.8A163 163 0 0 1 -11.4 -162.6M-16.2 185.3A186 186 0 0 1 -117.1 144.5M21.0 -119.2A121 121 0 0 1 67.7 -100.3" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.2" stroke-linecap="round"/>
+            <circle r="71" fill="#050507"/>
+            <circle r="64" fill="url(#vibe-paper)"/>
+            <path d="M-61.8 16h123.6a64 64 0 0 1 -6.5 15h-110.6a64 64 0 0 1 -6.5 -15Z" fill="#f6af43"/>
+            <circle r="60" fill="none" stroke="#070b33" stroke-opacity=".3"/>
+            <text class="vibe__rim"><textPath href="#vibe-arc" startOffset="2">LEON PANG ✦ SIDE A ✦ STEREO ✦ 33⅓ RPM ✦</textPath></text>
+            <text class="vibe__side" x="0" y="27.4" text-anchor="middle">NOW SPINNING</text>
+            <circle r="5" fill="#050507"/>
+            <circle r="5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+          </svg>
+          <span class="vibe__gloss"></span>
+        </button>
+        <svg class="vibe__deck" viewBox="0 0 1920 1080" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="vibe-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f5f8"/><stop offset=".55" stop-color="#b9bfc9"/><stop offset="1" stop-color="#7c8390"/></linearGradient>
+            <!-- Wood, its grain running from left to right -->
+            <filter id="vibe-wood" x="-.05" y="-.1" width="1.1" height="1.35" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.003 0.075" numOctaves="4" seed="7" result="grain"/>
+              <feColorMatrix in="grain" values="0.5 0 0 0 -0.07  0.28 0 0 0 -0.04  0.12 0 0 0 -0.025  0 0 0 0 1" result="wood"/>
+              <feComposite in="wood" in2="SourceGraphic" operator="in" result="sign"/>
+              <feDropShadow dx="0" dy="7" stdDeviation="7" flood-opacity=".5"/>
+            </filter>
+          </defs>
+          <!-- Tonearm: pivot, counterweight, arm and headshell -->
+          <g transform="translate(312.0 1055.5) rotate(225.9)"><rect x="-15" y="-13" width="30" height="26" rx="5" fill="#3a404d" stroke="#1a1d24" stroke-width="2"/><rect x="-11" y="-13" width="4" height="26" fill="#fff" fill-opacity=".18"/></g>
+          <circle cx="284.2" cy="1026.8" r="30" fill="#161a24" stroke="#2c3242" stroke-width="2"/>
+          <circle cx="284.2" cy="1026.8" r="17" fill="url(#vibe-steel)"/>
+          <path d="M284.2 1026.8L130.9 868.5Q115.6 852.7 136.9 847.2L234.5 822.2" fill="none" stroke="#1a1d24" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M284.2 1026.8L130.9 868.5Q115.6 852.7 136.9 847.2L234.5 822.2" fill="none" stroke="url(#vibe-steel)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M284.2 1026.8L130.9 868.5Q115.6 852.7 136.9 847.2L234.5 822.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1 -1)"/>
+          <circle cx="284.2" cy="1026.8" r="7" fill="#2a2f3a"/>
+          <g transform="translate(263.6 814.7) rotate(-14.4)">
+            <path d="M-36 -9h36l6 4v10l-6 4h-36Z" fill="#262b36" stroke="#14171e" stroke-width="1.5"/>
+            <path d="M-24 -9l-7 -14" stroke="#b9bfc9" stroke-width="3" stroke-linecap="round"/>
+            <rect x="-16" y="-6" width="16" height="12" rx="2" fill="#e2b56b"/>
+          </g>
+          <!-- The sign, in front of the vinyl; it blocks hover where it covers it -->
+          <path class="vibe__sign" d="M136.3 613.4H581.1L477.8 717.9H136.3Z" fill="#2c1809" filter="url(#vibe-wood)"/>
+          <text class="vibe__hint vibe__hint--hover" x="153.7" y="647.2">Hover over the vinyl to see which song or album</text>
+          <text class="vibe__hint vibe__hint--tap" x="153.7" y="647.2">Tap the vinyl to see which song or album</text>
+          <text class="vibe__head" x="155" y="699.4">I AM VIBING TO</text>
+        </svg>
+        <a class="vibe__cloud" id="vibe-cloud" href="https://music.youtube.com/watch?v=cERuBdnJyWQ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 412 160" aria-hidden="true" focusable="false">
+            <path class="vibe__puff" d="M0 72C0 68 2 65 4 62C6 59 9 56 11 54C14 52 16 52 19 50C22 48 24 43 27 40C29 36 32 33 34 30C37 27 39 25 42 22C44 20 47 18 50 16C52 15 55 13 57 12C60 11 62 9 65 8C67 7 70 6 72 5C75 4 77 4 80 3C82 3 85 2 88 3C90 3 93 4 95 5C98 6 100 8 103 9C105 11 108 14 110 15C113 17 116 18 118 19C120 20 123 20 126 20C128 20 131 20 133 20C136 19 138 18 141 17C143 16 146 15 148 14C151 13 154 12 156 11C159 10 161 9 164 8C166 7 169 6 171 5C174 5 176 4 179 3C182 2 184 2 186 1C189 1 192 0 194 0C197 1 199 1 202 2C204 2 207 3 209 4C212 5 214 6 217 8C220 9 222 11 225 13C227 15 230 19 232 21C235 23 237 25 240 26C242 27 245 28 247 28C250 29 252 29 255 29C258 29 260 29 263 28C265 28 268 27 270 27C273 26 275 25 278 24C280 24 283 23 286 23C288 22 291 22 293 22C296 22 298 22 301 22C303 22 306 22 308 23C311 24 313 25 316 26C318 28 321 29 324 32C326 34 329 39 331 42C334 45 336 48 339 50C341 51 344 50 346 51C349 52 352 52 354 53C357 54 359 56 362 57C364 58 367 59 369 60C372 61 374 62 377 63C379 64 382 66 384 67C387 69 390 71 392 74C395 77 397 77 400 83C403 90 410 104 410 114C410 123 403 133 400 138C397 143 395 142 392 143C390 145 387 146 384 147C382 149 379 149 377 150C374 151 372 152 369 153C367 154 364 154 362 154C359 155 357 155 354 156C352 156 349 156 346 157C344 157 341 157 339 157C336 157 334 157 331 157C329 156 326 156 324 156C321 156 318 155 316 155C313 154 311 154 308 153C306 153 303 152 301 151C298 150 296 149 293 147C291 146 288 144 286 143C283 142 280 140 278 139C275 137 273 135 270 134C268 133 265 132 263 132C260 132 258 134 255 136C252 138 250 140 247 141C245 143 242 144 240 146C237 147 235 148 232 150C230 151 227 152 225 152C222 153 220 154 217 154C214 155 212 156 209 156C207 156 204 157 202 157C199 158 197 158 194 158C192 158 189 158 186 158C184 157 182 157 179 156C176 155 174 154 171 152C169 151 166 149 164 147C161 146 159 143 156 141C154 139 151 137 148 135C146 133 143 131 141 129C138 128 136 127 133 127C131 126 128 126 126 126C123 126 120 126 118 127C116 128 113 130 110 131C108 132 105 134 103 135C100 136 98 138 95 139C93 140 90 141 88 141C85 142 82 143 80 143C77 144 75 144 72 144C70 144 67 145 65 145C62 145 60 144 57 144C55 143 52 143 50 142C47 141 44 140 42 139C39 137 37 136 34 134C32 132 29 131 27 128C24 125 22 122 19 117C16 112 14 105 11 101C9 96 6 93 4 88C2 83 0 76 0 72Z"/>
+            <text class="vibe__song" x="40" y="73.4">Burn the Sky</text>
+            <text class="vibe__artist" x="134" y="108.8">Casey Edwards, Ollie Swift</text>
+          </svg>
+          <span class="sr-only">Burn the Sky by Casey Edwards and Ollie Swift, on YouTube Music (opens in a new tab)</span>
+        </a>
+        <span class="vibe__yt" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="24" r="24" fill="#f00"/><circle cx="24" cy="24" r="12.6" fill="none" stroke="#fff" stroke-width="2.3"/><path d="M20.6 18.4v11.2l9.4-5.6Z" fill="#fff"/></svg></span>
+      </div>
     </section>
 
     <!-- Currently listening (data/music.json) -->

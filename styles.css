@@ -81,13 +81,13 @@
 }
 @supports (height: 100svh) { :root { --H: 100svh; } }
 /* Wide screens: same breakpoint as the wide stage layout below. The whole
-   composition (the sketch with the name and roles on its left) is centred, so
-   the sketch sits 86 units left of centre; it moves left when the screen is too
-   narrow for the ball. */
+   composition (the record player, the name and roles, the sketch and the ball)
+   is centred, so the sketch's x 922 sits in the middle of the screen; it moves
+   left when the screen is too narrow for the ball. */
 @media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
   :root {
-    --u: min(calc(var(--H) / 1080), calc(100vw / 1450));
-    --mx: max(calc(50vw - 620 * var(--u)), calc(4vw + 64 * var(--u)));
+    --u: min(calc(var(--H) / 1080), calc(100vw / 1780));
+    --mx: max(calc(50vw - 744 * var(--u)), calc(4vw + 64 * var(--u)));
     --my: calc(167 * var(--u));
   }
 }
@@ -506,6 +506,116 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
     width: calc(575 * var(--u));
     margin: 0;
   }
+}
+
+/* ───────── Record player ─────────
+   Wide screens only for now: a record player left of the band, where Leon drew
+   it, in sketch units. The vinyl turns at 33 1/3 rpm (and stops off screen);
+   its gloss stays still. The wooden sign is in front of the vinyl, and hovering
+   the sign does nothing. Hovering or focusing the vinyl (vibe.js) brings the
+   cloud with the song in out of thin air; the cloud links to YouTube Music, and
+   over it a small YouTube Music icon follows the pointer. On touch screens a
+   tap on the vinyl shows or hides the cloud, which then shows the icon. */
+.vibe { display: none; }
+@keyframes vibe-spin { to { transform: rotate(1turn); } }
+@media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
+  .vibe {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    left: var(--bx);
+    top: var(--by);
+    width: calc(1920 * var(--u));
+    height: calc(1080 * var(--u));
+    pointer-events: none;
+  }
+  .vibe__disc {
+    position: absolute;
+    left: calc(168.9 * var(--u));
+    top: calc(625.4 * var(--u));
+    width: calc(402.4 * var(--u));
+    height: calc(402.4 * var(--u));
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #09090c;
+    box-shadow: 0 calc(14 * var(--u)) calc(38 * var(--u)) rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .vibe__disc:focus-visible { outline: 3px solid var(--cyan); outline-offset: 6px; }
+  .vibe__spin { display: block; width: 100%; height: 100%; animation: vibe-spin 1.8s linear infinite; will-change: transform; }
+  .vibe.is-away .vibe__spin { animation-play-state: paused; }
+  .vibe__rim { font: 600 9.6px var(--font); letter-spacing: 0.06em; fill: var(--bg); }
+  .vibe__side { font: 700 9px var(--font); letter-spacing: 0.12em; fill: var(--bg); }
+  /* Light on the grooves: two soft wedges that stay where they are */
+  .vibe__gloss {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: conic-gradient(from -75deg,
+      transparent 0deg, rgba(255, 255, 255, 0.05) 14deg, rgba(255, 255, 255, 0.16) 26deg, rgba(255, 255, 255, 0.05) 38deg, transparent 52deg,
+      transparent 180deg, rgba(255, 255, 255, 0.04) 194deg, rgba(255, 255, 255, 0.12) 206deg, rgba(255, 255, 255, 0.04) 218deg, transparent 232deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 35.5%, #000 37%, #000 98.5%, transparent 99.5%);
+    mask: radial-gradient(closest-side, transparent 35.5%, #000 37%, #000 98.5%, transparent 99.5%);
+  }
+  .vibe__deck { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .vibe__sign { pointer-events: visiblePainted; }
+  .vibe__hint { font: 500 17.2px var(--font); fill: #d4d2cf; }
+  .vibe__head { font: 700 47px var(--font); fill: #d4d2cf; }
+  .vibe__hint--tap { display: none; }
+  .vibe__cloud {
+    position: absolute;
+    left: calc(370.1 * var(--u));
+    top: calc(884.3 * var(--u));
+    width: calc(412 * var(--u));
+    height: calc(160 * var(--u));
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(calc(18 * var(--u)));
+    transform: translate(calc(-30 * var(--u)), calc(-40 * var(--u))) scale(0.5);
+    transform-origin: 20% 10%;
+    transition: opacity 0.3s ease, filter 0.4s ease, transform 0.4s ease, visibility 0s 0.4s;
+  }
+  .vibe.is-on .vibe__cloud {
+    visibility: visible;
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+    transition: opacity 0.35s ease, filter 0.5s ease, transform 0.55s cubic-bezier(0.25, 1.35, 0.5, 1), visibility 0s;
+  }
+  .vibe__cloud svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .vibe__puff { fill: #a3a3a3; pointer-events: visiblePainted; }
+  .vibe__cloud:focus-visible { outline: none; }
+  .vibe__cloud:focus-visible .vibe__puff { stroke: var(--cyan); stroke-width: 3; }
+  .vibe__song { font: 400 44px var(--display); fill: #333; pointer-events: none; }
+  .vibe__artist { font: 400 21px var(--font); fill: #642406; pointer-events: none; }
+  /* The YouTube Music icon, above the pointer while it is on the cloud */
+  .vibe__yt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 30;
+    width: calc(46 * var(--u));
+    height: calc(46 * var(--u));
+    margin: calc(-60 * var(--u)) 0 0 calc(-23 * var(--u));
+    pointer-events: none;
+  }
+  .vibe__yt svg { display: block; width: 100%; height: 100%; opacity: 0; transform: scale(0.4); transition: opacity 0.15s ease, transform 0.2s ease; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4)); }
+  .vibe__yt.is-near svg { opacity: 1; transform: none; }
+}
+@media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) and (hover: none) {
+  .vibe__hint--hover { display: none; }
+  .vibe__hint--tap { display: inline; }
+  .vibe__yt { position: absolute; left: calc(707 * var(--u)); top: calc(921 * var(--u)); margin: 0; }
+  .vibe.is-on .vibe__yt svg { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vibe__spin { animation: none; }
+  .vibe__cloud, .vibe.is-on .vibe__cloud { filter: none; transform: none; transition: opacity 0.2s ease, visibility 0s 0.2s; }
+  .vibe.is-on .vibe__cloud { transition: opacity 0.2s ease, visibility 0s; }
 }
 
 /* ───────── Simple page header (Music, Manifest) ───────── */
