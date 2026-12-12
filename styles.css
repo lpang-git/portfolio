@@ -36,15 +36,14 @@
   --orange: #f6af43;
   --amber: #ffac18; /* the gold of the role tiles, as drawn */
   --white: #fefbf6;
-  /* The Present day block, as Leon drew it */
+  /* The Present day block, Leon's colours */
   --block: #040724;
-  --block-edge: #551860;
+  --block-edge: #55185f;
   --neon-magenta: #b700d3;
   --neon-yellow: #e8ff3c;
   --neon-pink: #ea64fe;
-  --mint: #47f9c1;
-  --teal-bright: #43d7a9;
-  --teal: #3cbea5;
+  --mint: #48ffc4;
+  --teal: #45dcac;
   --muted: #aab3db;
   --text: var(--white);
   --glow: rgba(55, 255, 244, 0.45);
@@ -429,7 +428,7 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .now__title { left: calc(66.6 * var(--s)); top: calc(106.6 * var(--s)); font: 400 calc(31.3 * var(--s))/1 var(--display); color: var(--mint); }
 .now__place { left: calc(82.7 * var(--s)); top: calc(143.5 * var(--s)); font: 400 calc(25.3 * var(--s))/1 var(--font); color: var(--neon-yellow); }
 .now__job { left: calc(63.1 * var(--s)); top: calc(185.2 * var(--s)); font: 400 calc(22 * var(--s))/1 var(--font); color: var(--teal); }
-.now__job b { font-weight: 700; color: var(--teal-bright); }
+.now__job b { font-weight: 700; }
 
 /* Wide screens: the sketch as drawn, with the job tile in the free space at
    the bottom middle. */

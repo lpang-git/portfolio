@@ -24,6 +24,13 @@ Colours are in `:root` at the top of `styles.css`:
 | `--cyan-soft` | `#9bfff9` | "Leon", links, chips |
 | `--orange` | `#f6af43` | "Pang", highlights |
 | `--gold` | `#e2b56b` | Menu labels, toolkit labels, faint numbers |
+| `--block` | `#040724` | Present Day block face |
+| `--block-edge` | `#55185f` | Present Day block outline and depth |
+| `--neon-magenta` | `#b700d3` | Present Day neon stripes |
+| `--neon-yellow` | `#e8ff3c` | Present Day neon stripes, start date, place, pin |
+| `--neon-pink` | `#ea64fe` | "Present day" heading |
+| `--mint` | `#48ffc4` | Present Day job title |
+| `--teal` | `#45dcac` | Present Day employer line |
 
 The opening screen (the "stage" in `index.html` and `styles.css`) is Leon's sketch: the band, photo ring and skyline were traced from his Procreate layers into SVG, in the sketch's 1920 × 1080 units. The whole thing scales with the screen and is placed so that the band's notch sits around the menu ball. Wide screens get the sketch as drawn, placed so that the whole composition (the sketch with the name and roles on its left) is centred (`--mx` in `styles.css`), with the Present Day block (Leon's current job) under the photo, growing with the art; phones and portrait tablets use a 390 × 664 layout scaled to the screen (`--ps` in `styles.css`), after Leon's mockup: the photo and the whole skyline fill the top (golden ratio), with the art turned 15° back so the band runs high and the photo moved off the band's corner to sit upright under the skyline; the name sits on the left across the middle of the screen ("Pang" tucked under the L of "Leon"), the roles on the right, tilted up, and all of it fits on the first screen. Positions are in that layout's pixels in the phone block of `styles.css` (`--y` is a line's middle). The menu ball is a plain corner button there, and the band's notch is filled in. A metal shine runs along the cyan edges (band, ring, ball, shards), and neon stripes in magenta and yellow run round the edges of the Present Day block (`.now__run` in `styles.css`); both stop for visitors who have reduced motion turned on.
 
