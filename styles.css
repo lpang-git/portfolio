@@ -128,13 +128,11 @@ body::before {
 .currents { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; contain: strict; }
 /* The finished lines, all in one still drawing */
 .currents__lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; stroke: var(--white); stroke-opacity: 0.3; }
-/* A tear rips down from the top, or up from the bottom (flipped). Its line
-   and its glowing tip each sit in a window that the script slides along it. */
+/* A tear rips down from the top, or up from the bottom (flipped): one drawing
+   of the line with its glowing tip at the front, slid along by the script. */
 .tear { position: absolute; top: 0; width: 24px; }
 .tear--up { top: auto; bottom: 0; transform: scaleY(-1); }
-.tear__win { position: absolute; top: 0; left: 0; width: 100%; overflow: hidden; will-change: transform; }
-.tear__win > svg { display: block; overflow: visible; fill: none; stroke: var(--white); stroke-linecap: round; stroke-linejoin: round; will-change: transform; }
-.tear__tip { -webkit-mask-image: linear-gradient(transparent, #000 80%); mask-image: linear-gradient(transparent, #000 80%); }
+.tear > svg { display: block; overflow: visible; fill: none; stroke: var(--white); stroke-linecap: round; will-change: transform; }
 
 a { color: var(--cyan-soft); }
 img, video { display: block; max-width: 100%; }
@@ -300,18 +298,29 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   flex-direction: column;
   align-items: flex-start;
   min-height: var(--H);
-  overflow: hidden;
 }
-/* The band runs on past the top and the bottom of the first screen (seen when
-   the page is pulled down on a phone or tablet, and below it on wide screens),
-   cut only at the screen's sides */
 @supports (overflow: clip) {
-  .stage { overflow-x: clip; overflow-y: visible; }
+  .stage { overflow-x: clip; }
+}
+/* The art sits in a frame that reaches a screen's height above and below the
+   stage and is cut only at the screen's sides, so the band runs on past the
+   first screen: above it when the page is pulled down on a phone or tablet,
+   below it on wide screens. The frame is its own layer (will-change), which
+   tablets also draw above the top of the page while it is pulled down. */
+.stage__band {
+  position: absolute;
+  top: -100vh;
+  bottom: -100vh;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
 }
 .stage__board {
   position: absolute;
   left: var(--bx);
-  top: var(--by);
+  top: calc(var(--by) + 100vh);   /* the frame starts a screen higher */
   width: calc(1920 * var(--u));
   height: calc(1080 * var(--u));
   pointer-events: none;
