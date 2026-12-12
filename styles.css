@@ -112,7 +112,7 @@ body {
    so nothing is blended while the page moves). It is as tall as the screen with
    a phone's address bar hidden (lvh), so no gap opens while scrolling. When the
    screen is wider than the photo, it loses mostly ground at the bottom. The
-   tears (backdrop.js) run over it. */
+   tears (backdrop.js) rip across it and stay as lines. */
 body::before {
   content: "";
   position: fixed;
@@ -126,7 +126,9 @@ body::before {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0.3 0 0 0 -0.16'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 180px 180px, url("assets/img/backdrop.jpg") 50% 28% / cover no-repeat, var(--bg-mist);
 }
 .currents { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; contain: strict; }
-/* A tear runs down from the top, or up from the bottom (flipped). Its line
+/* The finished lines, all in one still drawing */
+.currents__lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; stroke: var(--white); stroke-opacity: 0.3; }
+/* A tear rips down from the top, or up from the bottom (flipped). Its line
    and its glowing tip each sit in a window that the script slides along it. */
 .tear { position: absolute; top: 0; width: 24px; }
 .tear--up { top: auto; bottom: 0; transform: scaleY(-1); }
@@ -298,9 +300,13 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   flex-direction: column;
   align-items: flex-start;
   min-height: var(--H);
-  /* the photo ring's lowest point (turned art), plus a gap */
   overflow: hidden;
-  overflow: clip;
+}
+/* The band runs on past the top and the bottom of the first screen (seen when
+   the page is pulled down on a phone or tablet, and below it on wide screens),
+   cut only at the screen's sides */
+@supports (overflow: clip) {
+  .stage { overflow-x: clip; overflow-y: visible; }
 }
 .stage__board {
   position: absolute;
@@ -316,11 +322,12 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 .stage__art .cr, .shards .cr { fill: var(--white); }
 .stage__art .cy, .shards .cy { fill: var(--cyan); }
 
-/* Metal shine: a still, bright bar across the band's lower part, just above
-   the menu ball. It is clipped to the band's cyan edge, so only that edge
-   lights up. (It does not move: a moving shine made the browser redraw the
-   whole opening picture, photo included, on every frame.) */
-.glint { transform: translateY(930px); }
+/* Metal shine (.glint, in index.html): two still, bright bars, one across the
+   middle of the band's cyan edge below the photo and one across the cyan arc
+   right under the photo, each clipped to its cyan so only the cyan lights up.
+   The second moves with the photo on phones. (They do not move: a moving shine
+   made the browser redraw the whole opening picture, photo included, on every
+   frame.) */
 
 /* ───────── Ray text (rays.js) ─────────
    A line of text that points at a circle's centre and comes out of it: the
