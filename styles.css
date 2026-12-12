@@ -55,10 +55,12 @@
      menu ball are drawn in these units. Phones and portrait screens fit the
      turned art to the width, wide screens fit the sketch to the height. */
   --H: 100vh;
-  --u: max(0.45px, min(0.85px, calc((100vw - 20px) / 677), calc((var(--H) - 30px) / 991)));
-  /* Centre of the menu ball (nav.js), measured from the right and from the bottom */
-  --mx: calc(8px + 64 * var(--u));
-  --my: calc(8px + 64 * var(--u));
+  --u: max(0.26px, min(0.85px, calc((100vw - 36px) / 907), calc((var(--H) - 20px) / 1404)));
+  /* Centre of the menu ball (nav.js), measured from the right and from the bottom.
+     Phones: 20px in from the right; as high as the art puts it (the band starts
+     at the top left), but never closer than 20px to the bottom. */
+  --mx: calc(20px + 64 * var(--u));
+  --my: max(calc(20px + 64 * var(--u)), calc(var(--H) - 1340 * var(--u)));
 }
 @supports (height: 100svh) { :root { --H: 100svh; } }
 /* Wide screens: same breakpoint as the wide stage layout below. The sketch is
@@ -234,8 +236,9 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
    around the menu ball (nav.js). The name and the roles are text that fans out
    of the photo ring (Ray text below); the roles are links.
    Wide screens get the sketch as drawn. Phones and portrait screens turn the
-   art 17deg about the ball, so the band runs up the right side, and the name
-   and roles follow under the photo. */
+   art 5deg back about the ball and shrink it, so the band runs from the top
+   left to the right edge with the whole skyline in view, and the name and
+   roles follow under the photo. */
 .stage {
   --bx: calc(100% - var(--mx) - 1666 * var(--u));   /* sketch origin, from the left */
   --by: calc(var(--H) - var(--my) - 913 * var(--u)); /* sketch origin, from the top */
@@ -248,7 +251,7 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   align-items: flex-start;
   min-height: var(--H);
   /* the photo ring's lowest point (turned art), plus a gap */
-  padding: calc(var(--H) - var(--my) - 415 * var(--u) + 1.25rem) 1.25rem 2.5rem;
+  padding: calc(var(--H) - var(--my) - 229 * var(--u) + 1.25rem) 1.25rem 2.5rem;
   overflow: hidden;
   overflow: clip;
 }
@@ -260,7 +263,7 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
   height: calc(1080 * var(--u));
   pointer-events: none;
   transform-origin: calc(1666 * var(--u)) calc(913 * var(--u));
-  transform: rotate(17deg);
+  transform: rotate(-5deg);
 }
 .stage__art { display: block; width: 100%; height: 100%; overflow: visible; }
 .stage__art .cr, .shards .cr { fill: var(--white); }
@@ -348,6 +351,10 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 }
 .stage .ray--role { --k: calc(var(--u) * 1.3); }
 .stage .ray--leon, .stage .ray--pang { --k: calc(var(--u) * 1.1); height: calc(var(--size-out) * var(--k) * (var(--cap, 0.66) + 0.02)); }
+/* Phones only: "Pang" rises to the right, like "Leon" */
+@media not all and (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) {
+  .stage .ray--pang { transform: rotate(-8deg); transform-origin: 0 50%; }
+}
 
 /* Current job tile */
 .stage__now {
