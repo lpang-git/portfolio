@@ -105,7 +105,7 @@ const Rays = (() => {
     gamedev: {
       au: "13.8,89.1 105.7,58 96.1,53.1 108,46.4 -7.1,11.5",
       cy: "-7.2,79.3 105.8,80.9 74.9,26.9 -20,34.6",
-      cr: "-4,47.8 2,78.2 13.4,63.4 21.6,78.1 20.9,98.3 41.7,105.4 43.5,74.3 44.9,82.3 59,71.8 57.8,89.1 79.6,102.3 81.1,85.2 82.4,93.6 93.3,83.7 90,55.7 83.3,59.7 84.6,45 62.9,31.7 61.5,48 57.8,19.2 38.8,33.7 41.8,49.1 32.4,45.8 33.7,37.4 17.7,9.8 9.5,41 7.5,31.2",
+      cr: "-4.5,48.5 2.5,77.4 13.4,60.1 22.1,72.8 22,93.1 43,95.5 43.7,64 45.3,71.8 59.1,58 58.4,75.5 80.6,83.7 81.6,66.4 83.1,74.5 93.6,62.1 89.4,34.9 82.9,40.5 83.7,25.5 61.6,17.2 60.7,33.8 56.1,5.9 37.7,24.7 41.2,39.4 31.7,38.2 32.8,29.5 15.9,5.7 8.7,38.6 6.4,29.3",
     },
     blade1: "-5,20 100,35 116,50 100,65 -5,80 6,50",
     blade2: "-4,18 58,26 100,36 114,50 100,64 -4,82 8,52",
@@ -121,14 +121,17 @@ const Rays = (() => {
     });
   }
 
-  // A hovered role's pieces jump: each one every 60 to 80 ms or so to a new
+  // A hovered role's pieces twitch: all at once when the hover starts, then
+  // each on its own, now and then. A twitch is one to three quick jumps to a
   // random spot, sideways and down on the screen (--un and --re in styles.css
-  // undo the ray's slant), with a slight tilt. This is done here rather than
-  // with a CSS animation so that the browser draws the shapes afresh at every
-  // jump: an animated transform is moved around as a picture, and its edges
-  // come out soft. Per piece, gold, cyan, cream: furthest sideways and down
-  // (sketch units) and the beat (ms).
+  // undo the ray's slant), with a slight tilt; then the piece snaps back to
+  // where it was drawn and rests for a while (CALM, ms). This is done here
+  // rather than with a CSS animation so that the browser draws the shapes
+  // afresh at every jump: an animated transform is moved around as a picture,
+  // and its edges come out soft. Per piece, gold, cyan, cream: furthest
+  // sideways and down (sketch units) and how long a jump holds (ms).
   const JUMP = [[14, 16, 80], [12, 13, 70], [8, 9, 60]];
+  const CALM = [900, 2600];
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   function jumps(ray) {
     const pieces = [...ray.querySelectorAll(":scope > .rs")];
@@ -138,12 +141,16 @@ const Rays = (() => {
       if (timers.size || still.matches || getComputedStyle(pieces[0]).display === "none") return;
       pieces.forEach((svg, i) => {
         const [side, down, ms] = JUMP[i];
-        const jump = () => {
+        const twitch = (jumps) => {
           const x = (Math.random() * 2 - 1) * side, y = Math.random() * down, r = Math.random() * 4 - 2;
           svg.style.transform = `rotate(var(--un)) translate(calc(${x.toFixed(1)} * var(--k)), calc(${y.toFixed(1)} * var(--k))) rotate(var(--re)) rotate(${r.toFixed(1)}deg)`;
-          timers.set(svg, setTimeout(jump, ms * (0.8 + Math.random() * 0.4)));
+          timers.set(svg, setTimeout(() => (jumps > 1 ? twitch(jumps - 1) : rest()), ms * (0.8 + Math.random() * 0.4)));
         };
-        jump();
+        const rest = () => {
+          svg.style.removeProperty("transform");
+          timers.set(svg, setTimeout(() => twitch(1 + Math.floor(Math.random() * 3)), CALM[0] + Math.random() * (CALM[1] - CALM[0])));
+        };
+        twitch(2);
       });
     };
     const stop = () => {

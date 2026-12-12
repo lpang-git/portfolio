@@ -860,8 +860,8 @@ body.shards-open { overflow: hidden; }
    Each menu label lies along its shard (`fit` in nav.js), gold with a navy
    edge so it reads on the cream shard and on the dark page alike.
    Hovering a role brings out its tile (rays.js): a gold, a cyan and a cream
-   piece on top of each other, each jumping sideways and down on its own
-   beat, like the tile is charged. The menu has two looks to compare: "a" keeps its shards,
+   piece on top of each other, each now and then jumping sideways and down,
+   like the tile is charged. The menu has two looks to compare: "a" keeps its shards,
    which flicker the same way with a gold copy under them on hover; "b"
    (?menu=b) shows no shards until a label is hovered, then a tile like the
    roles'. */
