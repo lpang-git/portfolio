@@ -17,10 +17,10 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/sedgwick-ave-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261212-22">
-  <script src="main.js?v=20261212-22" defer></script>
-  <script src="rays.js?v=20261212-22" defer></script>
-  <script src="nav.js?v=20261212-22" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261212-23">
+  <script src="main.js?v=20261212-23" defer></script>
+  <script src="rays.js?v=20261212-23" defer></script>
+  <script src="nav.js?v=20261212-23" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -83,20 +83,30 @@
         <svg class="now__art" viewBox="-40 -15 575 265" aria-hidden="true" focusable="false">
           <defs>
             <filter id="now-neon" x="-10%" y="-20%" width="120%" height="140%">
-              <feGaussianBlur stdDeviation="2.5" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              <feGaussianBlur stdDeviation="2.4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
+            <linearGradient id="now-fade" gradientUnits="userSpaceOnUse" x1="0" y1="226" x2="0" y2="340">
+              <stop class="now__fade-top" offset="0"/>
+              <stop class="now__fade-end" offset="1"/>
+            </linearGradient>
           </defs>
-          <path class="now__face" d="M0 -1H310V33H521V210H0Z"/>
-          <path class="now__line" d="M0 -1H310V33H521V210H0ZM0 210L-26 236M0 -1L-26 25V236H495L521 210"/>
-          <g class="now__neon" filter="url(#now-neon)">
-            <path class="now__run now__run--1" pathLength="100" d="M0 -1H310V33H521V210H0Z"/>
-            <path class="now__run now__run--2" pathLength="100" d="M0 -1H310V33H521V210H0Z"/>
-            <path class="now__run now__run--3" pathLength="100" d="M0 -1H310V33H521V210L495 236H-26V25Z"/>
-            <path class="now__run now__run--4" pathLength="100" d="M0 -1H310V33H521V210L495 236H-26V25Z"/>
+          <!-- Circuit traces on the board the block rises from, running out from under it -->
+          <g class="now__traces" stroke="url(#now-fade)">
+            <path d="M-12 226V262L-32 282V318M4 226V272L-8 284V300M20 226V296M64 226V252L96 284V340M74 226V246L106 278V306M84 226V240L116 272V292M150 226V298M186 226V256L166 276V340M226 226V266H260M296 226V264L276 284V340M306 226V258L286 278V318M316 226V252L296 272V300M326 226V246L306 266V284M372 226V290M412 226V250L436 274V312M452 226V262L470 280H508M505 215L530 240V300M-16 100H-44M-16 140H-52L-66 154V196M-16 178H-42V214"/>
+            <circle cx="-32" cy="321.2" r="3.2"/><circle cx="-8" cy="303.2" r="3.2"/><circle cx="20" cy="299.2" r="3.2"/><circle cx="106" cy="309.2" r="3.2"/><circle cx="116" cy="295.2" r="3.2"/><circle cx="150" cy="301.2" r="3.2"/><circle cx="150" cy="301.2" r="6.7"/><circle cx="263.2" cy="266" r="3.2"/><circle cx="286" cy="321.2" r="3.2"/><circle cx="296" cy="303.2" r="3.2"/><circle class="now__via" cx="306" cy="285.9" r="1.9"/><circle cx="372" cy="293.2" r="3.2"/><circle cx="436" cy="315.2" r="3.2"/><circle cx="511.2" cy="280" r="3.2"/><circle cx="530" cy="303.2" r="3.2"/><circle cx="-47.2" cy="100" r="3.2"/><circle cx="-66" cy="199.2" r="3.2"/><circle cx="-42" cy="217.2" r="3.2"/>
           </g>
-          <path class="now__pin" d="M33.6 149.3C29 142 27.1 136.5 27.1 131a6.5 6.5 0 0 1 13 0c0 5.5-1.9 11-6.5 18.3Z"/>
-          <circle class="now__pin-dot" cx="33.6" cy="130.8" r="2.3"/>
+          <path class="now__face" d="M0 -1H310V33H521V210L495 236H-26V25Z"/>
+          <path class="now__line" d="M0 -1H310V33H521V210H0ZM0 210L-26 236M0 -1L-26 25V236H495L521 210"/>
+          <!-- Neon: one run round the top face, one along the block's lower and left sides -->
+          <g class="now__neon" filter="url(#now-neon)">
+            <path class="now__run now__run--face now__run--m" pathLength="100" d="M0 -1H310V33H521V210H0Z"/>
+            <path class="now__run now__run--face now__run--y" pathLength="100" d="M0 -1H310V33H521V210H0Z"/>
+            <path class="now__run now__run--side now__run--m" pathLength="100" d="M521 210L495 236H-26V25L0 -1"/>
+            <path class="now__run now__run--side now__run--y" pathLength="100" d="M521 210L495 236H-26V25L0 -1"/>
+          </g>
+          <path class="now__pin" d="M33.6 156.3C29 149 27.1 143.5 27.1 138a6.5 6.5 0 0 1 13 0c0 5.5-1.9 11-6.5 18.3Z"/>
+          <circle class="now__pin-dot" cx="33.6" cy="137.8" r="2.3"/>
         </svg>
         <span class="now__tag">Present day</span>
         <span class="now__since">since Dec 2026</span>

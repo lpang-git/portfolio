@@ -44,6 +44,10 @@
   --neon-pink: #ea64fe;
   --mint: #48ffc4;
   --teal: #45dcac;
+  /* Menu labels on a clicked shard (nav.js) */
+  --violet-dark: #1d0953;
+  --pink-pale: #ffd1ea;
+  --crimson-dark: #3b0713;
   --muted: #aab3db;
   --text: var(--white);
   --glow: rgba(55, 255, 244, 0.45);
@@ -411,22 +415,33 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .stage__now:hover, .stage__now:focus-visible { transform: rotate(-8.5deg) translate(4px, -3px); }
 .now__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .now__face { fill: var(--block); }
-.now__line { fill: none; stroke: var(--block-edge); stroke-width: 10.9; stroke-linejoin: round; stroke-linecap: round; }
-/* Neon stripes: dashes on the block's two outlines, moving round them.
-   pathLength="100" makes each dash pattern add up to one trip round. */
-.now__run { fill: none; stroke-width: 11.5; stroke-linecap: round; stroke-linejoin: round; animation: now-run 2.6s linear infinite; }
-.now__run--1 { stroke: var(--neon-magenta); stroke-dasharray: 8 22 4 31 10 25; }
-.now__run--2 { stroke: var(--neon-yellow); stroke-dasharray: 3 27 6 41 2 21; }
-.now__run--3 { stroke: var(--neon-magenta); stroke-dasharray: 6 30 9 24 4 27; animation-duration: 3s; }
-.now__run--4 { stroke: var(--neon-yellow); stroke-dasharray: 4 35 3 26 5 27; animation-duration: 3s; }
-@keyframes now-run { to { stroke-dashoffset: -100; } }
+.now__line { fill: none; stroke: var(--block-edge); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+/* Circuit traces under the block, fading out away from it */
+.now__traces { fill: none; stroke-width: 1.4; stroke-linejoin: round; }
+.now__traces .now__via { fill: var(--block-edge); stroke: none; }
+.now__fade-top { stop-color: var(--neon-magenta); stop-opacity: 0.55; }
+.now__fade-end { stop-color: var(--block-edge); stop-opacity: 0; }
+/* Neon stripes: magenta and yellow dashes moving round the top face, and
+   along the lower and left sides, at the same speed (about 400 units a
+   second). pathLength="100" makes each pattern one trip; the yellow pattern
+   starts in the magenta one's gaps (its offset and delay), so they never meet. */
+.now__run { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; animation: now-run linear infinite; }
+.now__run--m { stroke: var(--neon-magenta); }
+.now__run--y { stroke: var(--neon-yellow); }
+.now__run--face { animation-duration: 3.6s; }
+.now__run--face.now__run--m { stroke-dasharray: 6 19 3 25 8 22 4 13; }
+.now__run--face.now__run--y { stroke-dasharray: 4 19 7 25 3 42; stroke-dashoffset: -9; animation-delay: -0.324s; }
+.now__run--side { animation-duration: 1.98s; }
+.now__run--side.now__run--m { stroke-dasharray: 10 40 5 45; }
+.now__run--side.now__run--y { stroke-dasharray: 7 41 12 40; stroke-dashoffset: -16; animation-delay: -0.317s; }
+@keyframes now-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 .now__pin { fill: none; stroke: var(--neon-yellow); stroke-width: 2.6; stroke-linejoin: round; }
 .now__pin-dot { fill: var(--neon-yellow); }
 .stage__now > span { position: absolute; white-space: nowrap; line-height: 1; }
 .now__tag { left: calc(65.2 * var(--s)); top: calc(37.2 * var(--s)); font: 700 calc(43 * var(--s))/1 var(--label); text-transform: uppercase; color: var(--neon-pink); }
 .now__since { left: calc(382 * var(--s)); top: calc(67.4 * var(--s)); font: 400 calc(23.2 * var(--s))/1 var(--font); color: var(--neon-yellow); }
 .now__title { left: calc(66.6 * var(--s)); top: calc(106.6 * var(--s)); font: 400 calc(31.3 * var(--s))/1 var(--display); color: var(--mint); }
-.now__place { left: calc(82.7 * var(--s)); top: calc(143.5 * var(--s)); font: 400 calc(25.3 * var(--s))/1 var(--font); color: var(--neon-yellow); }
+.now__place { left: calc(89.2 * var(--s)); top: calc(150.5 * var(--s)); font: 400 calc(25.3 * var(--s))/1 var(--font); color: var(--neon-yellow); }
 .now__job { left: calc(63.1 * var(--s)); top: calc(185.2 * var(--s)); font: 400 calc(22 * var(--s))/1 var(--font); color: var(--teal); }
 .now__job b { font-weight: 700; }
 
@@ -837,11 +852,21 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .shard:focus-visible .hit { stroke: var(--cyan-soft); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 /* nav.js sets the phone values (--a0, --so0, --si0) and the desktop ones (--fa, --fso, --fsi) */
 .ray--menu { --r0: 90; --a: var(--a0); --size-out: var(--so0); --size-in: var(--si0); font: var(--menu-font); color: var(--gold); text-transform: uppercase; }
-.shard .sh { display: none; }
 .shard .au { fill: var(--amber); }
 .shard .ray__l { pointer-events: auto; }
+/* A clicked shard turns into the shape Leon drew for its page (nav.js), in the
+   page's colour (--tone) and glowing; its shades fade and its label turns
+   --ink, edged in the page's colour so letters past the shape still read. */
+.shard .cr { transition: fill 0.3s; }
+.shard .sh { transition: opacity 0.25s; }
+.ray--menu { transition: color 0.3s; }
+.shard.is-picked .cr { fill: var(--tone); }
+.shard.is-picked .sh { opacity: 0; }
+.shard.is-picked .shard__art { filter: drop-shadow(0 0 calc(5 * var(--u)) var(--tone)) drop-shadow(0 0 calc(14 * var(--u)) var(--tone)); }
+.shard.is-picked .ray--menu { color: var(--ink); }
+.shard.is-picked .ray--menu :is(.ray__l, .ray__text) { text-shadow: -0.03em 0 var(--tone), 0.03em 0 var(--tone), 0 -0.03em var(--tone), 0 0.03em var(--tone); }
 
-/* The metal shine runs out along each shard's cyan edge as the menu opens, and again on hover */
+/* The metal shine runs out along each shard's cyan shade as the menu opens, and again on hover */
 .shard__glint { transform: translateX(420px); }
 .shards.is-open .shard__glint { animation: shard-glint 0.8s ease-out calc(0.2s + var(--i) * 0.08s) both; }
 .shards.is-open .shard:hover .shard__glint, .shards.is-open .shard:focus-visible .shard__glint { animation: shard-glint-again 0.7s ease-out both; }
@@ -851,10 +876,8 @@ body.shards-open { overflow: hidden; }
 
 /* ───────── Desktop: menu labels along their shards, and ray shards ─────────
    Each menu label lies along its shard (`fit` in nav.js), gold with a navy
-   edge so it reads on the cream shard and on the dark page alike. Above each
-   shard peek a cyan and a gold copy of it, like shades (nav.js). Hovering a
-   shard makes it glow in its page's colour; clicking it turns it into that
-   page's shape (nav.js).
+   edge so it reads on the cream shard and on the dark page alike. Hovering a
+   shard makes it glow in its page's colour.
    Hovering a role brings out its tile (rays.js): a gold, a cyan and a cream
    piece on top of each other, which jump sideways and down now and then,
    like the tile is charged. */
@@ -870,17 +893,6 @@ body.shards-open { overflow: hidden; }
   .ray--menu .ray__l, .ray--menu:not(.is-split) .ray__text {
     text-shadow: -0.03em 0 var(--bg), 0.03em 0 var(--bg), 0 -0.03em var(--bg), 0 0.03em var(--bg), 0.07em 0.08em 0 var(--bg);
   }
-  .shard .sh { display: inline; }
-  .shard .sh-edge { display: none; }
-  /* A clicked shard turns into its page's shape and colour (nav.js); its
-     shades fade, and the label shows through it inverted: gold over cyan
-     reads pink, over gold dark violet, over cream dark blue. */
-  .shard .cr { transition: fill 0.3s; }
-  .shard.is-picked .cr { fill: var(--tone); }
-  .shard .sh { transition: opacity 0.25s; }
-  .shard.is-picked .sh { opacity: 0; }
-  .shard.is-picked .ray--menu { mix-blend-mode: difference; }
-  .shard.is-picked .ray--menu .ray__l, .shard.is-picked .ray--menu:not(.is-split) .ray__text { text-shadow: none; }
 }
 @media (min-width: 900px) and (min-height: 520px) and (min-aspect-ratio: 11/10) and (hover: hover) {
   .rs {
