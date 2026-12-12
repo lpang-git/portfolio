@@ -1,0 +1,7 @@
+Johnnycyanide (johnnycyanide-regular.ttf)
+Designer: reddogf13
+Source: https://www.1001fonts.com/johnnycyanide-font.html
+License: Creative Commons Attribution-NoDerivs 3.0 (CC BY-ND 3.0)
+         https://creativecommons.org/licenses/by-nd/3.0/
+
+The font file is included unchanged. The credit appears in the footer of index.html.

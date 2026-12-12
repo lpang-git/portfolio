@@ -9,6 +9,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* The name. Johnnycyanide by reddogf13, CC BY-ND 3.0: credited in the footer; the file must stay unchanged. */
+@font-face {
+  font-family: "Johnnycyanide";
+  src: url("assets/fonts/johnnycyanide-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
@@ -36,7 +44,7 @@
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* body text */
   --display: "Sedgwick Ave Display", "Comic Sans MS", cursive; /* section titles, job tile, footer nav */
   --label: var(--font); /* small UI labels: tags, dates, buttons */
-  --name-font: 400 1em/1 var(--display); /* "Leon Pang" on the opening screen */
+  --name-font: 400 1em/1 "Johnnycyanide", var(--display); /* "Leon Pang" on the opening screen */
   --role-font: 400 1em/1 var(--display); /* the roles around the photo */
   --menu-font: 400 1em/1 var(--display); /* menu labels */
   /* Shapes */
@@ -725,6 +733,8 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: 0.75rem; font: 1.05rem/1.4 var(--display); }
 .footer__nav a { color: var(--white); text-decoration: none; }
 .footer__nav a:hover, .footer__nav a[aria-current="page"] { color: var(--orange); }
+.footer__credit { margin: 0.35rem 0 0; font-size: 0.75rem; }
+.footer__credit a { color: inherit; }
 
 /* ───────── Menu (built by nav.js) ─────────
    The ball with 福 (luck) from the sketch floats in the bottom-right corner. It

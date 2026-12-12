@@ -43,10 +43,13 @@ Without JavaScript the same lines show at one size.
 
 ## Fonts
 
-Self-hosted in `assets/fonts/`, both under the SIL Open Font License (copyleft for fonts; licence files included):
+Self-hosted in `assets/fonts/`:
 
-- **Sedgwick Ave Display**: the name, roles and menu labels on the opening screen, section titles, the job tile and the footer nav
-- **Inter**: body text and small labels (dates, genres, buttons)
+- **Johnnycyanide** (by reddogf13, [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/), from [1001 Fonts](https://www.1001fonts.com/johnnycyanide-font.html)): "Leon Pang" on the opening screen. The licence needs the credit line in the footer of `index.html`, and the font file may not be changed (no editing or trimming the letters).
+- **Sedgwick Ave Display** (SIL Open Font License): the roles and menu labels on the opening screen, section titles, the job tile and the footer nav
+- **Inter** (SIL Open Font License): body text and small labels (dates, genres, buttons)
+
+Licence files are in `assets/fonts/`.
 
 Every text on the site takes its font from a variable in `:root` at the top of `styles.css`, so a font is changed in one place:
 
@@ -63,7 +66,7 @@ To use a new font, add its file to `assets/fonts/` with an `@font-face` at the t
 
 ## Publishing changes
 
-The pages load `styles.css` and the scripts with a version tag (`styles.css?v=20261211`). Browsers keep these files for a few minutes, and a visitor who gets the new page with an old stylesheet sees a broken mix. So whenever `styles.css` or a script changes, change the tag in all three pages (`index.html`, `music.html`, `manifest.html`) to a new value, such as today's date, before publishing.
+The pages load `styles.css` and the scripts with a version tag (`styles.css?v=20261212`). Browsers keep these files for a few minutes, and a visitor who gets the new page with an old stylesheet sees a broken mix. So whenever `styles.css` or a script changes, change the tag in all three pages (`index.html`, `music.html`, `manifest.html`) to a new value, such as today's date, before publishing.
 
 ## Run locally
 
