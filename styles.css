@@ -331,10 +331,10 @@ main > :not(.stage), .footer { max-width: var(--max); margin-inline: auto; paddi
 .stage__art .cr, .shards .cr { fill: var(--white); }
 .stage__art .cy, .shards .cy { fill: var(--cyan); }
 
-/* Metal shine (.glint, in index.html): two still, bright bars, one across the
-   middle of the band's cyan edge below the photo and one across the cyan arc
-   right under the photo, each clipped to its cyan so only the cyan lights up.
-   The second moves with the photo on phones. (They do not move: a moving shine
+/* Metal shine (.glint, in index.html): two still, soft white sheens, one along
+   a long stretch of the band's cyan edge below the photo and one along the
+   cyan arc right under the photo, each fading out at both ends and clipped to
+   its cyan so only the cyan lights up. The second moves with the photo on phones. (They do not move: a moving shine
    made the browser redraw the whole opening picture, photo included, on every
    frame.) */
 
@@ -464,21 +464,12 @@ a.ray:focus-visible::before { background: rgba(55, 255, 244, 0.16); }
 .now__traces .now__via { fill: var(--block-edge); stroke: none; }
 .now__fade-top { stop-color: var(--neon-magenta); stop-opacity: 0.55; }
 .now__fade-end { stop-color: var(--block-edge); stop-opacity: 0; }
-/* Neon stripes: magenta and yellow dashes moving round the top face, and
-   along the lower and left sides, at the same slow speed (about 150 units
-   a second). pathLength="100" makes each pattern one trip. Few stripes, as far apart
-   as they go: on the face two magenta and two yellow, taking turns a quarter
-   round apart; on the sides one of each, half way apart (the yellow's delay). */
-.now__run { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; animation: now-run linear infinite; }
+/* Neon stripes (neon.js): magenta and yellow dashes running round the block's
+   edges; at the lower right corner each takes one way, round the face or
+   along the sides. They stand still for visitors who have reduced motion on. */
+.now__run { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 .now__run--m { stroke: var(--neon-magenta); }
 .now__run--y { stroke: var(--neon-yellow); }
-.now__run--face { animation-duration: 9.6s; }
-.now__run--face.now__run--m { stroke-dasharray: 7 43; }
-.now__run--face.now__run--y { stroke-dasharray: 5 45; animation-delay: -2.4s; }    /* a quarter round behind */
-.now__run--side { animation-duration: 5.28s; }
-.now__run--side.now__run--m { stroke-dasharray: 9 91; }
-.now__run--side.now__run--y { stroke-dasharray: 7 93; animation-delay: -2.64s; }   /* half way behind */
-@keyframes now-run { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 .now__pin { fill: none; stroke: var(--neon-yellow); stroke-width: 2.6; stroke-linejoin: round; }
 .now__pin-dot { fill: var(--neon-yellow); }
 .stage__now > span { position: absolute; white-space: nowrap; line-height: 1; }
@@ -983,6 +974,6 @@ body.shards-open { overflow: hidden; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .cutin i, .section::after, .section > h2 span, .js-focus .section, .shard, .shards__scrim, .ball__seal, .btn, .card, .game, .tab, .passion, .ray--role, .stage__now { transition: none; }
-  .eq i, .games, .is-active > .cutin i, .now__run, .shard__glint { animation: none !important; }
+  .eq i, .games, .is-active > .cutin i, .shard__glint { animation: none !important; }
   .shard__glint { display: none; }
 }
